@@ -18,7 +18,7 @@ let alleTermine=false;
 function vereinsTermine(){
   const eigene=myEvents.filter(e=>daysTo(e.date)>=0);
   const liste=eigene.length
-    ?eigene.map(e=>({own:true,ref:e,d:e.date,time:e.time||'',title:e.title,place:e.place||'Ort folgt',art:'termin',desc:'Euer eigener Termin. Nur ihr könnt ihn ändern.'}))
+    ?eigene.map(e=>({own:true,ref:e,d:e.date,time:e.time||'',title:e.title,place:e.place||'Ort folgt',art:e.art||'fest',desc:'Euer eigener Termin. Nur ihr könnt ihn ändern.'}))
     :BEISPIEL_TERMINE.filter(e=>daysTo(e.d)>=0).map(e=>({...e,intern:true,desc:'Das ist ein Beispieltermin.'}));
   return {beispiel:!eigene.length,liste:liste.sort((a,b)=>a.d.localeCompare(b.d)).map(e=>({...e,km:0,club:S.club.name}))};
 }
@@ -32,6 +32,8 @@ function renderStart(){
   $('stName').textContent=S.club.name.replace(/^Freiwillige Feuerwehr /i,'FF ');
   $('stMotto').textContent=S.club.name===DEFAULT_CLUB.name?'Seit 1874 für euch da':'Alles Wichtige auf einen Blick';
   const {liste,beispiel}=vereinsTermine(),erster=liste[0],rest=liste.slice(1);
+  const blatt=erster?erster.d:new Date().toLocaleDateString('sv-SE');
+  $('kalMonat').textContent=dfmt(blatt,{month:'short'}).replace('.','');$('kalTag').textContent=dfmt(blatt,{day:'numeric'}).replace('.','');
   const hero=$('stNext');hero.hidden=!erster;
   if(erster){
     $('stTage').textContent=inTagen(erster.d);$('stTitel').textContent=erster.title;
@@ -48,7 +50,7 @@ function renderStart(){
     b.onclick=()=>openEv(e);box.append(b);
   });
   box.hidden=!rest.length;
-  $('stAlle').textContent=alleTermine?'Weniger':'Alle';$('stMehr').hidden=!alleTermine&&!!rest.length;
+  $('stAlle').textContent=alleTermine?'Weniger':'Alle';
   $('stLeer').hidden=!!erster;
   $('stMitteilung').hidden=!beispiel;
   $('stBeispiel').hidden=!(beispiel&&alleTermine);

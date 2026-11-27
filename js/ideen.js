@@ -5,7 +5,7 @@ const daysTo=d=>{const n=new Date();n.setHours(12,0,0,0);return Math.round((new 
 function presetTpl(id,vals){S.tpl=id;delete S.fields[id];ensureFields(id);Object.assign(S.fields[id],vals);S.edited[id]=true;S.preset=true;S.express=false;if(!S.started)S.started=Date.now();show('media')}
 function ideas(){
   const out=[],mo=new Date().getMonth(),day=new Date().getDate();
-  myEvents.forEach(e=>{
+  myEvents.filter(istFest).forEach(e=>{
     const d=daysTo(e.date),when=dfmt(e.date,{weekday:'long',day:'numeric',month:'long'})+(e.time?' · '+e.time:'');
     if(d>=1&&d<=14)out.push({t:`Noch ${d} ${d===1?'Tag':'Tage'} bis „${e.title}“`,s:'Countdown-Video machen',go:()=>presetTpl('countdown',{days:String(d),title:e.title,date:when})});
     else if(d>14&&d<=60)out.push({t:`„${e.title}“ am ${dfmt(e.date,{day:'numeric',month:'long'})}`,s:'Jetzt ankündigen',go:()=>presetTpl('fest',{title:e.title,date:when,place:e.place||''})});
@@ -17,7 +17,7 @@ function ideas(){
   else if(mo===0)out.push({t:'Neues Jahr: zeigt eure Bilanz',s:'„Wusstest du?“ mit euren Zahlen',go:()=>presetTpl('zahlen',{})});
   else if(mo>=4&&mo<=7)out.push(tip('Grillsaison: Tipp zum Grillen','Spiritus ins Feuer, damit es schneller geht?','Lebensgefahr! Nur feste Grillanzünder verwenden.'));
   else out.push(tip('Rauchmelder schon getestet?','Rauchmelder piept nicht, also ist alles okay?','Einmal im Monat den Testknopf drücken!'));
-  if(!myEvents.some(e=>daysTo(e.date)>=-3))out.push({t:'Tragt euer nächstes Fest ein',s:'Dann erinnern wir euch rechtzeitig',go:()=>openAdd()});
+  if(!myEvents.some(e=>istFest(e)&&daysTo(e.date)>=-3))out.push({t:'Tragt euer nächstes Fest ein',s:'Dann erinnern wir euch rechtzeitig',go:()=>openAdd()});
   return out.slice(0,3);
 }
 function renderIdeas(){

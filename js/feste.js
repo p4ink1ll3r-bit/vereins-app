@@ -50,7 +50,7 @@ function renderFeste(){
   $('rIn').style.setProperty('--p',((radius-5)/95*100)+'%');
   $('onlySaved').classList.toggle('on',onlySaved);$('onlySaved').setAttribute('aria-pressed',onlySaved);
   $('savedCnt').textContent=savedEv.size?` (${savedEv.size})`:'';
-  const own=myEvents.filter(e=>daysTo(e.date)>=-1).map(e=>({own:true,ref:e,d:e.date,time:e.time||'',title:e.title,club:S.club.name+' (euer Verein)',place:e.place||'Ort folgt',km:0,desc:'Euer eigener Termin. Nur ihr könnt ihn ändern.'}));
+  const own=myEvents.filter(e=>istFest(e)&&daysTo(e.date)>=-1).map(e=>({own:true,ref:e,d:e.date,time:e.time||'',title:e.title,club:S.club.name+' (euer Verein)',place:e.place||'Ort folgt',km:0,desc:'Euer eigener Termin. Nur ihr könnt ihn ändern.'}));
   const list=[...own,...EVENTS].sort((a,b)=>a.d.localeCompare(b.d)).map(e=>({...e,km:evKm(e)})).filter(e=>onlySaved?savedEv.has(evId(e)):(e.own||!loc||e.km<=radius)),box=$('evList');box.innerHTML='';
   $('evCount').textContent=onlySaved?`${list.length} gemerkt`:!loc?'Wähl oben euren Standort, dann zeigen wir die Feste in eurer Nähe.':`${list.length} ${list.length===1?'Fest':'Feste'} im Umkreis von ${radius} km um ${loc.plz?loc.name:'euren Standort'}`;
   if(!list.length){const p=document.createElement('p');p.className='empty';p.textContent=onlySaved?'Du hast dir noch kein Fest gemerkt. Tipp auf das Herz neben einem Fest.':'In diesem Umkreis ist gerade nichts eingetragen. Zieh den Regler weiter nach rechts.';box.append(p);return}
@@ -75,7 +75,7 @@ function openEv(e){
   curEv=e;$('evT').textContent=e.title;$('evC').textContent=e.club;
   const kv=$('evKv');kv.innerHTML='';
   [['Wann',dfmt(e.d,{weekday:'long',day:'numeric',month:'long'})+', '+e.time],['Wo',e.place],...(e.own||e.intern||!loc?[]:[['Entfernung',e.km+' km']])].forEach(([a,b])=>{const dt=document.createElement('dt');dt.textContent=a;const dd=document.createElement('dd');dd.textContent=b;kv.append(dt,dd)});
-  $('evD').textContent=e.desc;setEvSave();$('evSave').hidden=!!(e.own||e.intern);$('evVid').hidden=$('evDel').hidden=!e.own;$('evSheet').hidden=false;
+  $('evD').textContent=e.desc;setEvSave();$('evSave').hidden=!!(e.own||e.intern);$('evDel').hidden=!e.own;$('evVid').hidden=!(e.own&&istFest(e.ref));$('evSheet').hidden=false;
 }
 $('evClose').onclick=()=>{$('evSheet').hidden=true};
 $('evSave').onclick=()=>{toggleSave(curEv);setEvSave();renderFeste()};

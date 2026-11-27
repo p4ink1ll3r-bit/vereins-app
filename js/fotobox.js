@@ -4,7 +4,7 @@ const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMont
 const dayName=k=>{const d=new Date(k+'T12:00:00'),t=dayKey(Date.now()),y=dayKey(Date.now()-864e5);return k===t?'Heute':k===y?'Gestern':d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long',year:d.getFullYear()===new Date().getFullYear()?undefined:'numeric'})};
 const slug=x=>String(x||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function boxes(){
-  const own=myEvents.filter(e=>daysTo(e.date)>=-30).sort((a,b)=>a.date.localeCompare(b.date)).map(e=>({id:'e-'+e.date+'-'+slug(e.title),name:e.title,sub:dfmt(e.date,{day:'numeric',month:'long'})}));
+  const own=myEvents.filter(e=>istFest(e)&&daysTo(e.date)>=-30).sort((a,b)=>a.date.localeCompare(b.date)).map(e=>({id:'e-'+e.date+'-'+slug(e.title),name:e.title,sub:dfmt(e.date,{day:'numeric',month:'long'})}));
   return [{id:'allg',name:'Allgemein',sub:'für alles'},...own];
 }
 const curBox=()=>boxes().find(b=>b.id===boxSel)||boxes()[0];
