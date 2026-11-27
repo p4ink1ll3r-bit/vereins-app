@@ -499,3 +499,31 @@ body.onstart main{padding-bottom:110px}
 .st-next:focus-visible,.st-quick button:focus-visible,.st-zeile:focus-visible,.st-zahnrad:focus-visible,.zahnrad:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .st-anruf{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;min-height:52px;margin-bottom:12px}
 .st-anruf[hidden]{display:none}
+
+/* ---------- Fenster zum Runterziehen ---------- */
+.sheet .in{overscroll-behavior:contain}
+.sheet.ziehbar .in::before{width:48px;background:#c4c8ce;cursor:grab}
+/* diese beiden lassen sich nicht ziehen, also auch kein Griff */
+#done .in::before,#guestSheet .in::before{display:none}
+
+/* ---------- Wie in der Skizze: Leiste mit rotem Strich, Startseite auf einen Blick ---------- */
+.tabs{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabs .in{padding:0 6px}
+.tabs button{min-height:62px;gap:4px;margin:-1px 10px 0;border-top:3px solid transparent;font:500 12px var(--ui)}
+.tabs button.on{border-top-color:var(--c);font-weight:600}
+.tabs button.on::before{content:none}
+.tabs svg{width:25px;height:25px;stroke-width:1.75}
+body.onstart .note{display:none}
+body.onstart main{padding-bottom:90px}
+.st-hero{height:206px}
+.st-kopf h1{font-size:19px}
+.st-logo svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.st-next{margin-top:-26px;padding:14px 16px}
+.st-quick{margin-top:14px}.st-quick i{width:50px;height:50px}.st-quick button{gap:5px}
+.st-titel{margin:10px 0 2px}
+.st-zeile{padding:9px 0}
+.st-mitteilung{width:100%;border:1px solid var(--line);text-align:left;color:var(--ink);font:15px/1.35 var(--ui);cursor:pointer;padding:11px 14px;margin-top:10px}
+.st-mitteilung .st-pfeil{width:18px;height:18px;stroke:var(--mute)}
+.st-mitteilung:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+#stMehr[hidden]{display:none}
+#stAlle[hidden]{display:none}

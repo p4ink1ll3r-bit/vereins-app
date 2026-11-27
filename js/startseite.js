@@ -3,15 +3,17 @@
 const BEISPIEL_TERMINE=[
   {d:'2026-12-05',time:'19 Uhr',title:'Christbaumfeier',place:'Gasthaus Huber',art:'fest'},
   {d:'2026-12-11',time:'19 Uhr',title:'Übung Atemschutz',place:'Gerätehaus',art:'uebung'},
-  {d:'2027-01-08',time:'20 Uhr',title:'Jahreshauptversammlung',place:'Gasthaus Huber',art:'treffen'}
+  {d:'2027-01-08',time:'20 Uhr',title:'Jahresversammlung',place:'Gasthaus Huber',art:'treffen'},
+  {d:'2027-01-17',time:'10 Uhr',title:'Winterübung',place:'Gerätehaus',art:'uebung'}
 ];
-const strich=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const strich=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const ART_BILD={
-  fest:strich('<path d="M4 20 9 7l8 8z"/><path d="M14 4v2M20 10h-2M18.5 5.5 17 7M10.5 3.5 11 5M20.5 13.500 19 13"/>'),
-  uebung:strich('<path d="M3 17V8h11v9"/><path d="M14 11h4l3 3.500V17h-2M3 17h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 5h9"/>'),
-  treffen:strich('<circle cx="9" cy="8" r="3.500"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500a5 5 0 0 1 3 4.500v1"/>'),
-  termin:strich('<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>')
+  fest:strich('M4 5h2M5 4v2M11.5 4 11 6M18 5h2M19 4v2M15 9l-1 1M18 13l2-.5M18 19h2M19 18v2M14 16.518 7.482 10l-4.39 9.58a1 1 0 0 0 1.329 1.329L14 16.518z'),
+  uebung:strich('M5 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0M15 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0M5 18H3v-7h10v7H9M13 18h2M19 18h2v-5l-3-4h-5v9M13 13h8M3 8l14-5M6 11V7M10 11V5.5'),
+  treffen:strich('M5 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85'),
+  termin:strich('M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005')
 };
+const FLAMME=strich('M12 10.941c2.333-3.308.167-7.823-1-8.941 0 3.395-2.235 5.299-3.667 6.706C5.903 10.114 5 12.327 5 14.294 5 17.998 8.134 21 12 21s7-3.002 7-6.706c0-1.712-1.232-4.403-2.333-5.588-2.084 3.353-3.257 3.353-4.667 2.235');
 let alleTermine=false;
 function vereinsTermine(){
   const eigene=myEvents.filter(e=>daysTo(e.date)>=0);
@@ -24,8 +26,11 @@ const inTagen=d=>{const n=daysTo(d);return n===0?'heute':n===1?'morgen':`in ${n}
 const wannKurz=e=>dfmt(e.d,{weekday:'short',day:'numeric',month:'short'})+(e.time?' · '+e.time:'');
 function renderStart(){
   const av=$('stLogo');av.innerHTML='';
-  if(S.club.logo){const im=document.createElement('img');im.src=S.club.logo;im.alt='';av.append(im)}else av.textContent=initials(S.club.name);
-  $('stName').textContent=S.club.name;
+  /* ohne Logo: Feuerwehren bekommen die Flamme, andere Vereine ihre Anfangsbuchstaben */
+  if(S.club.logo){const im=document.createElement('img');im.src=S.club.logo;im.alt='';av.append(im)}
+  else if(/feuerwehr|^ff\b/i.test(S.club.name))av.innerHTML=FLAMME;else av.textContent=initials(S.club.name);
+  $('stName').textContent=S.club.name.replace(/^Freiwillige Feuerwehr /i,'FF ');
+  $('stMotto').textContent=S.club.name===DEFAULT_CLUB.name?'Seit 1874 für euch da':'Alles Wichtige auf einen Blick';
   const {liste,beispiel}=vereinsTermine(),erster=liste[0],rest=liste.slice(1);
   const hero=$('stNext');hero.hidden=!erster;
   if(erster){
@@ -43,14 +48,17 @@ function renderStart(){
     b.onclick=()=>openEv(e);box.append(b);
   });
   box.hidden=!rest.length;
-  $('stAlle').hidden=rest.length<=2;$('stAlle').textContent=alleTermine?'Weniger':'Alle';
+  $('stAlle').textContent=alleTermine?'Weniger':'Alle';$('stMehr').hidden=!alleTermine&&!!rest.length;
   $('stLeer').hidden=!!erster;
   $('stMitteilung').hidden=!beispiel;
-  $('stBeispiel').hidden=!beispiel;
+  $('stBeispiel').hidden=!(beispiel&&alleTermine);
 }
 $('stAlle').onclick=()=>{alleTermine=!alleTermine;renderStart()};
 $('stNeu').onclick=()=>openAdd();
 $('stZahnrad').onclick=$('zahnrad').onclick=()=>{setupCtx='settings';show('setup')};
+
+$('stMitteilung').onclick=()=>{$('mtSheet').hidden=false};
+$('mtZu').onclick=()=>{$('mtSheet').hidden=true};
 
 /* Schnellzugriffe */
 const oeffne=url=>window.open(url,'_blank','noopener');

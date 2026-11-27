@@ -16,10 +16,12 @@ let loc=null;try{loc=JSON.parse(localStorage.getItem('vr-loc'))}catch(e){}
 const saveLoc=()=>{try{localStorage.setItem('vr-loc',JSON.stringify(loc))}catch(e){}};
 function distKm(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 6371*2*Math.asin(Math.sqrt(x))}
 const evKm=e=>e.own||!loc?0:Math.round(distKm(loc.lat,loc.lon,e.lat,e.lon));
-function openLoc(){$('gpsMsg').hidden=$('plzMsg').hidden=true;$('plzIn').value=loc&&loc.plz||'';$('locCancel').hidden=!loc;$('locSheet').hidden=false}
+function openLoc(){$('gpsMsg').hidden=$('plzMsg').hidden=true;$('plzIn').value=loc&&loc.plz||'';$('locSheet').hidden=false}
 function setLoc(l){loc=l;saveLoc();$('locSheet').hidden=true;renderFeste()}
 $('locBtn').onclick=openLoc;
-$('locCancel').onclick=()=>{$('locSheet').hidden=true;if(!loc)show('start')};
+/* Wer ohne Standort schließt, bleibt bei den Festen und sieht alle; „Standort wählen“ steht oben */
+let locSpaeter=false;
+$('locCancel').onclick=()=>{$('locSheet').hidden=true;locSpaeter=true};
 $('plzGo').onclick=()=>{
   const p=$('plzIn').value.trim();
   if(!/^\d{5}$/.test(p)){$('plzMsg').textContent='Bitte eine fünfstellige Postleitzahl eintragen.';$('plzMsg').hidden=false;return}
@@ -43,7 +45,7 @@ const evId=e=>e.d+e.title;
 function toggleSave(e){const id=evId(e);savedEv.has(id)?savedEv.delete(id):savedEv.add(id);try{localStorage.setItem('vr-saved',JSON.stringify([...savedEv]))}catch(err){}}
 function renderFeste(){
   $('locName').textContent=loc?(loc.plz?loc.plz+' '+loc.name:loc.name):'Standort wählen';
-  if(!loc&&view==='feste'&&$('locSheet').hidden){openLoc()}
+  if(!loc&&!locSpaeter&&view==='feste'&&$('locSheet').hidden){openLoc()}
   $('rVal').textContent=radius+' km';$('rIn').value=radius;
   $('rIn').style.setProperty('--p',((radius-5)/95*100)+'%');
   $('onlySaved').classList.toggle('on',onlySaved);$('onlySaved').setAttribute('aria-pressed',onlySaved);
