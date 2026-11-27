@@ -16,6 +16,7 @@
     <button class="back" id="back" aria-label="Zurück">‹</button>
     <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
     <span class="stepl" id="stepl"></span>
+    <button class="zahnrad" id="zahnrad" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3c.4-1.8 3-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.300.8 2.400 2.400a1.700 1.700 0 0 0 1.100 2.500c1.800.4 1.800 3 0 3.400a1.700 1.700 0 0 0-1.100 2.600c.9 1.500-.8 3.300-2.400 2.400a1.700 1.700 0 0 0-2.600 1.100c-.4 1.800-3 1.800-3.400 0a1.700 1.700 0 0 0-2.600-1.100c-1.500.9-3.300-.8-2.400-2.400a1.700 1.700 0 0 0-1.100-2.600c-1.800-.4-1.800-3 0-3.400a1.700 1.700 0 0 0 1.100-2.600c-.9-1.500.8-3.300 2.400-2.400 1 .6 2.300 0 2.600-1z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </header>
   <main>
     <section class="view" id="v-setup" hidden>
@@ -25,6 +26,11 @@
       <div style="font-weight:600">Vereinsfarbe</div>
       <div class="sw" id="sw"></div>
       <label class="f">Instagram-Name<input id="cInsta" autocomplete="off" maxlength="30"></label>
+      <div id="startFelder" hidden>
+        <label class="f">Website (freiwillig)<input id="cWeb" autocomplete="off" maxlength="100" inputmode="url" placeholder="z. B. www.euer-verein.de"></label>
+        <label class="f">Ansprechpartner (freiwillig)<input id="cKontakt" autocomplete="off" maxlength="60" placeholder="z. B. Sepp Huber, Vorstand"></label>
+        <label class="f">Telefon (freiwillig)<input id="cTel" autocomplete="off" maxlength="30" inputmode="tel"></label>
+      </div>
       <div style="font-weight:600">Vereinslogo</div>
       <div class="logobox"><div class="lprev" id="lprev"></div><div><label class="chip lup">Logo hochladen<input type="file" id="logoIn" accept="image/*"></label> <button class="chip" id="logoDel" hidden>Entfernen</button><p class="demo" style="margin:6px 0 0">Ohne Logo nehmen wir eure Anfangsbuchstaben.</p></div></div>
       <div id="setExtra" hidden>
@@ -49,6 +55,30 @@
           <button class="chip" id="consCopy" style="margin-top:8px">Kopieren</button></details>
       </div>
       <div id="resetBox" hidden style="margin-top:18px"><button class="chip" id="reset">Prototyp zurücksetzen</button></div>
+    </section>
+
+    <section class="view" id="v-start" hidden>
+      <div class="st-hero">
+        <svg class="st-bild" viewBox="0 0 306 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gezeichnetes Titelbild: Gerätehaus mit Löschfahrzeug"><rect width="306" height="200" fill="#2c3a55"/><circle cx="250" cy="70" r="15" fill="#f2c572"/><path d="M0 128 Q66 96 138 120 T306 108 V200 H0Z" fill="#23304a"/><path d="M34 118V74l8-20 8 20v44z" fill="#1b253a"/><path d="M68 160V104l66-28 66 28v56z" fill="#e9e1d3"/><path d="M62 106l72-32 72 32" fill="none" stroke="#8d1c22" stroke-width="7" stroke-linejoin="round"/><rect x="84" y="118" width="46" height="42" rx="2" fill="#a3141f"/><rect x="138" y="118" width="46" height="42" rx="2" fill="#a3141f"/><path d="M84 130h46M84 142h46M138 130h46M138 142h46" stroke="#7d0f18" stroke-width="2"/><path d="M180 138h58l16 14v18h-74z" fill="#c7202c"/><path d="M236 142h5l9 9h-14z" fill="#bcd3e6"/><rect x="186" y="144" width="40" height="10" rx="2" fill="#e0535c"/><rect x="228" y="134" width="9" height="4" rx="2" fill="#6fb4ff"/><circle cx="196" cy="170" r="8" fill="#15171c"/><circle cx="238" cy="170" r="8" fill="#15171c"/><circle cx="196" cy="170" r="3" fill="#8b8f99"/><circle cx="238" cy="170" r="3" fill="#8b8f99"/><rect y="174" width="306" height="26" fill="#171e2e"/></svg>
+        <div class="st-kopf"><span class="st-logo" id="stLogo"></span><div><h1 id="stName"></h1><p>Alles Wichtige auf einen Blick</p></div><button class="st-zahnrad" id="stZahnrad" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3c.4-1.8 3-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.300.8 2.400 2.400a1.700 1.700 0 0 0 1.100 2.500c1.800.4 1.800 3 0 3.400a1.700 1.700 0 0 0-1.100 2.600c.9 1.500-.8 3.300-2.400 2.400a1.700 1.700 0 0 0-2.600 1.100c-.4 1.800-3 1.800-3.400 0a1.700 1.700 0 0 0-2.600-1.100c-1.500.9-3.300-.8-2.400-2.400a1.700 1.700 0 0 0-1.100-2.600c-1.800-.4-1.800-3 0-3.400a1.700 1.700 0 0 0 1.100-2.600c-.9-1.500.8-3.300 2.400-2.400 1 .6 2.300 0 2.600-1z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      </div>
+      <button class="st-next" id="stNext">
+        <span class="st-oben"><span>Als Nächstes</span><em id="stTage"></em></span>
+        <strong id="stTitel"></strong>
+        <span class="st-info"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="stWann"></span></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span id="stWo"></span></span></span>
+      </button>
+      <div class="st-quick">
+        <button id="qTermine"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.500h.01M12 17.500h.01"/></svg></i>Termine</button>
+        <button id="qWeb"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.500 3.900 5.500 3.900 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9S9.400 5.500 12 3z"/></svg></i>Website</button>
+        <button id="qInsta"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></i>Instagram</button>
+        <button id="qKontakt"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i>Kontakt</button>
+      </div>
+      <div class="st-titel" id="stKopf"><h2>Bald bei uns</h2><button id="stAlle">Alle</button></div>
+      <div class="st-karte" id="stListe"></div>
+      <p class="st-karte st-leer" id="stLeer" hidden>Noch kein Termin eingetragen.</p>
+      <button class="link" id="stNeu">Termin eintragen</button>
+      <div class="st-karte st-mitteilung" id="stMitteilung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 0 1 0 6M10 8v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-5M12 8l4.500-3.800a.9.9 0 0 1 1.500.7v12.200a.9.9 0 0 1-1.500.7L12 14H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z"/></svg><span><b>Neue Helme sind da</b><small>Abholen am Freitag im Gerätehaus</small></span></div>
+      <p class="st-hinweis" id="stBeispiel">Termine und Mitteilung sind Beispiele.</p>
     </section>
 
     <section class="view" id="v-media" hidden>
@@ -189,10 +219,10 @@
 </div>
 
 <nav class="tabs" aria-label="Bereiche"><div class="in">
-  <button data-tab="create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>Video</button>
-  <button data-tab="fotobox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>Fotobox</button>
-  <button data-tab="feste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Feste</button>
-  <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Einstellungen</button>
+  <button data-tab="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 9.500V20h4v-6h4v6h4V9.500"/></svg>Start</button>
+  <button data-tab="feste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 9 7l8 8z"/><path d="M14 4v2M20 10h-2M18.500 5.500 17 7M10.500 3.500 11 5M20.500 13.500 19 13"/></svg>Feste</button>
+  <button data-tab="create"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Video</button>
+  <button data-tab="fotobox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.500-3h5L16 7"/><circle cx="12" cy="13.500" r="3.500"/></svg>Fotobox</button>
 </div></nav>
 
 <div class="toast" id="toast" hidden role="status"></div>
@@ -300,6 +330,14 @@
   </div>
 </div>
 
+<div class="sheet" id="kontaktSheet" hidden>
+  <div class="in">
+    <h1 style="margin-top:0" id="koName"></h1>
+    <a class="btn st-anruf" id="koTel" href="#"></a>
+    <div class="row"><button class="btn sec" id="koZu">Schließen</button></div>
+  </div>
+</div>
+
 <div class="sheet" id="evSheet" hidden>
   <div class="in">
     <h1 id="evT" style="margin-top:0"></h1>
@@ -334,6 +372,7 @@
 <script src="js/titelbild.js"></script>
 <script src="js/gedaechtnis.js"></script>
 <script src="js/fotobox.js"></script>
+<script src="js/startseite.js"></script>
 <script src="js/navigation.js"></script>
 <script src="js/start.js"></script>
 </body>

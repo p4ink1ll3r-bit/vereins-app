@@ -19,7 +19,7 @@ const evKm=e=>e.own||!loc?0:Math.round(distKm(loc.lat,loc.lon,e.lat,e.lon));
 function openLoc(){$('gpsMsg').hidden=$('plzMsg').hidden=true;$('plzIn').value=loc&&loc.plz||'';$('locCancel').hidden=!loc;$('locSheet').hidden=false}
 function setLoc(l){loc=l;saveLoc();$('locSheet').hidden=true;renderFeste()}
 $('locBtn').onclick=openLoc;
-$('locCancel').onclick=()=>{$('locSheet').hidden=true;if(!loc)show('media')};
+$('locCancel').onclick=()=>{$('locSheet').hidden=true;if(!loc)show('start')};
 $('plzGo').onclick=()=>{
   const p=$('plzIn').value.trim();
   if(!/^\d{5}$/.test(p)){$('plzMsg').textContent='Bitte eine fünfstellige Postleitzahl eintragen.';$('plzMsg').hidden=false;return}
@@ -72,12 +72,12 @@ function setEvSave(){const on=savedEv.has(evId(curEv));$('evSave').innerHTML=HEA
 function openEv(e){
   curEv=e;$('evT').textContent=e.title;$('evC').textContent=e.club;
   const kv=$('evKv');kv.innerHTML='';
-  [['Wann',dfmt(e.d,{weekday:'long',day:'numeric',month:'long'})+', '+e.time],['Wo',e.place],...(e.own||!loc?[]:[['Entfernung',e.km+' km']])].forEach(([a,b])=>{const dt=document.createElement('dt');dt.textContent=a;const dd=document.createElement('dd');dd.textContent=b;kv.append(dt,dd)});
-  $('evD').textContent=e.desc;setEvSave();$('evSave').hidden=!!e.own;$('evVid').hidden=$('evDel').hidden=!e.own;$('evSheet').hidden=false;
+  [['Wann',dfmt(e.d,{weekday:'long',day:'numeric',month:'long'})+', '+e.time],['Wo',e.place],...(e.own||e.intern||!loc?[]:[['Entfernung',e.km+' km']])].forEach(([a,b])=>{const dt=document.createElement('dt');dt.textContent=a;const dd=document.createElement('dd');dd.textContent=b;kv.append(dt,dd)});
+  $('evD').textContent=e.desc;setEvSave();$('evSave').hidden=!!(e.own||e.intern);$('evVid').hidden=$('evDel').hidden=!e.own;$('evSheet').hidden=false;
 }
 $('evClose').onclick=()=>{$('evSheet').hidden=true};
 $('evSave').onclick=()=>{toggleSave(curEv);setEvSave();renderFeste()};
-$('evDel').onclick=()=>{myEvents=myEvents.filter(x=>x!==curEv.ref);saveMy();$('evSheet').hidden=true;renderFeste()};
+$('evDel').onclick=()=>{myEvents=myEvents.filter(x=>x!==curEv.ref);saveMy();$('evSheet').hidden=true;renderFeste();if(view==='start')renderStart()};
 $('evVid').onclick=()=>{const e=curEv.ref,d=daysTo(e.date),when=dfmt(e.date,{weekday:'long',day:'numeric',month:'long'})+(e.time?' · '+e.time:'');$('evSheet').hidden=true;
   if(d<0)presetTpl('rueck',{sub:e.title,title:'Danke an alle Helfer und Gäste!'});
   else if(d<=14&&d>=1)presetTpl('countdown',{days:String(d),title:e.title,date:when});

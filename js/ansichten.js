@@ -1,6 +1,6 @@
 /* ---------- Ansichten ---------- */
 const STEPS0=0;const STEPS=['media','tpl','cut','adj','sub'],EDIT=['cut','adj','sub'];
-let view=hadClub?'media':'setup',tab='create',lastCreate=view,setupCtx='create';
+let view=hadClub?'start':'setup',tab='start',lastCreate=hadClub?'media':'setup',setupCtx='create';
 const hasVid=()=>S.media.some(m=>m.type==='vid');
 function updSteps(){const k=STEPS.indexOf(view),n=5;if(tab==='create'&&k>=0)$('stepl').textContent=`Schritt ${k+1} von ${n}`}
 function show(v){
@@ -8,7 +8,9 @@ function show(v){
   if(EDIT.includes(view)&&!EDIT.includes(v))stop();
   if(v!=='cut'){blurMode=false;selBlur=null}
   view=v;
-  tab=v==='feste'?'feste':v==='fotobox'?'fotobox':(v==='setup'&&setupCtx==='settings')?'settings':'create';
+  tab=v==='start'||v==='feste'||v==='fotobox'?v:(v==='setup'&&setupCtx==='settings')?'settings':'create';
+  document.body.classList.toggle('onstart',v==='start');
+  $('zahnrad').hidden=!(v==='media'||v==='feste'||v==='fotobox');
   if(tab==='create')lastCreate=v;
   for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.tab===tab);
   const sid=EDIT.includes(v)?'edit':v;
@@ -20,12 +22,13 @@ function show(v){
   $('dots').style.visibility=k<0?'hidden':'visible';
   $('stepl').textContent=!inFlow?'':k<0?'Einrichtung':'';updSteps();
   $('back').hidden=!inFlow||v==='media'||(v==='setup'&&!localStore());
-  $('bar').hidden=v==='feste'||v==='fotobox'||(v==='media'&&!S.media.length);
+  $('bar').hidden=v==='start'||v==='feste'||v==='fotobox'||(v==='media'&&!S.media.length);
   const nx=$('next');
   nx.textContent={setup:'Speichern',media:S.preset&&S.tpl?'Weiter: Schnitt':'Weiter: Vorlage wählen',cut:'Weiter: Anpassen',adj:'Weiter: Untertitel',sub:S.subs.words?'Speichern & teilen':'Untertitel erstellen'}[v]||'Weiter';
   $('quick').hidden=!(v==='cut'||v==='adj'||(v==='sub'&&!S.subs.words));$('quick').textContent=v==='sub'?'Ohne Untertitel':'Passt so';
   nx.disabled=v==='media'&&!S.media.length;
   if(v==='media'){renderClubLine();renderIdeasAll();renderXcard()}
+  if(v==='start')renderStart();
   if(v==='tpl')renderTiles();
   if(v==='feste')renderFeste();
   if(v==='fotobox')renderBox();
@@ -34,7 +37,7 @@ function show(v){
     const st=setupCtx==='settings';
     $('setupH').textContent=st?'Einstellungen':'Einmal einrichten';
     $('setupL').textContent=st?'Gilt für alle Videos eures Vereins.':'Das macht eine Person im Verein. Danach sehen alle Videos automatisch nach euch aus.';
-    $('resetBox').hidden=!st;$('setExtra').hidden=!st;if(st){renderLearned();$('consT').value=consentText()}renderSetup();
+    $('startFelder').hidden=!st;$('resetBox').hidden=!st;$('setExtra').hidden=!st;if(st){renderLearned();$('consT').value=consentText()}renderSetup();
   }
   if(EDIT.includes(v)){
     $('editH').textContent={cut:'Der Schnitt',adj:'Anpassen',sub:'Untertitel'}[v];
@@ -47,7 +50,7 @@ function show(v){
   }
   window.scrollTo(0,0);
 }
-function renderSetup(){$('cName').value=S.club.name;$('cInsta').value=S.club.insta;renderSwatches()}
+function renderSetup(){$('cName').value=S.club.name;$('cInsta').value=S.club.insta;$('cWeb').value=S.club.web||'';$('cKontakt').value=S.club.kontakt||'';$('cTel').value=S.club.telefon||'';renderSwatches()}
 function renderSwatches(){$('sw').innerHTML=COLORS.map(([n,c])=>`<button type="button" aria-label="${n}" data-c="${c}" class="${c===S.club.color?'on':''}" style="background:${c}"></button>`).join('')}
 $('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.club.color=b.dataset.c;applyColor();renderSwatches()});
 function renderClubLine(){
