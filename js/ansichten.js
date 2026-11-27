@@ -12,7 +12,8 @@ function show(v){
   document.body.classList.toggle('onstart',v==='start');
   $('zahnrad').hidden=!(v==='media'||v==='feste'||v==='fotobox');
   if(tab==='create')lastCreate=v;
-  for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.tab===tab);
+  for(const b of document.querySelectorAll('.tabs button')){b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')}
+  setTimeout(setzeLeiste,0); /* erst messen, wenn die Ansicht umgeschaltet ist */
   const sid=EDIT.includes(v)?'edit':v;
   for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+sid;
   for(const p of EDIT)$('p-'+p).hidden=p!==v;

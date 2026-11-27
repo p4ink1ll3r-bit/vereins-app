@@ -221,10 +221,11 @@
 </div>
 
 <nav class="tabs" aria-label="Bereiche"><div class="in">
-  <button data-tab="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>Start</button>
-  <button data-tab="feste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2M5 4v2M11.5 4 11 6M18 5h2M19 4v2M15 9l-1 1M18 13l2-.5M18 19h2M19 18v2M14 16.518 7.482 10l-4.39 9.58a1 1 0 0 0 1.329 1.329L14 16.518z"/></svg>Feste</button>
-  <button data-tab="create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 4v16M16 4v16M4 8h4M4 16h4M4 12h16M16 8h4M16 16h4"/></svg>Video</button>
-  <button data-tab="fotobox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h1a2 2 0 0 0 2-2 1 1 0 0 1 1-1h6a1 1 0 0 1 1 1 2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2M9 13a3 3 0 1 0 6 0 3 3 0 0 0-6 0"/></svg>Fotobox</button>
+  <i class="kapsel" aria-hidden="true"></i>
+  <button data-tab="start" aria-label="Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.5 3.3a2.3 2.3 0 0 1 3 0l6.7 5.8a2.3 2.3 0 0 1 .8 1.7v7.7a2.5 2.5 0 0 1-2.5 2.5H16a1 1 0 0 1-1-1v-3.5a3 3 0 0 0-6 0V20a1 1 0 0 1-1 1H5.5A2.5 2.5 0 0 1 3 18.5v-7.7a2.3 2.3 0 0 1 .8-1.7z"/></svg><span>Start</span></button>
+  <button data-tab="feste" aria-label="Feste"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11.1 2.3a.9.9 0 0 1 1.8 0v.1l3.7 1.3a.6.6 0 0 1 0 1.1l-3.7 1.3v.4h-1.8zM12 7c.4 0 .8.1 1.1.3l8.4 5.4c.9.6.5 1.9-.6 1.9H3.100c-1.100 0-1.5-1.3-.6-1.9l8.400-5.4c.3-.2.7-.3 1.1-.3zM4.5 16.100h15V20a1.500 1.500 0 0 1-1.500 1.500h-2.600L12 16.900l-3.400 4.600H6A1.500 1.500 0 0 1 4.500 20z"/></svg><span>Feste</span></button>
+  <button data-tab="create" aria-label="Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8.5 3h7C19 3 21 5 21 8.5v7c0 3.5-2 5.5-5.5 5.5h-7C5 21 3 19 3 15.5v-7C3 5 5 3 8.5 3zm1.3 5.9v6.2c0 .8.9 1.3 1.6.9l4.9-3.1a1.05 1.05 0 0 0 0-1.8L11.4 8c-.7-.4-1.6.1-1.6.9z"/></svg><span>Video</span></button>
+  <button data-tab="fotobox" aria-label="Fotobox"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9.5 3.5h5c.6 0 1.1.3 1.4.8l1 1.5H18c2.5 0 4 1.5 4 4v6.7c0 2.5-1.5 4-4 4H6c-2.5 0-4-1.5-4-4V9.8c0-2.5 1.5-4 4-4h1.1l1-1.5c.3-.5.8-.8 1.4-.8zM12 8.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8zm0 2.2a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z"/></svg><span>Fotobox</span></button>
 </div></nav>
 
 <div class="toast" id="toast" hidden role="status"></div>
@@ -385,6 +386,7 @@
 <script src="js/fotobox.js"></script>
 <script src="js/startseite.js"></script>
 <script src="js/fenster.js"></script>
+<script src="js/leiste.js"></script>
 <script src="js/navigation.js"></script>
 <script src="js/start.js"></script>
 </body>
