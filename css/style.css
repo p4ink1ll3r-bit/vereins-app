@@ -578,3 +578,35 @@ body.onstart main{padding-bottom:96px}
 #aAnn[hidden]{display:none}
 /* bei offenem Fenster oben einblenden, damit keine Knoepfe verdeckt werden */
 body:has(.sheet:not([hidden])) .toast{top:calc(14px + env(safe-area-inset-top));bottom:auto}
+
+/* ---------- Medien mit dem Finger verschieben ---------- */
+#grid>.th:not(.add),.strip>.clip{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab}
+/* das Bild selbst nimmt keine Beruehrung an, gehalten wird immer die ganze Kachel */
+#grid>.th img,#grid>.th video,.strip>.clip img,.strip>.clip video,.zieh-schwebt img,.zieh-schwebt video{pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+#grid>.th.zieh-gewaehlt,.strip>.clip.zieh-gewaehlt{transform:scale(1.04);box-shadow:0 0 0 3px var(--c),0 14px 26px -10px rgba(16,24,40,.5);z-index:2}
+#grid>.th.sortable-ghost,.strip>.clip.sortable-ghost{opacity:.35;transform:none}
+.zieh-schwebt{opacity:.95!important;box-shadow:0 18px 34px -12px rgba(16,24,40,.6);z-index:100!important;cursor:grabbing}
+
+/* ---------- Vorschau: kein grosser Knopf in der Mitte, Leiste zum Spulen ---------- */
+.bigplay,.bigplay[hidden]{display:none}
+/* hohe Beruehrflaeche, schmale sichtbare Spur */
+.prog{position:relative;height:32px;margin:2px auto 0;width:min(100% - 20px,290px);background:none;border-radius:0;overflow:visible;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.prog .spur{position:absolute;left:0;right:0;top:13px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog b{position:absolute;top:7px;left:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:4px solid var(--c);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.prog:focus-visible{outline:3px solid var(--c);outline-offset:2px;border-radius:8px}
+.zeit{margin:-3px 0 4px;text-align:center;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* ---------- Groessere Vorschau ---------- */
+.pvwrap .stage{height:min(58vh,540px)}
+.pvwrap.compact .stage{height:min(42vh,420px)}
+@media(min-width:900px){.pvwrap .stage,.pvwrap.compact .stage{height:min(66vh,640px)}}
+.grossb{position:absolute;right:10px;top:10px;z-index:3;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 14px var(--ui);cursor:pointer}
+.grossb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+body.gross{overflow:hidden}
+body.gross .pvwrap,body.gross .pvwrap.compact{position:fixed;inset:0;z-index:15;margin:0!important;padding:calc(8px + env(safe-area-inset-top)) 8px calc(4px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0e1013;box-shadow:none}
+body.gross .pvwrap .stage,body.gross .pvwrap.compact .stage{height:min(calc(100vh - 80px),calc((100vw - 16px) * 16 / 9));height:min(calc(100dvh - 80px),calc((100vw - 16px) * 16 / 9));margin:0}
+body.gross .pvwrap .row,body.gross .pvwrap #stageHint{display:none}
+body.gross .prog{flex:none}
+body.gross .zeit{color:#c6cad1}
+/* vier Reiter: lange Woerter wie „Unkenntlich“ muessen ganz hineinpassen */
+.seg.four{grid-template-columns:1fr 1fr 1fr minmax(max-content,1.25fr);gap:2px}.seg.four button{font-size:14px;padding:0 3px;white-space:nowrap}

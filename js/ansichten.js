@@ -4,6 +4,7 @@ let view=hadClub?'start':'setup',tab='start',lastCreate=hadClub?'media':'setup',
 const hasVid=()=>S.media.some(m=>m.type==='vid');
 function updSteps(){const k=STEPS.indexOf(view),n=5;if(tab==='create'&&k>=0)$('stepl').textContent=`Schritt ${k+1} von ${n}`}
 function show(v){
+  if(!EDIT.includes(v))grossAus();
   if(v!=='tpl')stopMinis();
   if(EDIT.includes(view)&&!EDIT.includes(v))stop();
   if(v!=='cut'){blurMode=false;selBlur=null}

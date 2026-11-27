@@ -10,7 +10,10 @@ $('ppBtn').onclick=e=>{e.stopPropagation();togglePlay();if(!paused)unlockSound()
 $('sndBtn').onclick=e=>{e.stopPropagation();unlockSound()};
 $('sndBtn').addEventListener('pointerdown',e=>e.stopPropagation());
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&EDIT.includes(view)&&$('done').hidden&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();togglePlay()}});
-function togglePlay(){paused=!paused;if(paused)pauseVids();cur=-1;updPlay();updSnd()}
+function togglePlay(){paused=!paused;if(paused)pauseVids();cur=-1;updPlay();updSnd();if(!paused)sofortAbspielen()}
+/* Handys (vor allem das iPhone) erlauben Ton nur, wenn das Video direkt im Antippen startet,
+   nicht erst beim nächsten Bild. Deshalb wird hier sofort gezeichnet und abgespielt. */
+function sofortAbspielen(){if(raf&&!recorder&&segs.length){cur=-1;render(pt)}}
 /* Ton: Browser erlauben Ton oft nur nach einem Antippen. Dann nicht still stumm schalten, sondern „Ton an“ anbieten. */
 let soundBlocked=false;
 function curSeg(){return segs.find(s=>pt>=s.t&&pt<s.t+s.d)}
@@ -31,7 +34,7 @@ function unlockSound(){
   vids.forEach(m=>{const v=m.el;v.muted=false;const p=v.play();
     if(p&&p.then)p.then(()=>{ok=true;soundBlocked=false;updSnd();if(m!==cur0)v.pause()}).catch(()=>{if(!ok){soundBlocked=true;updSnd()}if(m===cur0){v.muted=true;v.play().catch(()=>{})}})});
 }
-document.addEventListener('pointerdown',e=>{if(soundBlocked&&EDIT.includes(view)&&!e.target.closest('#sndBtn'))unlockSound()},true);
+document.addEventListener('pointerdown',e=>{if(soundBlocked&&EDIT.includes(view)&&!e.target.closest('#sndBtn,#prog'))unlockSound()},true);
 function render(t){
   let i=segs.findIndex(s=>t>=s.t&&t<s.t+s.d);if(i<0)i=segs.length-1;const s=segs[i];if(!s)return;
   if(i!==cur){
@@ -46,7 +49,7 @@ function render(t){
   if(st.loop&&total>1.4&&t>total-.6&&segs[0]){ctx.save();ctx.globalAlpha=cl((t-(total-.6))/.6);draw(segs[0],.01);ctx.restore()}
   drawSubs(t);
   if(st.bar){const bh=H*.009;ctx.fillStyle=hlCol();ctx.fillRect(0,st.barPos==='top'?0:H-bh,W*t/total,bh)}
-  $('pg').style.width=(t/total*100)+'%';placeSel();if(soundBlocked)updSnd();
+  zeigeStand(t);placeSel();if(soundBlocked)updSnd();
 }
 function frame(now){
   if(!paused)pt+=(now-last)/1000;last=now;

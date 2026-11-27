@@ -9,7 +9,7 @@ function renderCut(){
     const out=i>=max,b=document.createElement('button');b.className='clip'+(i===S.sel?' on':'')+(out?' out':'');b.setAttribute('aria-label','Clip '+(i+1)+' bearbeiten');
     const im=document.createElement('div');im.className='im';const nn=document.createElement('span');nn.className='n';nn.textContent=i+1;im.append(thumb(m),nn);
     const l=document.createElement('div');l.textContent=out?'nicht drin':sec(clipLen(m,i));
-    b.append(im,l);b.onclick=()=>{S.sel=S.sel===i?-1:i;seekClip();renderCut()};st.append(b);
+    b.append(im,l);b.onclick=()=>{S.sel=S.sel===i?-1:i;if(S.sel>=0&&paused){paused=false;updPlay()}seekClip();renderCut();if(S.sel>=0)sofortAbspielen()};st.append(b);
   });
   $('tempo').innerHTML=[[1.3,'Ruhig'],[1,'Normal'],[.7,'Schnell']].map(([v,l])=>`<button class="chip ${v===S.tempo?'on':''}" data-v="${v}">${l}</button>`).join('');
   const m=S.media[S.sel];$('ced').hidden=!m;$('cedHint').hidden=!!m;if(!m)return;
@@ -27,15 +27,14 @@ function renderCut(){
   if(out){o.innerHTML='';blurMode=false;return}
   $('trimBox').hidden=cedTab!=='len';blurMode=cedTab==='blur';
   if(cedTab==='fx'){o.innerHTML=`<p class="demo" style="margin-top:4px">Nur für diesen Clip. Für alle Clips stellst du das in Schritt 4 unter „Look und Effekte“ ein.</p><div class="row left">${[['','Wie alle'],...FX].map(([v,l])=>`<button class="chip ${(m.fx||'')===v?'on':''}" data-fx="${v}">${l}</button>`).join('')}</div>`;return}
-  if(cedTab==='blur'){const n=(m.blurs||[]).length;o.innerHTML=`<p class="hint" style="margin-top:4px">Tipp in der Vorschau auf ein Gesicht oder Kennzeichen. Dort wird verpixelt. Kreis ziehen = verschieben.</p>
+  if(cedTab==='blur'){const n=(m.blurs||[]).length;o.innerHTML=`<p class="hint" style="margin-top:4px">Tipp in der Vorschau auf ein Gesicht oder Kennzeichen. Dort wird verpixelt. Kreis ziehen = verschieben.${m.type==='vid'?' Im Video geht der Kreis mit.':''}</p>${spurHinweis(m)}
     <h3>Größe</h3><div class="row left">${[[.06,'Klein'],[.1,'Mittel'],[.16,'Groß']].map(([v,l])=>`<button class="chip ${Math.abs((selBlur?selBlur.r:blurSz)-v)<.001?'on':''}" data-bsz="${v}">${l}</button>`).join('')}</div>
-    <div class="row left" style="margin-top:10px"><button class="chip" data-bdel="sel" ${selBlur?'':'disabled'}>Markierte entfernen</button><button class="chip" data-bdel="all" ${n?'':'disabled'}>Alle entfernen (${n})</button></div>
-    ${m.type==='vid'?'<p class="demo">Bei Videos bleibt die Stelle fest. Bewegt sich die Person stark, lieber einen größeren Kreis nehmen.</p>':''}`;return}
+    <div class="row left" style="margin-top:10px"><button class="chip" data-bdel="sel" ${selBlur?'':'disabled'}>Markierte entfernen</button><button class="chip" data-bdel="all" ${n?'':'disabled'}>Alle entfernen (${n})</button></div>`;return}
   if(cedTab==='len'){o.innerHTML=(vid
     ?`<h3>Tempo von diesem Clip</h3><div class="row left">${[[.5,'Zeitlupe'],[1,'Normal'],[2,'Zeitraffer']].map(([v,l])=>`<button class="chip ${(m.rate||1)===v?'on':''}" data-rate="${v}">${l}</button>`).join('')}</div>
       <label class="toggle">Ton von diesem Clip<input type="checkbox" id="cSnd" ${(m.sound!=null?m.sound:S.sound)?'checked':''}></label>`
     :`<h3>Bewegung</h3><div class="row left">${[['in','Heranzoomen'],['out','Herauszoomen'],['none','Ruhig']].map(([v,l])=>`<button class="chip ${(m.move||'in')===v?'on':''}" data-move="${v}">${l}</button>`).join('')}</div>`);
-    const sn=$('cSnd');if(sn)sn.onchange=e=>{m.sound=e.target.checked;if(m.sound)unlockSound();cur=-1};return}
+    const sn=$('cSnd');if(sn)sn.onchange=e=>{m.sound=e.target.checked;if(!paused)sofortAbspielen();else cur=-1};return}
   o.innerHTML=`<label class="f" style="margin-top:6px">Eigener Text auf diesem Clip<input id="cTxt" maxlength="60"></label>`
     +`<h3>So sieht der Text aus</h3><div class="tstyles">${TSTY.map(([v,l])=>`<button class="tsb ${(m.ts||'band')===v?'on':''}" data-ts="${v}" aria-label="Textstil ${l}"><span class="ts-${v}">${v==='big'||v==='tag'?'TEXT':'Text'}</span><small>${l}</small></button>`).join('')}</div>`
     +`<p class="demo" id="capHint"></p><button class="chip" data-treset="1">Text zurück an den Standardplatz</button>`;
@@ -55,7 +54,7 @@ function updTrim(){
 }
 /* Zuschneiden mit Finger oder Maus */
 let tdrag=null,tRaf=0,cedTab='len';
-$('cedTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;cedTab=b.dataset.t;selBlur=null;if(cedTab==='blur')pausePlay();renderCut();seekClip()});
+$('cedTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;cedTab=b.dataset.t;selBlur=null;if(cedTab==='blur')pausePlay();renderCut();seekClip();if(!paused)sofortAbspielen()});
 $('trim').addEventListener('pointerdown',e=>{
   const m=S.media[S.sel];if(!m)return;const r=$('trim').getBoundingClientRect(),vid=m.type==='vid';
   const f=(e.clientX-r.left)/r.width,h=e.target.dataset.h;
@@ -78,7 +77,7 @@ function moveTrim(e){
     const s=segs.find(x=>x.k==='m'&&x.i===S.sel);if(s)seek(tdrag&&tdrag.kind==='r'?Math.max(s.t,s.t+s.d-.5):s.t+.01)});
 }
 $('trim').addEventListener('pointermove',moveTrim);
-const endTrim=()=>{if(!tdrag)return;tdrag=null;renderCut();seekClip();if(paused)togglePlay()};
+const endTrim=()=>{if(!tdrag)return;tdrag=null;renderCut();seekClip();if(paused)togglePlay();else sofortAbspielen()};
 $('trim').addEventListener('pointerup',endTrim);$('trim').addEventListener('pointercancel',endTrim);
 function capHintUpd(){const h=$('capHint');if(!h)return;const sg=segs.find(x=>x.k==='m'&&x.i===S.sel);h.textContent=sg&&sg.cap&&String(sg.cap).trim()?'Tipp den Text in der Vorschau an und zieh ihn, wohin du willst. Ecke ziehen = Größe.':'Dieser Clip hat gerade keinen Text. Schreib oben einen, dann kannst du ihn gestalten und verschieben.'}
 $('cedOpts').addEventListener('click',e=>{
@@ -90,7 +89,7 @@ $('cedOpts').addEventListener('click',e=>{
   if(b.dataset.move)m.move=b.dataset.move;
   if(b.dataset.ts)m.ts=b.dataset.ts;
   if(b.dataset.treset){delete m.tx;delete m.ty;delete m.tsz}
-  refresh();renderCut();seekClip();
+  refresh();renderCut();seekClip();if(!paused)sofortAbspielen();
 });
 $('cedDone').onclick=()=>{S.sel=-1;blurMode=false;selBlur=null;renderCut()};
 sortify($('strip'),ni=>{S.sel=ni;cutChanged()});

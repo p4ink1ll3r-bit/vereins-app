@@ -119,11 +119,13 @@
         <div class="bigplay" id="bigPlay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div>
         <button class="pp" id="ppBtn" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ppIcon" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
         <button class="sndb" id="sndBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Ton an</button>
+        <button class="grossb" id="grossBtn" type="button" aria-label="Vorschau groß ansehen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="grossPfad" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="grossText">Groß</span></button>
         <div class="recb" id="recBadge" hidden></div>
         <div class="subsel" id="subSel" hidden><i></i></div><div class="guide" id="guide" hidden></div>
         <div class="safe" id="safe" hidden><div class="t"></div><div class="b"></div><div class="r"><i></i><i></i><i></i></div><p>Hier liegen die Instagram-Knöpfe</p></div>
       </div>
-      <div class="prog"><i id="pg"></i></div>
+      <div class="prog" id="prog" role="slider" tabindex="0" aria-label="Im Video vor- und zurückspulen" aria-valuemin="0" aria-valuemax="100"><span class="spur"><i id="pg"></i></span><b id="pgKnopf"></b></div>
+      <p class="zeit" id="zeit">0:00 / 0:00</p>
       <div class="row"><button class="chip" id="playBtn" hidden></button><button class="chip" id="safeBtn">Instagram-Ansicht</button></div>
       <p class="demo" id="stageHint" hidden style="text-align:center">Untertitel antippen und ziehen · Ecke ziehen = Größe</p>
       </div>
@@ -144,8 +146,8 @@
           <div id="cedOpts"></div>
           <div class="row left" style="margin-top:12px"><button class="chip" id="mvL">‹ Früher</button><button class="chip" id="mvR">Später ›</button><button class="chip" id="del">Entfernen</button></div>
         </div>
-        <h3>Tempo</h3>
-        <div class="row left" id="tempo"></div>
+        <div id="tempoBox" hidden><h3>Tempo</h3>
+        <div class="row left" id="tempo"></div></div>
       </div>
 
       <div class="panel" id="p-adj" hidden>
@@ -238,6 +240,7 @@
     <div class="serie" id="serieBox" hidden></div>
     <div class="pv" id="pvBox"><div id="mk"><b>Dein Video wird erstellt …</b><div class="mkp"><i id="mkBar"></i></div><small>Dauert so lang wie das Video selbst.</small></div><video id="outV" playsinline controls muted loop hidden></video></div>
     <p class="demo" id="techLine" style="text-align:center;margin:6px 0 0"></p>
+    <p class="warn" id="spurWarn" hidden></p>
     <div id="chkBox"></div>
     <div class="row" style="margin-top:12px"><button class="btn sec" id="saveG">In Galerie speichern</button><button class="btn" id="postIG">Bei Instagram posten</button></div>
     <p class="warn" id="shareMsg" hidden></p>
@@ -389,6 +392,9 @@
 <script src="js/kalender.js"></script>
 <script src="js/fenster.js"></script>
 <script src="js/leiste.js"></script>
+<script src="js/spulen.js"></script>
+<script src="js/verfolgen.js"></script>
+<script src="js/gross.js"></script>
 <script src="js/navigation.js"></script>
 <script src="js/start.js"></script>
 </body>

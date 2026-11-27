@@ -170,13 +170,15 @@ $('subBox').addEventListener('click',e=>{
 const stage=$('stage');let drag=null;
 function cpos(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
 stage.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#ppBtn,#sndBtn'))return;
+  if(e.target.closest('#ppBtn,#sndBtn,#grossBtn'))return;
   if(view==='cut'&&blurMode&&S.sel>=0){
     const m=S.media[S.sel],r=m&&m.rect,p=cpos(e);if(!r)return;
     const u=(p.x-r.x)/r.w,v=(p.y-r.y)/r.h;if(u<0||u>1||v<0||v>1)return;
-    m.blurs=m.blurs||[];let b=m.blurs.find(x=>Math.hypot((x.u-u)*r.w,(x.v-v)*r.h)<x.r*Math.min(r.w,r.h)+12);
-    if(!b){b={u,v,r:blurSz};m.blurs.push(b)}
-    selBlur=b;pausePlay();drag={kind:'blur',b,r,p0:p,u0:b.u,v0:b.v,moved:false};
+    const t0=m.type==='vid'?m.el.currentTime:0,wo=x=>m.type==='vid'?spurStelle(x,t0):{u:x.u,v:x.v,f:1};
+    m.blurs=m.blurs||[];let b=m.blurs.find(x=>{const q=wo(x);return Math.hypot((q.u-u)*r.w,(q.v-v)*r.h)<x.r*q.f*Math.min(r.w,r.h)+12}),neu=false;
+    if(!b){b={u,v,r:blurSz};m.blurs.push(b);neu=true}
+    else{const q=wo(b);b.u=q.u;b.v=q.v}
+    b.zieht=true;selBlur=b;pausePlay();drag={kind:'blur',b,r,m,t0,neu,p0:p,u0:b.u,v0:b.v,moved:false};
     try{stage.setPointerCapture(e.pointerId)}catch(err){}return;
   }
   const p=cpos(e);drag={kind:'tap',p0:p,moved:false};
@@ -219,7 +221,12 @@ stage.addEventListener('pointermove',e=>{
 });
 const endDrag=()=>{
   $('guide').hidden=true;if(!drag)return;
-  if(drag.kind==='blur'){drag=null;renderCut();return}
+  if(drag.kind==='blur'){
+    const {b,m,t0,neu,moved}=drag;drag=null;
+    /* neue oder verschobene Stelle im Video: ab hier mitverfolgen */
+    if(m.type==='vid'&&(neu||moved||!b.spur)){b.zieht=true;verfolge(m,b,t0,neu||!b.spur)}else delete b.zieht;
+    renderCut();return;
+  }
   if(!drag.moved){
     if(drag.kind==='tap'){if(selSub)selSub=false;else togglePlay()}
     else if(view==='sub'&&subTab==='text'){const tt=pt-S.subs.off,ch=chunks.find(c=>tt>=c.s&&tt<c.e);if(ch){selW=S.subs.words.indexOf(ch.ws[0]);renderSub()}}

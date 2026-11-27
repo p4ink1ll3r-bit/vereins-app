@@ -33,7 +33,7 @@ function vidSrc(m){
   if(m.type!=='vid')return m.el;const v=m.el;
   if(v.readyState>=2&&!v.seeking&&v.videoWidth){
     if(!m.lc){m.lc=document.createElement('canvas');const k=Math.min(1,540/Math.max(v.videoWidth,v.videoHeight));m.lc.width=Math.round(v.videoWidth*k);m.lc.height=Math.round(v.videoHeight*k)}
-    try{m.lc.getContext('2d').drawImage(v,0,0,m.lc.width,m.lc.height);m.lcOk=true}catch(e){}
+    try{m.lc.getContext('2d').drawImage(v,0,0,m.lc.width,m.lc.height);m.lcOk=true;m.lcT=v.currentTime}catch(e){}
     return v}
   return m.lcOk?m.lc:(m.sm||v);
 }

@@ -24,13 +24,16 @@ function fxApply(m,l,d){
   else if(f==='shake'&&l<.55){const a=18*(1-l/.55);dx=Math.sin(l*71)*a;dy=Math.cos(l*53)*a*.6}
   if(z!==1||dx||dy){ctx.translate(W/2+dx,H/2+dy);ctx.scale(z,z);ctx.translate(-W/2,-H/2)}
 }
-let blurMode=false,selBlur=null,blurSz=.1;const pixC=document.createElement('canvas');pixC.width=pixC.height=12;
+let blurMode=false,selBlur=null,blurSz=.1;const pixC=document.createElement('canvas');pixC.width=pixC.height=7; /* wenige grobe Bloecke, damit ein Gesicht nicht erkennbar bleibt */
 function drawBlurs(m,src,r,q){
   if(!m.blurs||!m.blurs.length)return;
   const iw=src.videoWidth||src.naturalWidth||src.width,ih=src.videoHeight||src.naturalHeight||src.height,g=pixC.getContext('2d');
+  /* Zeitpunkt des Bildes, das wirklich gezeichnet wird (Video, letztes gutes Bild oder Standbild) */
+  const bt=m.type!=='vid'?0:src===m.el?m.el.currentTime:src===m.lc?(m.lcT||0):.15;
   for(const b of m.blurs){
-    const cx=r.x+b.u*r.w,cy=r.y+b.v*r.h,rad=b.r*Math.min(r.w,r.h),sr=b.r*Math.min(iw,ih);
-    try{g.clearRect(0,0,12,12);g.drawImage(src,b.u*iw-sr,b.v*ih-sr,sr*2,sr*2,0,0,12,12)}catch(e){}
+    const p=m.type==='vid'?spurStelle(b,bt):{u:b.u,v:b.v,f:1},br=b.r*p.f;
+    const cx=r.x+p.u*r.w,cy=r.y+p.v*r.h,rad=br*Math.min(r.w,r.h),sr=br*Math.min(iw,ih);
+    try{g.clearRect(0,0,7,7);g.drawImage(src,p.u*iw-sr,p.v*ih-sr,sr*2,sr*2,0,0,7,7)}catch(e){}
     ctx.save();ctx.beginPath();ctx.arc(cx,cy,rad,0,7);ctx.clip();ctx.imageSmoothingEnabled=false;ctx.drawImage(pixC,cx-rad,cy-rad,rad*2,rad*2);ctx.restore();
     if(q&&view==='cut'&&blurMode&&S.sel===q.i&&!mini&&!recorder&&ctx===mainCtx){ctx.save();ctx.setLineDash([12,8]);ctx.lineWidth=b===selBlur?7:4;ctx.strokeStyle=b===selBlur?S.club.color:'#fff';ctx.beginPath();ctx.arc(cx,cy,rad,0,7);ctx.stroke();ctx.restore()}
   }

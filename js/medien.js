@@ -83,7 +83,17 @@ function sample(i){
 }
 $('sample').onclick=async()=>{if(!S.started)S.started=Date.now();for(let i=0;i<6&&S.media.length<20;i++){const im=sample(i);try{await im.decode()}catch(e){}S.media.push({type:'img',el:im,url:im.src,len:null,sm:small(im)})}renderGrid()};
 function small(im){const iw=im.naturalWidth||im.videoWidth||1,ih=im.naturalHeight||im.videoHeight||1,c=document.createElement('canvas'),k=Math.min(1,480/Math.max(iw,ih));c.width=Math.max(1,Math.round(iw*k));c.height=Math.max(1,Math.round(ih*k));try{c.getContext('2d').drawImage(im,0,0,c.width,c.height)}catch(e){}return c}
-function sortify(el,after){if(!window.Sortable)return;Sortable.create(el,{animation:150,delay:150,delayOnTouchOnly:true,draggable:'>:not(.add)',onMove:e=>!e.related.classList.contains('add'),filter:'.x',preventOnFilter:false,ghostClass:'sortable-ghost',onEnd:e=>{if(e.oldIndex===e.newIndex)return;const [m]=S.media.splice(e.oldIndex,1);S.media.splice(e.newIndex,0,m);after(e.newIndex)}})}
+/* Halten und ziehen. forceFallback: auf allen Handys dieselbe Finger-Steuerung statt der des jeweiligen Browsers. */
+function sortify(el,after){
+  if(!window.Sortable)return;
+  /* sonst öffnet das Handy beim langen Drücken sein eigenes Bild-Menü */
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  Sortable.create(el,{animation:180,delay:220,delayOnTouchOnly:true,touchStartThreshold:8,
+    forceFallback:true,fallbackOnBody:true,fallbackTolerance:4,fallbackClass:'zieh-schwebt',chosenClass:'zieh-gewaehlt',ghostClass:'sortable-ghost',
+    draggable:'>:not(.add)',onMove:e=>!e.related.classList.contains('add'),filter:'.x',preventOnFilter:false,
+    onChoose:()=>{if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}},
+    onEnd:e=>{if(e.oldIndex===e.newIndex)return;const [m]=S.media.splice(e.oldIndex,1);S.media.splice(e.newIndex,0,m);after(e.newIndex)}});
+}
 sortify($('grid'),()=>renderGrid());
 $('file').onchange=e=>{const l=[...e.target.files];e.target.value='';addFiles(l)};
 

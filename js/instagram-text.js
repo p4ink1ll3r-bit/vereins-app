@@ -77,6 +77,7 @@ $('otherCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('othe
 let doneTok=0,doneFmt='reel',fmtCache={},serieC=[];
 const FMT_HINT={reel:'Fürs Profil und den Reels-Bereich',story:'Kurzversion, höchstens 15 Sekunden. Sticker setzt du danach in Instagram.',serie:'Bis zu 10 Fotos zum Durchwischen, Format 4:5'};
 async function openDone(){
+  grossAus();refresh();spurWarnung();
   const s=Math.max(1,Math.round((Date.now()-(S.started||Date.now()))/1000)),m=Math.floor(s/60);
   $('doneTxt').textContent=`In ${m?m+' Min. ':''}${s%60} Sek. von der Auswahl zum fertigen Video.`;
   capIdx=0;$('cap').value=captions()[0];tagSel=tagIdeas().slice(0,5);renderTags();
