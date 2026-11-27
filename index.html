@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vereins-App (Testversion)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Anton&family=Bebas+Neue&family=Montserrat:wght@800&family=Poppins:wght@700&family=Bangers&family=Luckiest+Guy&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="back" id="back" aria-label="Zurück">‹</button>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="stepl" id="stepl"></span>
+  </header>
+  <main>
+    <section class="view" id="v-setup" hidden>
+      <h1 id="setupH">Einmal einrichten</h1>
+      <p class="lead" id="setupL"></p>
+      <label class="f">Name des Vereins<input id="cName" autocomplete="off" maxlength="50"></label>
+      <div style="font-weight:600">Vereinsfarbe</div>
+      <div class="sw" id="sw"></div>
+      <label class="f">Instagram-Name<input id="cInsta" autocomplete="off" maxlength="30"></label>
+      <div style="font-weight:600">Vereinslogo</div>
+      <div class="logobox"><div class="lprev" id="lprev"></div><div><label class="chip lup">Logo hochladen<input type="file" id="logoIn" accept="image/*"></label> <button class="chip" id="logoDel" hidden>Entfernen</button><p class="demo" style="margin:6px 0 0">Ohne Logo nehmen wir eure Anfangsbuchstaben.</p></div></div>
+      <div id="setExtra" hidden>
+        <details class="help"><summary>Gelernte Wörter für Untertitel <span id="lwCnt"></span></summary>
+          <p>Wörter, die du in den Untertiteln korrigierst, schreibt die App beim nächsten Mal von selbst richtig. Praktisch bei Dialekt und Namen.</p>
+          <div class="row left" id="lwList"></div></details>
+        <details class="help"><summary>Wir haben noch kein Instagram</summary>
+          <ol><li>Instagram aufs Handy laden und ein Konto mit einer E-Mail-Adresse des Vereins anlegen, nicht mit der privaten.</li>
+          <li>Als Namen den Verein nehmen, zum Beispiel „ff_musterdorf“, und das Logo als Profilbild.</li>
+          <li>In den Instagram-Einstellungen auf ein professionelles Konto umstellen. Das kostet nichts.</li>
+          <li>Die Zugangsdaten beim Vorstand hinterlegen, damit nicht alles an einer Person hängt.</li>
+          <li>Den Instagram-Namen oben eintragen. Fertig.</li></ol></details>
+        <details class="help"><summary>Was dürfen wir posten?</summary>
+          <ul><li>Personen nur, wenn sie einverstanden sind. Bei Kindern und Jugendlichen müssen die Eltern zustimmen.</li>
+          <li>Einsätze: keine Betroffenen, keine Verletzten, keine Kennzeichen, keine Hausnummern. Erst posten, wenn der Einsatz vorbei ist und der Kommandant einverstanden ist.</li>
+          <li>Im Zweifel lieber Fahrzeuge, Geräte und Rücken zeigen als Gesichter.</li>
+          <li>Keine fremde Musik ins Video legen. Musik wählt ihr bei Bedarf direkt in Instagram aus.</li></ul>
+          <p>Das sind Faustregeln und keine Rechtsberatung. Fragt im Zweifel euren Kreisfeuerwehrverband oder die Gemeinde.</p></details>
+        <details class="help"><summary>Vorlage: Einverständnis für Fotos</summary>
+          <p>Zum Ausdrucken und Unterschreiben lassen. Muster ohne Gewähr, bitte vor der Verwendung prüfen lassen, zum Beispiel vom Verband.</p>
+          <textarea id="consT" rows="10" readonly aria-label="Vorlage Einverständnis"></textarea>
+          <button class="chip" id="consCopy" style="margin-top:8px">Kopieren</button></details>
+      </div>
+      <div id="resetBox" hidden style="margin-top:18px"><button class="chip" id="reset">Prototyp zurücksetzen</button></div>
+    </section>
+
+    <section class="view" id="v-media" hidden>
+      <h1>Neues Video</h1>
+      <p class="club" id="clubLine"></p>
+      <p class="warn" id="presetInfo" hidden></p>
+      <p class="lead" id="mediaLead" role="status">Wähl 3 bis 15 Fotos oder Videos aus. Den Rest machen wir zusammen.</p>
+      <label class="pick" id="pickBig"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Fotos und Videos auswählen<small>aus deiner Galerie</small><input type="file" id="file" accept="image/*,video/*" multiple></label>
+      <div class="grid" id="grid"></div>
+
+      <p class="drag" id="dragHint" hidden>Halten und ziehen, um die Reihenfolge zu ändern.</p>
+      <div class="xcard" id="xcard" hidden>
+        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> Schnell fertig</b>
+        <p>Schreib in einem Satz, was passiert ist. Den Rest machen wir: Vorlage, Text und Stichwörter.</p>
+        <input id="xIn" maxlength="120" placeholder="z. B. Herbstübung am Samstag, lief super" aria-label="Was ist passiert?">
+        <button class="btn" id="xGo">Video automatisch erstellen</button>
+        <p class="demo" style="text-align:center">Lieber selbst gestalten? Dann unten auf „Weiter“.</p>
+      </div>
+      <button class="link" id="sample">Keine Fotos zur Hand? Beispielbilder nehmen</button>
+      <div id="ideas"></div>
+      <div id="histBox"></div>
+    </section>
+
+    <section class="view" id="v-tpl" hidden>
+      <h1>Wähl eine Vorlage</h1>
+      <p class="lead">Wisch durch, die Vorschau zeigt schon deine Fotos.</p>
+      
+      <div class="cats" id="cats"></div>
+      <div class="lays" id="tiles"></div>
+      <div class="carnav"><button class="carbtn" id="carPrev" aria-label="Vorherige Vorlage">‹</button><div class="cardots" id="cardots"></div><button class="carbtn" id="carNext" aria-label="Nächste Vorlage">›</button></div>
+      <div class="carmeta"><p id="carInfo"></p></div>
+    </section>
+
+    <section class="view" id="v-edit" hidden>
+      <h1 id="editH">Der Schnitt</h1>
+      <div class="pvwrap" id="pvwrap">
+      <div class="stage" id="stage" title="Antippen: Pause / Abspielen">
+        <canvas id="cv" width="720" height="1280"></canvas>
+        <div class="bigplay" id="bigPlay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div>
+        <button class="pp" id="ppBtn" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ppIcon" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+        <button class="sndb" id="sndBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Ton an</button>
+        <div class="recb" id="recBadge" hidden></div>
+        <div class="subsel" id="subSel" hidden><i></i></div><div class="guide" id="guide" hidden></div>
+        <div class="safe" id="safe" hidden><div class="t"></div><div class="b"></div><div class="r"><i></i><i></i><i></i></div><p>Hier liegen die Instagram-Knöpfe</p></div>
+      </div>
+      <div class="prog"><i id="pg"></i></div>
+      <div class="row"><button class="chip" id="playBtn" hidden></button><button class="chip" id="safeBtn">Instagram-Ansicht</button></div>
+      <p class="demo" id="stageHint" hidden style="text-align:center">Untertitel antippen und ziehen · Ecke ziehen = Größe</p>
+      </div>
+      <div class="panels">
+
+      <div class="panel" id="p-cut">
+        <p class="hint" id="cutInfo"></p>
+        <div class="strip" id="strip"></div>
+        <p class="hint" id="cedHint" style="margin-top:4px">Tipp einen Clip an, um ihn zu bearbeiten.</p>
+        <div class="ced" id="ced" hidden>
+          <div class="cedh"><b id="cedT"></b><button class="chip" id="cedDone">Fertig</button></div>
+          <div class="seg four" id="cedTabs"><button data-t="len">Länge</button><button data-t="txt">Text</button><button data-t="fx">Effekt</button><button data-t="blur">Unkenntlich</button></div>
+          <div id="trimBox">
+            <div class="trim" id="trim"><div class="film" id="film"></div><div class="tsel" id="tsel"><i class="h l" data-h="l"></i><i class="h r" data-h="r"></i></div></div>
+            <p class="tinfo" id="tinfo"></p>
+          </div>
+          <p class="hint" id="cedOut" hidden>Dieser Clip ist nicht im Video, weil die Vorlage schon voll ist. Schieb ihn mit „Früher“ nach vorne.</p>
+          <div id="cedOpts"></div>
+          <div class="row left" style="margin-top:12px"><button class="chip" id="mvL">‹ Früher</button><button class="chip" id="mvR">Später ›</button><button class="chip" id="del">Entfernen</button></div>
+        </div>
+        <h3>Tempo</h3>
+        <div class="row left" id="tempo"></div>
+      </div>
+
+      <div class="panel" id="p-adj" hidden>
+        <details class="sec" open><summary>Texte</summary><div id="fields"></div></details>
+        <details class="sec" id="secLook"><summary>Look und Effekte <small id="lookSum"></small></summary>
+          <h4>Farbe</h4><div class="lookpick" id="lookSel"></div>
+          <label class="toggle"><span>Auto-Verbessern<small>gleicht die Helligkeit der Fotos an</small></span><input type="checkbox" id="optAuto"></label>
+          <h4>Effekt für alle Clips</h4><div class="row left" id="fxSel"></div>
+          <p class="demo">Einzelne Clips kannst du in Schritt 3 anders einstellen.</p>
+        </details>
+        <details class="sec" id="secTon"><summary>Ton <small id="tonSum"></small></summary>
+          <label class="toggle" id="soundRow" hidden>Originalton der Videos<input type="checkbox" id="optSound"></label>
+          <div id="voiceBox"></div>
+        </details>
+        <details class="sec"><summary>Mehr</summary>
+          <h4>Vorlage wechseln</h4><select id="tplSel" class="sel" aria-label="Vorlage wechseln"></select>
+          <h4>Bausteine</h4>
+          <label class="toggle">Intro mit Vereinslogo<input type="checkbox" id="optIntro"></label>
+          <label class="toggle">Abschlusskarte mit Instagram-Name<input type="checkbox" id="optOutro"></label>
+        </details>
+      </div>
+
+      <div class="panel" id="p-sub" hidden>
+        <div id="subBox"></div>
+      </div>
+    </div>
+    </section>
+
+    <section class="view" id="v-fotobox" hidden>
+      <h1>Fotobox</h1>
+      <p class="lead">Alle sammeln ihre Fotos an einem Ort. Gäste scannen den QR-Code und laden hoch, ganz ohne App und ohne Anmeldung.</p>
+      <div class="cats" id="boxSel"></div>
+      <div class="qrcard">
+        <div class="qr" id="qr" role="img" aria-label="QR-Code zum Hochladen"></div>
+        <div class="qrt"><b id="boxName"></b><p id="boxLink"></p>
+          <div class="row left"><button class="chip" id="qrBig">QR-Code groß zeigen</button><button class="chip" id="linkCopy">Link kopieren</button></div></div>
+      </div>
+      <button class="link" id="guestPrev">So sieht es für Gäste aus</button>
+      <p class="demo">Testversion: Der QR-Code öffnet die Gäste-Seite. Uploads bleiben aber auf dem Handy, das hochlädt, und kommen noch nicht beim Verein an. Gemeinsam sammeln geht erst in der fertigen App.</p>
+      <div class="boxhead"><h3 id="boxCnt">Eingegangen</h3></div>
+      <div class="seg two" id="boxKind"><button data-k="img" class="on">Fotos</button><button data-k="vid">Videos</button></div>
+      <div class="folders" id="boxFolders"></div>
+      <div id="folderView" hidden>
+        <div class="fhead"><button class="back" id="folderBack" aria-label="Zurück zu den Ordnern">‹</button><div><b id="folderT"></b><small id="folderS"></small></div><button class="chip" id="boxAll">Alle auswählen</button></div>
+        <div class="grid" id="boxGrid"></div>
+      </div>
+      <p class="empty" id="boxEmpty">Noch keine Fotos da. Häng den QR-Code beim Fest auf oder schick den Link in die WhatsApp-Gruppe.</p>
+      <button class="link" id="boxSample">Zum Ausprobieren: Beispiel-Uploads hinzufügen</button>
+      <p class="demo">Nur ihr als Vereins-Admins seht alle Fotos. Gäste sehen nur ihre eigenen Uploads.</p>
+    </section>
+
+    <section class="view" id="v-feste" hidden>
+      <h1>Feste in der Nähe</h1>
+      <button class="locpill" id="locBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="locName">Standort wählen</span><em>ändern</em></button>
+      <p class="where">Feste sind Beispieldaten, frei erfunden</p>
+      <div class="rbox">
+        <div class="rhead"><label for="rIn">Umkreis</label><b id="rVal">25 km</b></div>
+        <input type="range" id="rIn" min="5" max="100" step="5" value="25" aria-label="Umkreis in Kilometern">
+        <div class="rscale"><span>5 km</span><span>50 km</span><span>100 km</span></div>
+      </div>
+      <div class="row left" style="margin:12px 0 4px"><button class="chip" id="onlySaved" aria-pressed="false"><span class="hs">♥</span> Nur gemerkte<span id="savedCnt"></span></button></div>
+      <p class="hint" id="evCount" style="margin:8px 0 10px"></p>
+      <div id="evList"></div>
+      <div class="cta"><b>Euer Verein feiert?</b><p>Tragt euer Fest ein, dann taucht es hier auf, und das Ankündigungs-Video gibt's gleich dazu.</p><button class="btn" id="addEv">Fest eintragen</button></div>
+    </section>
+    <p class="note">App, Testversion · Musterverein, Feste und Beispielbilder sind erfunden</p>
+  </main>
+  <div class="bar" id="boxBar" hidden><div class="in"><button class="btn sec quick" id="boxDel">Löschen</button><button class="btn" id="boxUse">Video machen</button></div></div>
+  <div class="bar" id="bar"><div class="in"><button class="btn sec quick" id="quick" hidden>Passt so</button><button class="btn" id="next">Weiter</button></div></div>
+</div>
+
+<nav class="tabs" aria-label="Bereiche"><div class="in">
+  <button data-tab="create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>Video</button>
+  <button data-tab="fotobox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>Fotobox</button>
+  <button data-tab="feste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Feste</button>
+  <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Einstellungen</button>
+</div></nav>
+
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="busy" id="busy" hidden><div><i></i><span id="busyT">Dein Video wird geschnitten …</span><button class="link" id="busyX" hidden>Abbrechen</button></div></div>
+
+<div class="sheet" id="done" hidden>
+  <div class="in">
+    <div class="big">Fertig!</div>
+    <p class="demo" id="doneTxt" style="margin:2px 0 10px"></p>
+    <div class="autob" id="autoBox" hidden><span id="autoT"></span> <button class="chip" id="autoEdit">Video anpassen</button></div>
+    <div class="seg three" id="fmtSel"><button data-f="reel" class="on">Reel</button><button data-f="story">Story</button><button data-f="serie">Fotoserie</button></div>
+    <p class="demo" id="fmtHint" style="text-align:center;margin:-4px 0 0"></p>
+    <div class="serie" id="serieBox" hidden></div>
+    <div class="pv" id="pvBox"><div id="mk"><b>Dein Video wird erstellt …</b><div class="mkp"><i id="mkBar"></i></div><small>Dauert so lang wie das Video selbst.</small></div><video id="outV" playsinline controls muted loop hidden></video></div>
+    <p class="demo" id="techLine" style="text-align:center;margin:6px 0 0"></p>
+    <div id="chkBox"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sec" id="saveG">In Galerie speichern</button><button class="btn" id="postIG">Bei Instagram posten</button></div>
+    <p class="warn" id="shareMsg" hidden></p>
+    <details id="dText" open><summary>Text und Stichwörter</summary>
+      <textarea id="cap" rows="5" maxlength="2200" aria-label="Text für Instagram"></textarea>
+      <div class="row left" style="margin-top:8px"><button class="chip" id="capNext">Anderer Vorschlag</button><button class="chip" id="copyT">Kopieren</button></div>
+      <p class="demo" style="margin-top:12px">Stichwörter (Hashtags) antippen zum An- und Ausschalten · <span id="tagCnt"></span> (Instagram erlaubt höchstens 5)</p>
+      <div class="row left" id="tags" style="margin-top:6px"></div>
+    </details>
+    <details id="dCover"><summary>Titelbild</summary>
+      <div class="coverbox"><canvas id="coverCv" width="270" height="480" aria-label="Titelbild"></canvas>
+      <div><label class="f">Text auf dem Titelbild<input id="coverT" maxlength="40"></label>
+      <div class="row left"><button class="chip" id="coverNext">Anderes Foto</button><button class="chip" id="coverStyle">Anderer Stil</button></div>
+      <p class="demo">So sieht euer Video im Instagram-Profil aus.</p></div></div>
+    </details>
+    <details id="dOther"><summary>Für WhatsApp und Facebook</summary>
+      <p class="demo">Derselbe Text ohne Stichwörter. Das Video teilst du über „In Galerie speichern“ oder das Teilen-Menü.</p>
+      <textarea id="otherT" rows="5" aria-label="Text für WhatsApp und Facebook"></textarea>
+      <button class="chip" id="otherCopy" style="margin-top:8px">Kopieren</button>
+    </details>
+    <details id="pressBox"><summary>Fürs Gemeindeblatt oder die Zeitung</summary>
+      <p class="demo">Ein kurzer Bericht, schon fertig formuliert. Einfach kopieren und mit einem Foto an die Gemeinde schicken.</p>
+      <textarea id="press" rows="8" aria-label="Text fürs Gemeindeblatt"></textarea>
+      <button class="chip" id="pressCopy" style="margin-top:8px">Kopieren</button>
+    </details>
+    <div class="row" style="margin-top:16px"><button class="btn sec" id="doneBack">Zur Vorschau</button><button class="btn sec" id="doneNew">Neues Video</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="addSheet" hidden>
+  <div class="in">
+    <div id="addForm">
+      <h1 style="margin-top:0">Euer Fest eintragen</h1>
+      <label class="f">Was wird gefeiert?<input id="aT" maxlength="60" placeholder="z. B. Sommerfest"></label>
+      <label class="f">Datum<input id="aD" type="date"></label>
+      <label class="f">Uhrzeit<input id="aZ" maxlength="30" placeholder="z. B. ab 14 Uhr"></label>
+      <label class="f">Ort<input id="aO" maxlength="60" placeholder="z. B. Am Feuerwehrhaus"></label>
+      <p class="warn" id="aErr" hidden>Bitte Name und Datum eintragen.</p>
+      <div class="row"><button class="btn sec" id="aCancel">Abbrechen</button><button class="btn" id="aSave">Eintragen</button></div>
+    </div>
+    <div id="addDone" hidden>
+      <div class="big">Eingetragen!</div>
+      <p id="addDoneT" style="font-size:17px"></p>
+      <div class="row"><button class="btn sec" id="aLater">Später</button><button class="btn" id="aAnn">Ankündigung jetzt machen</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="qrSheet" hidden>
+  <div class="in" style="text-align:center">
+    <h1 style="margin-top:0" id="qrBigT"></h1>
+    <div class="qr big" id="qrBigBox"></div>
+    <p class="lead" style="margin:10px 0 4px">Handy-Kamera drauf halten, Fotos auswählen, fertig.</p>
+    <p class="demo" id="qrBigL"></p>
+    <div class="row"><button class="btn sec" id="qrClose">Schließen</button></div>
+  </div>
+</div>
+
+<div class="sheet guest" id="guestSheet" hidden>
+  <div class="in">
+    <div class="gtop"><span class="gav" id="gAv"></span><div><b id="gClub"></b><small>Fotobox</small></div></div>
+    <div id="gForm">
+      <h1 style="margin-top:6px" id="gTitle"></h1>
+      <p class="lead">Lade deine Fotos und Videos hoch. Der Verein macht daraus vielleicht ein Video für Instagram.</p>
+      <label class="pick"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Fotos und Videos auswählen<small>aus deiner Galerie</small><input type="file" id="gFile" accept="image/*,video/*" multiple></label>
+      <p class="hint" id="gSel"></p>
+      <label class="f">Dein Name (freiwillig)<input id="gName" maxlength="40" placeholder="z. B. Sepp"></label>
+      <label class="toggle chkT" style="background:var(--bg);color:var(--ink)"><span>Ich habe die Fotos selbst gemacht. Alle, die darauf zu sehen sind, sind einverstanden, dass der Verein sie zeigt. Bei Kindern die Eltern.</span><input type="checkbox" id="gOk"></label>
+      <div class="row"><button class="btn sec" id="gCancel">Zurück</button><button class="btn" id="gUp" disabled>Hochladen</button></div>
+      <p class="demo">Testversion: Deine Fotos bleiben auf diesem Handy und kommen noch nicht beim Verein an.</p>
+    </div>
+    <div id="gDone" hidden style="text-align:center">
+      <div class="big">Danke!</div>
+      <p id="gDoneT" style="font-size:17px"></p>
+      <div class="row"><button class="btn sec" id="gMore">Noch mehr hochladen</button><button class="btn" id="gClose">Fertig</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="locSheet" hidden>
+  <div class="in">
+    <h1 style="margin-top:0">Wo sucht ihr?</h1>
+    <p class="lead">Damit wir euch Feste in eurer Nähe zeigen.</p>
+    <button class="btn" id="gpsBtn" style="width:100%">Meinen Standort verwenden</button>
+    <p class="warn" id="gpsMsg" hidden></p>
+    <p class="orline"><span>oder</span></p>
+    <label class="f">Postleitzahl<input id="plzIn" inputmode="numeric" maxlength="5" placeholder="z. B. 94234" autocomplete="postal-code"></label>
+    <p class="warn" id="plzMsg" hidden></p>
+    <div class="row"><button class="btn sec" id="locCancel">Abbrechen</button><button class="btn" id="plzGo">Suchen</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="evSheet" hidden>
+  <div class="in">
+    <h1 id="evT" style="margin-top:0"></h1>
+    <p class="lead" id="evC" style="margin:0"></p>
+    <dl class="kv" id="evKv"></dl>
+    <p id="evD" style="margin:0 0 18px"></p>
+    <div class="row"><button class="btn sec" id="evClose">Schließen</button><button class="btn" id="evSave">Merken</button><button class="btn" id="evVid" hidden>Video dazu</button></div>
+    <div class="row"><button class="link" id="evDel" hidden>Eintrag löschen</button></div>
+  </div>
+</div>
+
+<script src="js/grundlagen.js"></script>
+<script src="js/ansichten.js"></script>
+<script src="js/medien.js"></script>
+<script src="js/video-bauen.js"></script>
+<script src="js/look-effekte.js"></script>
+<script src="js/untertitel-darstellung.js"></script>
+<script src="js/abspielen.js"></script>
+<script src="js/schnitt.js"></script>
+<script src="js/sprachaufnahme.js"></script>
+<script src="js/anpassen.js"></script>
+<script src="js/untertitel.js"></script>
+<script src="js/spracherkennung.js"></script>
+<script src="js/export.js"></script>
+<script src="js/instagram-text.js"></script>
+<script src="js/feste.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/express.js"></script>
+<script src="js/ideen.js"></script>
+<script src="js/fest-eintragen.js"></script>
+<script src="js/gemeindeblatt.js"></script>
+<script src="js/titelbild.js"></script>
+<script src="js/gedaechtnis.js"></script>
+<script src="js/fotobox.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>
