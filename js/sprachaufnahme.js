@@ -1,9 +1,10 @@
 /* ---------- Drübersprechen ---------- */
 let vrec=null,vrecT=0,vrecIv=0,vMsgT='';
 function syncVoice(){
+  if(S.voice)S.voice.el.muted=vorschauStumm&&!recorder;
   const v=S.voice;if(!v)return;const a=v.el;
   const want=!vrec&&!paused&&(EDIT.includes(view)||recorder)&&pt<v.dur;
-  if(want){if(a.paused){try{a.currentTime=pt}catch(e){}const p=a.play();if(p&&p.catch)p.catch(()=>{soundBlocked=true;updSnd()})}else if(Math.abs(a.currentTime-pt)>.3){try{a.currentTime=pt}catch(e){}}}
+  if(want){if(a.paused){try{a.currentTime=pt}catch(e){}const p=a.play();if(p&&p.catch)p.catch(e=>{if(istVerbot(e)){soundBlocked=true;updSnd()}})}else if(Math.abs(a.currentTime-pt)>.3){try{a.currentTime=pt}catch(e){}}}
   else if(!a.paused)a.pause();
 }
 async function setVoice(blob,durHint){

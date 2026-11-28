@@ -610,3 +610,12 @@ body.gross .prog{flex:none}
 body.gross .zeit{color:#c6cad1}
 /* vier Reiter: lange Woerter wie „Unkenntlich“ muessen ganz hineinpassen */
 .seg.four{grid-template-columns:1fr 1fr 1fr minmax(max-content,1.25fr);gap:2px}.seg.four button{font-size:14px;padding:0 3px;white-space:nowrap}
+
+/* ---------- Lautsprecher in der Vorschau ---------- */
+.sndb{right:10px;bottom:10px;width:auto;min-width:48px;height:48px;justify-content:center;padding:0 12px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;box-shadow:none;animation:none}
+.sndb svg{width:25px;height:25px}
+.sndb #sndText[hidden]{display:none}
+.sndb.aus{background:rgba(0,0,0,.75)}
+/* der Browser blockiert den Ton: auffaellig, damit man es antippt */
+.sndb.gesperrt{background:#fff;color:#14171a;padding:0 16px 0 12px;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:sndp 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.sndb.gesperrt{animation:none}}
