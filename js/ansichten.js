@@ -1,8 +1,10 @@
 /* ---------- Ansichten ---------- */
-const STEPS0=0;const STEPS=['media','tpl','cut','adj','sub'],EDIT=['cut','adj','sub'];
+const STEPS=['media','tpl','cut'],EDIT=['cut','adj','sub'];
+/* 4 Schritte: Fotos · Vorlage · Bearbeiten (Schnitt, Anpassen, Untertitel als Werkzeuge) · Fertig */
+const schrittVon=v=>EDIT.includes(v)?2:STEPS.indexOf(v);
 let view=hadClub?'start':'setup',tab='start',lastCreate=hadClub?'media':'setup',setupCtx='create';
 const hasVid=()=>S.media.some(m=>m.type==='vid');
-function updSteps(){const k=STEPS.indexOf(view),n=5;if(tab==='create'&&k>=0)$('stepl').textContent=`Schritt ${k+1} von ${n}`}
+function updSteps(){const k=schrittVon(view),n=4;if(tab==='create'&&k>=0)$('stepl').textContent=`Schritt ${k+1} von ${n}`}
 function show(v){
   if(!EDIT.includes(v))grossAus();
   if(v!=='tpl')stopMinis();
@@ -15,20 +17,19 @@ function show(v){
   if(tab==='create')lastCreate=v;
   for(const b of document.querySelectorAll('.tabs button')){b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')}
   setTimeout(setzeLeiste,0); /* erst messen, wenn die Ansicht umgeschaltet ist */
-  if(typeof setzeStudio==='function')setzeStudio();
   const sid=EDIT.includes(v)?'edit':v;
   for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+sid;
   for(const p of EDIT)$('p-'+p).hidden=p!==v;
   document.body.classList.toggle('editing',EDIT.includes(v));if(!EDIT.includes(v)){$('pvwrap').classList.remove('compact');$('pvwrap').style.marginBottom=''}
-  const k=STEPS.indexOf(v),inFlow=tab==='create';
+  const k=schrittVon(v),inFlow=tab==='create';
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<=k));
   $('dots').style.visibility=k<0?'hidden':'visible';
   $('stepl').textContent=!inFlow?'':k<0?'Einrichtung':'';updSteps();
   $('back').hidden=!inFlow||v==='media'||(v==='setup'&&!localStore());
   $('bar').hidden=v==='start'||v==='feste'||v==='fotobox'||(v==='media'&&!S.media.length);
   const nx=$('next');
-  nx.textContent={setup:'Speichern',media:S.preset&&S.tpl?'Weiter: Schnitt':'Weiter: Vorlage wählen',cut:'Weiter: Anpassen',adj:'Weiter: Untertitel',sub:S.subs.words?'Speichern & teilen':'Untertitel erstellen'}[v]||'Weiter';
-  $('quick').hidden=!(v==='cut'||v==='adj'||(v==='sub'&&!S.subs.words));$('quick').textContent=v==='sub'?'Ohne Untertitel':'Passt so';
+  nx.textContent={setup:'Speichern',media:S.preset&&S.tpl?'Weiter: Schnitt':'Weiter: Vorlage wählen',cut:'Weiter: Fertig',adj:'Weiter: Fertig',sub:'Weiter: Fertig'}[v]||'Weiter';
+  $('quick').hidden=true;
   nx.disabled=v==='media'&&!S.media.length;
   if(v==='media'){renderClubLine();renderIdeasAll();renderXcard()}
   if(v==='start')renderStart();
@@ -43,14 +44,15 @@ function show(v){
     $('startFelder').hidden=!st;$('resetBox').hidden=!st;$('setExtra').hidden=!st;if(st){renderLearned();$('consT').value=consentText()}renderSetup();
   }
   if(EDIT.includes(v)){
-    $('editH').textContent={cut:'Der Schnitt',adj:'Anpassen',sub:'Untertitel'}[v];
-    if(!raf)play();
+    $('editH').textContent='Bearbeiten';
+    if(!raf){play();paused=true;pauseVids();updPlay();seek(Math.min(1.2,total/3))} /* Video startet erst auf Antippen */
     if(v==='cut')renderCut();
     if(v==='adj')renderAdj();
     if(v==='sub'){renderSub();if(chunks.length)seek(chunks[0].s+.01)}
     else selSub=false;
     $('stageHint').hidden=!(v==='sub'&&S.subs.words);
   }
+  zeigeWerkzeug();
   window.scrollTo(0,0);
 }
 function renderSetup(){$('cName').value=S.club.name;$('cInsta').value=S.club.insta;$('cWeb').value=S.club.web||'';$('cKontakt').value=S.club.kontakt||'';$('cTel').value=S.club.telefon||'';renderSwatches();renderHauptStil()}

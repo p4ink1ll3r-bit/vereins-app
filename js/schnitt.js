@@ -1,4 +1,4 @@
-/* ---------- Schritt 3: Schnitt ---------- */
+/* ---------- Werkzeug „Clips“ (Schritt 3: Bearbeiten) ---------- */
 function vidRange(m,i){const a=m.in||0,len=clipLen(m,i);return [a,Math.min(m.dur,a+len*(m.rate||1))]}
 function renderCut(){
   const t=T(),max=t.slots.length,n=S.media.length;
@@ -27,8 +27,7 @@ function renderCut(){
   if(out){o.innerHTML='';blurMode=false;return}
   $('trimBox').hidden=cedTab!=='len';blurMode=cedTab==='blur';
   if(cedTab==='fx'){const g=m.gfx||'',pos=GFX_POS.includes(g);
-    o.innerHTML=`<p class="demo" style="margin-top:4px">Nur für diesen Clip. Für alle Clips stellst du das in Schritt 4 unter „Look und Effekte“ ein.</p><div class="row left">${[['','Wie alle'],...FX].map(([v,l])=>`<button class="chip ${(m.fx||'')===v?'on':''}" data-fx="${v}">${l}</button>`).join('')}</div>`
-      +`<h3>Grafik im Bild</h3><div class="row left">${GFX.map(([v,l])=>`<button class="chip ${g===v?'on':''}" data-gfx="${v}">${l}</button>`).join('')}</div>`
+    o.innerHTML=`<h3>Grafik im Bild</h3><p class="demo" style="margin-top:0">Effekte wie Schwarz-Weiß findest du unter „Effekte“.</p><div class="row left">${GFX.map(([v,l])=>`<button class="chip ${g===v?'on':''}" data-gfx="${v}">${l}</button>`).join('')}</div>`
       +(pos?`<p class="hint" style="margin-top:8px">Tipp in der Vorschau auf die Stelle, um die es geht.</p>`:'')
       +(g==='pfeil'||g==='pin'?`<label class="f">${g==='pin'?'Ort am Pin':'Text am Pfeil (freiwillig)'}<input id="gTxt" maxlength="30" placeholder="${g==='pin'?'z. B. Ortsmitte':'z. B. Wärmebildkamera'}"></label>`:'')
       +(g==='split'?`<p class="demo">Zeigt diesen und die beiden folgenden Clips untereinander. Die beiden anderen erscheinen als Standbild.</p>`:'');

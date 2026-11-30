@@ -35,7 +35,7 @@ function tonKnopf(){
     const warGesperrt=soundBlocked;vorschauStumm=false;
     if(warGesperrt){soundBlocked=false;unlockSound()}
     else if(m&&!paused&&!m.el.paused)m.el.muted=!soundOn(m);else sofortAbspielen();
-    if(m&&!soundOn(m))toast('Bei diesem Video ist der Originalton ausgeschaltet. Einschalten kannst du ihn beim Clip oder in Schritt 4 unter „Ton“.');
+    if(m&&!soundOn(m))toast('Bei diesem Video ist der Originalton ausgeschaltet. Einschalten kannst du ihn beim Clip oder unter „Ton“.');
   }else{
     vorschauStumm=true;
     S.media.forEach(x=>{if(x.type==='vid')x.el.muted=true});if(S.voice)S.voice.el.muted=true;

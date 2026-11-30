@@ -36,7 +36,7 @@ function renderVoice(){
   else if(v)h+=`<div class="vrow"><span class="vic">🎙</span><div><b>Deine Sprachaufnahme</b><small>${Math.round(v.dur)} Sekunden</small></div></div>
     <div class="row left"><button class="chip" id="vPlay">Anhören</button><button class="chip" id="vRec">Neu aufnehmen</button><button class="chip" id="vDel">Löschen</button></div>
     <label class="toggle">Originalton leiser, solange du sprichst<input type="checkbox" id="vDuck" ${S.duck?'checked':''}></label>
-    <p class="demo">Deine Stimme wird automatisch klarer gemacht (Wind und Brummen gedämpft). Die Untertitel in Schritt 5 entstehen dann aus deiner Aufnahme.</p>`;
+    <p class="demo">Deine Stimme wird automatisch klarer gemacht (Wind und Brummen gedämpft). Die Untertitel unter „Untertitel“ entstehen dann aus deiner Aufnahme.</p>`;
   else h+=`<p class="demo" style="margin-top:0">Erzähl in ein, zwei Sätzen, was passiert ist. Das Video läuft dabei mit, du siehst also, wozu du sprichst.</p><button class="btn" id="vRec">🎙 Aufnahme starten</button>`;
   if(!vrec)h+=`<label class="link vup">${v?'Andere Datei hochladen':'Oder Sprachaufnahme hochladen'}<input type="file" id="vFile" accept="audio/*"></label>`;
   if(vMsgT)h+=`<p class="warn" id="vMsg"></p>`;

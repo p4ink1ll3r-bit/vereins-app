@@ -1,4 +1,4 @@
-/* ---------- Schritt 4: Anpassen ---------- */
+/* ---------- Werkzeuge „Texte“, „Stil und Farbe“, „Effekte“, „Ton“ (Schritt 3: Bearbeiten) ---------- */
 function renderAdj(){
   const t=T(),box=$('fields');box.innerHTML='';
   for(const f of t.fields){

@@ -1,4 +1,4 @@
-/* ---------- Schritt 5: Untertitel ---------- */
+/* ---------- Werkzeug „Untertitel“ (Schritt 3: Bearbeiten) ---------- */
 let subTab='text',selW=-1,hist=[],fut=[];
 const curW=()=>JSON.stringify(S.subs.words.map(({text,unsure,key,del,color,mid,a,b})=>({text,unsure,key,del,color,mid,a,b})));
 function snap(){hist.push(curW());if(hist.length>100)hist.shift();fut=[]}
@@ -58,7 +58,8 @@ const HINWEIS={
 function renderSub(){
   const box=$('subBox'),Wd=S.subs.words;$('stageHint').hidden=!Wd;
   if(!Wd){
-    box.innerHTML='<div class="cta" style="margin-top:6px;border:0"><b>Untertitel für dein Video</b><p style="margin:0">'+(S.voice?'Die App schreibt mit, was du in deiner Sprachaufnahme sagst.':'Die App erkennt, was in deinen Videos gesprochen wird, und schreibt es automatisch mit.')+' Viele schauen Videos ohne Ton.</p></div>'+(hasVid()||S.voice?'':'<p class="demo">Untertitel lohnen sich vor allem bei Videos, in denen gesprochen wird. In deiner Auswahl sind nur Fotos, du kannst den Schritt also auch überspringen.</p>');
+    box.innerHTML='<div class="cta" style="margin-top:6px;border:0"><b>Untertitel für dein Video</b><p style="margin:0">'+(S.voice?'Die App schreibt mit, was du in deiner Sprachaufnahme sagst.':'Die App erkennt, was in deinen Videos gesprochen wird, und schreibt es automatisch mit.')+' Viele schauen Videos ohne Ton.</p></div>'+(hasVid()||S.voice?'':'<p class="demo">Untertitel lohnen sich vor allem bei Videos, in denen gesprochen wird. In deiner Auswahl sind nur Fotos, Untertitel brauchst du also nicht unbedingt.</p>')+'<button class="btn" id="subMake" type="button" style="width:100%;margin-top:10px">Untertitel erstellen</button>';
+    $('subMake').onclick=()=>makeSubs();
     return;
   }
   const st=S.subs;

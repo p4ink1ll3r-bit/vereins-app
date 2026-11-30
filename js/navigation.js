@@ -18,12 +18,10 @@ $('next').onclick=()=>{
     else show(erstesMal?'start':'media');
   }else if(view==='media'){if(assiAktiv()&&!assiStand.fremd){assiErstellen();return}if(S.preset&&S.tpl){S.preset=false;startCut()}else show('tpl')}
   else if(view==='tpl'){S.tpl=shown[act].id;S.express=false;startCut()}
-  else if(view==='cut')show('adj');
-  else if(view==='adj')show('sub');
-  else if(view==='sub'){if(S.subs.words)openDone();else makeSubs()}
+  else if(EDIT.includes(view)){S.sel=-1;if(view==='cut')renderCut();openDone()}
 };
 $('quick').onclick=()=>{S.sel=-1;if(view==='cut')renderCut();openDone()};
-$('back').onclick=()=>{show({setup:'media',tpl:'media',cut:'tpl',adj:'cut',sub:'adj'}[view]||'media')};
+$('back').onclick=()=>{show({setup:'media',tpl:'media',cut:'tpl',adj:'tpl',sub:'tpl'}[view]||'media')};
 $('doneBack').onclick=()=>{doneTok++;if(recorder){const r=recorder;recorder=null;r.stop()}S.fmt='reel';refresh();paused=false;updPlay();$('done').hidden=true};
 $('doneNew').onclick=()=>{doneTok++;if(recorder){const r=recorder;recorder=null;r.stop()}$('done').hidden=true;lastBlob=null;if(S.voice){S.voice.el.pause();S.voice=null}S.fmt='reel';S.design=null;S.farbe=null;S.farbe2=null;S.media=[];S.tpl=null;S.edited={};S.express=false;S.preset=false;$('xIn').value='';assiLeeren();S.subs.words=null;S.subs.on=false;selW=-1;hist=[];fut=[];S.started=0;S.sel=0;renderGrid();show('media')};
 

@@ -671,38 +671,49 @@ body.gross .zeit{color:#c6cad1}
 .ts-bauchbinde{background:#fff;color:#111;border-left:5px solid var(--c);font-family:Manrope,sans-serif!important}
 .ts-zitat{color:#fff;font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important;text-shadow:0 1px 4px #000}
 
-/* ---------- Bearbeiten im Vollbild (Handy) ---------- */
-.studiotop,.studiogriff{display:none}
+/* ---------- Bearbeiten: Video oben, Werkzeuge unten ---------- */
+.edtop,.wzkopf{display:none}
 .chip.nr{min-width:44px;justify-content:center}
-body.studio{overflow:hidden;--feld:42vh}
-body.studio header,body.studio #editH,body.studio .bar,body.studio .tabs,body.studio .pvwrap .row,body.studio #stageHint{display:none!important}
-body.studio .pvwrap{position:fixed;inset:0;z-index:15;margin:0!important;padding:0;background:#000;display:block}
-body.studio .pvwrap .stage{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;border-radius:0;box-shadow:none;
-  width:min(100vw,calc(100dvh * 9 / 16));height:auto;aspect-ratio:9/16}
-body.studio .studiotop{display:flex;position:fixed;top:0;left:0;right:0;z-index:18;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;
-  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
-.stz{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font:600 24px/1 var(--ui);cursor:pointer}
-.stt{flex:1;display:flex;gap:2px;justify-content:center;background:rgba(0,0,0,.45);border-radius:999px;padding:4px;min-width:0}
-.stt button{flex:1;min-width:0;border:0;background:none;color:#fff;font:600 13px var(--ui);padding:8px 4px;border-radius:999px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stt button.on{background:#fff;color:#111}
-.stf{flex:none;border:0;border-radius:999px;background:var(--c);color:var(--ci);font:700 14px var(--ui);padding:10px 14px;cursor:pointer}
-body.studio .prog{position:fixed;left:0;right:0;bottom:calc(var(--feld) + 4px);z-index:17;width:auto;margin:0 16px}
-body.studio .zeit{position:fixed;right:16px;bottom:calc(var(--feld) + 32px);z-index:17;margin:0;color:#e6e8eb;text-shadow:0 1px 3px #000}
-body.studio .panels{position:fixed;left:0;right:0;bottom:0;z-index:16;height:var(--feld);overflow-y:auto;overscroll-behavior:contain;
-  color-scheme:dark;background:rgba(18,21,26,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  border-radius:22px 22px 0 0;border-top:1px solid rgba(255,255,255,.12);padding:0 14px calc(16px + env(safe-area-inset-bottom));transition:height .2s}
-body.studio .panels .panel{background:none;box-shadow:none;border:0;padding:0}
-body.studio .studiogriff{display:flex;position:sticky;top:0;z-index:2;width:calc(100% + 28px);margin:0 -14px 6px;height:30px;align-items:center;justify-content:center;border:0;cursor:grab;
-  background:linear-gradient(rgba(18,21,26,.98),rgba(18,21,26,.7))}
-.studiogriff i{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.55)}
-body.studio.studio-zu .panels{overflow:hidden}
-body.studio.gross .panels,body.studio.gross .prog,body.studio.gross .zeit{display:none}
-/* dunkles Bedienfeld: Farben fest setzen, damit alle Texte hell und lesbar sind */
-body.studio .panels{--bg:#0f1113;--card:#1c2026;--ink:#eef0f2;--line:#2e343c;--mute:#a3abb4;--soft:color-mix(in srgb,var(--c) 22%,#1c2026);color:#eef0f2}
-body.studio .panels summary,body.studio .panels h3,body.studio .panels h4,body.studio .panels label,body.studio .panels .toggle,body.studio .panels b{color:#eef0f2}
-body.studio .panels .chip{background:#262b33;color:#eef0f2;border-color:#3a414b}
-body.studio .panels .chip.on{background:var(--c);color:var(--ci);border-color:var(--c)}
-body.studio .panels input,body.studio .panels select,body.studio .panels textarea{background:#14171b;color:#eef0f2;border-color:#3a414b}
+.stz{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:600 26px/1 var(--ui);cursor:pointer}
+.stf{flex:none;border:0;border-radius:999px;background:var(--c);color:var(--ci);font:700 16px var(--ui);padding:11px 20px;cursor:pointer}
+.edstep{flex:1;text-align:center;font:600 14px var(--ui);color:#c9ced5}
+.wzleiste{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.wzleiste button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;padding:8px 4px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 13px/1.15 var(--ui);text-align:center;cursor:pointer}
+.wzleiste button.on{background:var(--c);border-color:var(--c);color:var(--ci)}
+.wzleiste svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wzkopf b{flex:1;font:700 18px var(--ui)}
+.wzzu{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--c);color:var(--ci);font:700 15px var(--ui);padding:9px 16px;cursor:pointer}
+.wzzu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#p-adj .sec>summary{display:none}
+#p-adj .sec{margin-top:0}
+@media(max-width:899px){
+  body.editing{overflow:hidden}
+  body.editing header,body.editing .bar,body.editing #editH,body.editing .pvwrap .row,body.editing #stageHint{display:none!important}
+  body.editing #v-edit:not([hidden]){position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;height:100vh;height:100dvh;background:#0f1113}
+  body.editing .edtop{display:flex;flex:none;align-self:stretch;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px}
+  body.editing:not(.gross) .pvwrap{position:static;flex:1 1 auto;min-height:0;margin:0;padding:0 0 2px;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center}
+  body.editing:not(.gross) .pvwrap .stage{flex:1 1 0;min-height:0;height:auto;width:auto;max-width:calc(100vw - 24px);aspect-ratio:9/16;margin:0;border-radius:16px;box-shadow:none}
+  body.editing:not(.gross) .prog{flex:none;width:calc(100% - 40px);max-width:420px;margin:2px auto 0}
+  body.editing:not(.gross) .zeit{flex:none;margin:-6px 0 2px;color:#a3abb4}
+  body.editing .panels{flex:none;max-height:56dvh;overflow-y:auto;overscroll-behavior:contain;color-scheme:dark;background:#181b20;border-radius:20px 20px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+  body.editing.wz-offen .panels{height:50vh;height:50dvh;padding-top:0}
+  body.editing .wzleiste{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+  body.editing.wz-offen .wzleiste{display:none}
+  body.editing.wz-offen .wzkopf:not([hidden]){display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:3;margin:0 -12px 8px;padding:12px 12px 10px;background:#181b20;border-bottom:1px solid #2e343c}
+  body.editing .panels .panel,body.editing #p-adj .sec{background:none;box-shadow:none;border:0;padding:0;margin:0}
+  /* dunkles Bedienfeld: Farben fest setzen, damit alle Texte hell und lesbar sind */
+  body.editing .panels{--bg:#0f1113;--card:#22262d;--ink:#eef0f2;--line:#323843;--mute:#a3abb4;--soft:color-mix(in srgb,var(--c) 22%,#22262d);color:#eef0f2}
+  body.editing .panels summary,body.editing .panels h3,body.editing .panels h4,body.editing .panels label,body.editing .panels .toggle,body.editing .panels b{color:#eef0f2}
+  body.editing .panels .chip{background:#262b33;color:#eef0f2;border-color:#3a414b}
+  body.editing .panels .chip.on{background:var(--c);color:var(--ci);border-color:var(--c)}
+  body.editing .panels .wzleiste button.on{color:var(--ci)}
+  body.editing .panels input,body.editing .panels select,body.editing .panels textarea{background:#14171b;color:#eef0f2;border-color:#3a414b}
+  body.editing.gross .panels,body.editing.gross .edtop{display:none}
+  body.editing .panels .sw button:not(.on){box-shadow:0 0 0 1px #4a515c}
+}
+@media(min-width:900px){
+  body.editing .wzleiste{position:sticky;top:72px;z-index:3;background:var(--bg);padding:6px 0 10px;margin:0}
+}
 
 /* Tonspur im Schnitt und Ton-Check */
 .wave{position:absolute;left:0;right:0;bottom:6px;width:100%;height:26px;pointer-events:none;z-index:1}

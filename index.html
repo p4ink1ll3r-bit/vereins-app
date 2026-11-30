@@ -14,7 +14,7 @@
 <div class="app">
   <header>
     <button class="back" id="back" aria-label="Zurück">‹</button>
-    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
     <span class="stepl" id="stepl"></span>
     <button class="zahnrad" id="zahnrad" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37 1 .608 2.296.07 2.572-1.065zM9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0"/></svg></button>
   </header>
@@ -140,10 +140,10 @@
     <section class="view" id="v-edit" hidden>
       <h1 id="editH">Der Schnitt</h1>
       <div class="pvwrap" id="pvwrap">
-      <div class="studiotop" id="studioTop">
-        <button class="stz" id="studioZurueck" type="button" aria-label="Zurück zur Vorlage">‹</button>
-        <div class="stt" id="studioTabs" role="tablist"><button data-v="cut" type="button">Schnitt</button><button data-v="adj" type="button">Anpassen</button><button data-v="sub" type="button">Untertitel</button></div>
-        <button class="stf" id="studioFertig" type="button">Fertig</button>
+      <div class="edtop" id="edTop">
+        <button class="stz" id="edZurueck" type="button" aria-label="Zurück zur Vorlage">‹</button>
+        <span class="edstep">Schritt 3 von 4</span>
+        <button class="stf" id="edWeiter" type="button">Weiter</button>
       </div>
       <div class="stage" id="stage" title="Antippen: Pause / Abspielen">
         <canvas id="cv" width="720" height="1280"></canvas>
@@ -160,16 +160,24 @@
       <div class="row"><button class="chip" id="playBtn" hidden></button><button class="chip" id="safeBtn">Instagram-Ansicht</button></div>
       <p class="demo" id="stageHint" hidden style="text-align:center">Untertitel antippen und ziehen · Ecke ziehen = Größe</p>
       </div>
-      <div class="panels" id="studioPanels">
-      <button class="studiogriff" id="studioGriff" type="button" aria-label="Bedienfeld ein- oder ausklappen"><i></i></button>
+      <div class="panels" id="edPanels">
+      <div class="wzleiste" id="wzLeiste" role="tablist" aria-label="Werkzeuge">
+        <button type="button" role="tab" data-wz="clips"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg>Clips</button>
+        <button type="button" role="tab" data-wz="texte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Texte</button>
+        <button type="button" role="tab" data-wz="stil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3A1.4 1.4 0 0 1 12 21z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7.2" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/></svg>Stil und Farbe</button>
+        <button type="button" role="tab" data-wz="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Effekte</button>
+        <button type="button" role="tab" data-wz="ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Ton</button>
+        <button type="button" role="tab" data-wz="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg>Untertitel</button>
+      </div>
+      <div class="wzkopf" id="wzKopf" hidden><b id="wzTitel"></b><button type="button" class="wzzu" id="wzZu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fertig</button></div>
 
       <div class="panel" id="p-cut">
         <p class="hint" id="cutInfo"></p>
         <div class="strip" id="strip"></div>
         <p class="hint" id="cedHint" style="margin-top:4px">Tipp einen Clip an, um ihn zu bearbeiten.</p>
         <div class="ced" id="ced" hidden>
-          <div class="cedh"><b id="cedT"></b><button class="chip" id="cedDone">Fertig</button></div>
-          <div class="seg four" id="cedTabs"><button data-t="len">Länge</button><button data-t="txt">Text</button><button data-t="fx">Effekt</button><button data-t="blur">Unkenntlich</button></div>
+          <div class="cedh"><b id="cedT"></b><button class="chip" id="cedDone">Schließen</button></div>
+          <div class="seg four" id="cedTabs"><button data-t="len">Länge</button><button data-t="txt">Text</button><button data-t="fx">Grafik</button><button data-t="blur">Unkenntlich</button></div>
           <div id="trimBox">
             <div class="trim" id="trim"><div class="film" id="film"></div><canvas class="wave" id="wave" hidden aria-hidden="true"></canvas><div class="tsel" id="tsel"><i class="h l" data-h="l"></i><i class="h r" data-h="r"></i></div></div>
             <p class="tinfo" id="tinfo"></p>
@@ -184,33 +192,32 @@
       </div>
 
       <div class="panel" id="p-adj" hidden>
-        <details class="sec" open><summary>Texte</summary><div id="fields"></div></details>
+        <details class="sec" id="secTexte" open><summary>Texte</summary><p class="demo" style="margin:0 0 4px">Diese Texte stehen im Video. Die Vorschau zeigt sie gleich.</p><div id="fields"></div></details>
         <details class="sec" id="secStil"><summary>Stil und Farbe <small id="stilSum"></small></summary>
           <div class="lookpick dspick" id="dsSel" role="group" aria-label="Stil für dieses Video"></div>
           <p class="dsdesc" id="dsSelD"></p>
           <button type="button" class="chip" id="dsImmer" hidden>Diesen Stil immer nehmen</button>
           <h4 class="fh">Hauptfarbe</h4><div class="sw swv" id="fa1" role="group" aria-label="Hauptfarbe für dieses Video"></div>
           <h4 class="fh">Zweitfarbe <small>freiwillig, für Striche und Rahmen</small></h4><div class="sw swv" id="fa2" role="group" aria-label="Zweitfarbe für dieses Video"></div>
+          <h4>Anfang und Schluss</h4>
+          <label class="toggle">Intro mit Vereinslogo<input type="checkbox" id="optIntro"></label>
+          <label class="toggle">Abschlusskarte mit Instagram-Name<input type="checkbox" id="optOutro"></label>
+          <label class="toggle"><span>Logo-Animation am Schluss<small>Logo dreht sich hinein</small></span><input type="checkbox" id="optLogo"></label>
         </details>
         <details class="sec" id="secLook"><summary>Look und Effekte <small id="lookSum"></small></summary>
-          <h4>Farbe</h4><div class="lookpick" id="lookSel"></div>
+          <h4>Farbfilter</h4><div class="lookpick" id="lookSel"></div>
           <label class="toggle"><span>Auto-Verbessern<small>gleicht die Helligkeit der Fotos an</small></span><input type="checkbox" id="optAuto"></label>
           <h4>Effekt</h4>
           <p class="demo" style="margin:0 0 6px">Für welche Clips?</p><div class="row left" id="fxClips"></div>
           <div class="row left" id="fxSel" style="margin-top:8px"></div>
           <h4>Übergänge zwischen den Clips</h4><div class="row left" id="trSel"></div>
-          <label class="toggle"><span>Logo-Animation am Schluss<small>Logo dreht sich hinein</small></span><input type="checkbox" id="optLogo"></label>
-          <p class="demo">Einzelne Clips kannst du in Schritt 3 anders einstellen.</p>
         </details>
         <details class="sec" id="secTon"><summary>Ton <small id="tonSum"></small></summary>
           <label class="toggle" id="soundRow" hidden>Originalton der Videos<input type="checkbox" id="optSound"></label>
           <div id="voiceBox"></div>
         </details>
-        <details class="sec"><summary>Mehr</summary>
+        <details class="sec" id="secMehr" hidden><summary>Mehr</summary>
           <h4>Vorlage wechseln</h4><select id="tplSel" class="sel" aria-label="Vorlage wechseln"></select>
-          <h4>Bausteine</h4>
-          <label class="toggle">Intro mit Vereinslogo<input type="checkbox" id="optIntro"></label>
-          <label class="toggle">Abschlusskarte mit Instagram-Name<input type="checkbox" id="optOutro"></label>
         </details>
       </div>
 
@@ -276,6 +283,7 @@
 
 <div class="sheet" id="done" hidden>
   <div class="in">
+    <p class="demo" style="margin:0">Schritt 4 von 4</p>
     <div class="big">Fertig!</div>
     <p class="demo" id="doneTxt" style="margin:2px 0 10px"></p>
     <div class="autob" id="autoBox" hidden><span id="autoT"></span> <button class="chip" id="autoEdit">Video anpassen</button></div>
@@ -447,7 +455,7 @@
 <script src="js/spulen.js"></script>
 <script src="js/verfolgen.js"></script>
 <script src="js/gross.js"></script>
-<script src="js/studio.js"></script>
+<script src="js/werkzeug.js"></script>
 <script src="js/tonspur.js"></script>
 <script src="js/navigation.js"></script>
 <script src="js/start.js"></script>

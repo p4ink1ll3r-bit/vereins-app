@@ -149,6 +149,6 @@ function spurWarnung(){
   const hat=segs.some(g=>g.k==='m'&&g.m.type==='vid'&&(g.m.blurs||[]).length),offen=hat?offeneStellen():[];
   const el=$('spurWarn');el.hidden=!hat;
   el.textContent=offen.length
-    ?'Achtung: Beim Verpixeln gibt es unsichere Stellen. Ein Gesicht oder Kennzeichen könnte zu sehen sein. Geh zurück zu Schritt 3 oder prüf das Video sehr genau.'
+    ?'Achtung: Beim Verpixeln gibt es unsichere Stellen. Ein Gesicht oder Kennzeichen könnte zu sehen sein. Geh zurück zu „Clips“ und dort zu „Unkenntlich“ oder prüf das Video sehr genau.'
     :'Du hast etwas verpixelt. Sieh dir vor dem Teilen das ganze Video an, ob alles verdeckt bleibt.';
 }

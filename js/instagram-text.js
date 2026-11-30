@@ -87,7 +87,7 @@ async function openDone(){
   $('dText').open=true;$('dCover').open=$('dOther').open=$('pressBox').open=false;
   $('chkBox').innerHTML=T().check
     ?'<label class="toggle chkT"><span><b>Bitte bestätigen:</b> Es sind keine Betroffenen, keine Kennzeichen und keine Hausnummern zu sehen, und der Kommandant ist einverstanden.</span><input type="checkbox" id="chkOk"></label>'
-    :'<details class="chk"><summary>Vor dem Posten kurz prüfen</summary><ul><li>Alle, die zu sehen sind, sind einverstanden.</li><li>Kinder und Jugendliche nur mit Einverständnis der Eltern.</li><li>Keine Kennzeichen, keine Betroffenen, keine Einsatzstelle von Nahem. Tipp: In Schritt 3 unter „Unkenntlich“ verpixeln.</li></ul></details>';
+    :'<details class="chk"><summary>Vor dem Posten kurz prüfen</summary><ul><li>Alle, die zu sehen sind, sind einverstanden.</li><li>Kinder und Jugendliche nur mit Einverständnis der Eltern.</li><li>Keine Kennzeichen, keine Betroffenen, keine Einsatzstelle von Nahem. Tipp: Unter „Clips“ bei „Unkenntlich“ verpixeln.</li></ul></details>';
   if($('chkOk'))$('chkOk').onchange=updShare;
   fmtCache={};serieC=[];
   $('done').hidden=false;$('done').querySelector('.in').scrollTop=0;
