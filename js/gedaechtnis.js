@@ -4,7 +4,7 @@ function saveStyle(){try{localStorage.setItem('vr-style',JSON.stringify({subs:Ob
 function loadStyle(){try{const o=JSON.parse(localStorage.getItem('vr-style'));if(!o)return;Object.assign(S.subs,o.subs||{});['intro','outro','look','auto','fx','duck'].forEach(k=>{if(o[k]!=null)S[k]=o[k]});if(o.ton!=null)S.sound=o.ton}catch(e){}}
 let histV=[];try{histV=JSON.parse(localStorage.getItem('vr-hist')||'[]')||[]}catch(e){}
 function pushHist(){
-  try{const it={vid:S.started,tpl:S.tpl,fields:{...S.fields[S.tpl]},title:coverDefault(),cover:$('coverCv').toDataURL('image/jpeg',.6)};
+  try{const it={vid:S.started,tpl:S.tpl,design:videoStil(),farbe:S.farbe,farbe2:S.farbe2,fields:{...S.fields[S.tpl]},title:coverDefault(),cover:$('coverCv').toDataURL('image/jpeg',.6)};
     if(histV[0]&&histV[0].vid===it.vid)histV[0]=it;else histV.unshift(it);
     histV=histV.slice(0,6);localStorage.setItem('vr-hist',JSON.stringify(histV))}catch(e){}
 }
@@ -16,7 +16,7 @@ function renderHist(){
   const st=document.createElement('div');st.className='hist';
   list.forEach(it=>{const b=document.createElement('button');b.className='hcard';const im=document.createElement('img');im.src=it.cover;im.alt='';
     const t=document.createElement('span');t.textContent=it.title||TPL.find(x=>x.id===it.tpl).name;const s=document.createElement('small');s.textContent='Nochmal so';
-    b.append(im,t,s);b.onclick=()=>presetTpl(it.tpl,it.fields);st.append(b)});
+    b.append(im,t,s);b.onclick=()=>{S.design=DESIGNS[it.design]&&it.design!==hauptStil()?it.design:null;S.farbe=it.farbe&&it.farbe!==S.club.color?it.farbe:null;S.farbe2=it.farbe2||null;presetTpl(it.tpl,it.fields)};st.append(b)});
   box.append(st);
 }
 let learned={};try{learned=JSON.parse(localStorage.getItem('vr-words')||'{}')||{}}catch(e){}

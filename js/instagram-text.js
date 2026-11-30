@@ -128,8 +128,8 @@ function makeSerie(){
     ctx=c.getContext('2d');ctx.setTransform(1.5,0,0,1.5,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
     const src=m.type==='img'?m.el:(m.sm||m.el),r=cover(src,.5,0,0);if(r)drawBlurs(m,src,r,null);lookApply(m,99,1);
     if(k===0){const g=ctx.createLinearGradient(0,H*.45,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.78)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-      const t=$('coverT').value.trim()||coverDefault();if(t){const [L,sz]=fit(t,96,800,600,3);say(L,sz,800,W/2,H-90-(L.length-1)*sz*1.02,'#fff')}
-      ctx.fillStyle=S.club.color;ctx.fillRect(W/2-60,H-60,120,8);badge(W/2,110,56,1)}
+      const t=$('coverT').value.trim()||coverDefault();if(t){const [L,sz]=fit(t,96,800,600,3);say(L,sz,800,W/2,H-90-(L.length-1)*zeile(800,sz),'#fff')}
+      ctx.fillStyle=farbe2()||farbe();ctx.fillRect(W/2-60,H-60,120,8);badge(W/2,110,56,1)}
     out.push(c);
   });
   W=kW;H=kH;ctx=kc;return out;

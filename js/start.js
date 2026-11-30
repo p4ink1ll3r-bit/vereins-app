@@ -9,4 +9,4 @@ function setCompact(){
 window.addEventListener('scroll',setCompact,{passive:true});document.addEventListener('focusin',setCompact);document.addEventListener('focusout',()=>setTimeout(setCompact,50));
 TPL.forEach(t=>ensureFields(t.id));loadStyle();
 applyColor();loadLogo();show(view);guestFromHash();
-if(document.fonts&&document.fonts.load)document.fonts.load(F(800,80)).catch(()=>{});
+schriftenLaden();

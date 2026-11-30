@@ -36,7 +36,7 @@ function renderCut(){
     :`<h3>Bewegung</h3><div class="row left">${[['in','Heranzoomen'],['out','Herauszoomen'],['none','Ruhig']].map(([v,l])=>`<button class="chip ${(m.move||'in')===v?'on':''}" data-move="${v}">${l}</button>`).join('')}</div>`);
     const sn=$('cSnd');if(sn)sn.onchange=e=>{m.sound=e.target.checked;if(!paused)sofortAbspielen();else cur=-1};return}
   o.innerHTML=`<label class="f" style="margin-top:6px">Eigener Text auf diesem Clip<input id="cTxt" maxlength="60"></label>`
-    +`<h3>So sieht der Text aus</h3><div class="tstyles">${TSTY.map(([v,l])=>`<button class="tsb ${(m.ts||'band')===v?'on':''}" data-ts="${v}" aria-label="Textstil ${l}"><span class="ts-${v}">${v==='big'||v==='tag'?'TEXT':'Text'}</span><small>${l}</small></button>`).join('')}</div>`
+    +`<h3>So sieht der Text aus</h3><div class="tstyles">${TSTY.map(([v,l])=>`<button class="tsb ${(m.ts||'auto')===v?'on':''}" data-ts="${v}" aria-label="Textstil ${l}"><span class="ts-${v==='auto'?D().ban:v}">${v==='big'||v==='tag'||(v==='auto'&&D().upper)?'TEXT':'Text'}</span><small>${l}</small></button>`).join('')}</div>`
     +`<p class="demo" id="capHint"></p><button class="chip" data-treset="1">Text zurück an den Standardplatz</button>`;
   const ti=$('cTxt'),seg=segs.find(x=>x.k==='m'&&x.i===S.sel);
   ti.value=m.text||'';ti.placeholder=seg&&seg.cap&&!m.text?'Vorgabe: '+seg.cap:'Kein Text';

@@ -10,7 +10,7 @@ function renderAdj(){
 
   $('optIntro').checked=S.intro;$('optOutro').checked=S.outro;$('optSound').checked=S.sound;
   $('soundRow').hidden=!S.media.some(m=>m.type==='vid');
-  renderLook();renderVoice();
+  renderVideoStil();renderLook();renderVoice();
 }
 function renderLook(){
   const m0=S.media.find(m=>m.type==='img')||S.media[0],box=$('lookSel');box.innerHTML='';

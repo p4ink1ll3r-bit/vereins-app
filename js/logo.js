@@ -1,7 +1,7 @@
 /* ---------- Vereinslogo ---------- */
 let logoImg=null;
 function loadLogo(){logoImg=null;const p=$('lprev');if(p)p.innerHTML='';if(!S.club.logo){if($('logoDel'))$('logoDel').hidden=true;return}
-  const i=new Image();i.onload=()=>{logoImg=i};i.src=S.club.logo;
+  const i=new Image();i.onload=()=>{logoImg=i;if(view==='setup')renderHauptStil()};i.src=S.club.logo;
   if(p){const im=document.createElement('img');im.src=S.club.logo;im.alt='Vereinslogo';p.append(im)}if($('logoDel'))$('logoDel').hidden=false}
 function saveClub(){try{if(localStore())localStorage.setItem('vr-club',JSON.stringify(S.club))}catch(e){}}
 $('logoIn').onchange=async e=>{
@@ -11,5 +11,5 @@ $('logoIn').onchange=async e=>{
   g.drawImage(im,(256-im.naturalWidth*k)/2,(256-im.naturalHeight*k)/2,im.naturalWidth*k,im.naturalHeight*k);
   S.club.logo=c.toDataURL('image/png');loadLogo();saveClub();
 };
-$('logoDel').onclick=()=>{delete S.club.logo;loadLogo();saveClub()};
+$('logoDel').onclick=()=>{delete S.club.logo;loadLogo();saveClub();renderHauptStil()};
 

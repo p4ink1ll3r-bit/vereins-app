@@ -31,7 +31,7 @@ function show(v){
   nx.disabled=v==='media'&&!S.media.length;
   if(v==='media'){renderClubLine();renderIdeasAll();renderXcard()}
   if(v==='start')renderStart();
-  if(v==='tpl')renderTiles();
+  if(v==='tpl'){renderTiles();$('tplStilBox').hidden=true;$('tplStil').setAttribute('aria-expanded','false');renderVideoStil()}
   if(v==='feste')renderFeste();
   if(v==='fotobox')renderBox();
   if(v!=='fotobox')$('boxBar').hidden=true;
@@ -52,9 +52,16 @@ function show(v){
   }
   window.scrollTo(0,0);
 }
-function renderSetup(){$('cName').value=S.club.name;$('cInsta').value=S.club.insta;$('cWeb').value=S.club.web||'';$('cKontakt').value=S.club.kontakt||'';$('cTel').value=S.club.telefon||'';renderSwatches()}
-function renderSwatches(){$('sw').innerHTML=COLORS.map(([n,c])=>`<button type="button" aria-label="${n}" data-c="${c}" class="${c===S.club.color?'on':''}" style="background:${c}"></button>`).join('')}
-$('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.club.color=b.dataset.c;applyColor();renderSwatches()});
+function renderSetup(){$('cName').value=S.club.name;$('cInsta').value=S.club.insta;$('cWeb').value=S.club.web||'';$('cKontakt').value=S.club.kontakt||'';$('cTel').value=S.club.telefon||'';renderSwatches();renderHauptStil()}
+function renderSwatches(){$('sw').innerHTML=COLORS.map(([n,c])=>`<button type="button" aria-label="${n}" data-c="${c}" class="${c===S.club.color?'on':''}" style="background:${c}"></button>`).join('');zeigeEigen()}
+/* Eigene Vereinsfarbe: einmal einstellen, danach ist sie überall die Vereinsfarbe */
+function zeigeEigen(){
+  const c=S.club.color,eigen=!COLORS.some(x=>x[1]===c);
+  $('cEigen').value=c;$('eigenKnopf').classList.toggle('on',eigen);$('eigenPunkt').style.background=eigen?c:'';
+  $('eigenHinweis').hidden=!(eigen&&kontrast(c,'#f4f3ef')<1.5);
+}
+$('cEigen').addEventListener('input',e=>{S.club.color=e.target.value.toLowerCase();applyColor();renderSwatches();renderHauptStil()});
+$('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.club.color=b.dataset.c;applyColor();renderSwatches();renderHauptStil()});
 function renderClubLine(){
   const p=$('clubLine');p.innerHTML='';
   const b=document.createElement('button');b.className='clubpill';b.setAttribute('aria-label','Verein ändern');

@@ -20,7 +20,7 @@ const STYLES={
 };
 const SWC=['club','#ffd400','#ffffff','#39ff14','#ff3b30','#00e5ff'];
 let chunks=[],subBox=null,lastBox=null,selSub=false;
-const colOf=c=>c==='club'?S.club.color:c;
+const colOf=c=>c==='club'?farbe():c;
 const hlCol=()=>colOf(S.subs.hl);
 function makeWords(){let n=0;const out=T().say.split(/\s+/).map(w=>{let text=w.replace(/\*/g,''),unsure=w.includes('*');const k=bare(text),p=(text.match(/[.,!?;:]+$/)||[''])[0];
   if(learned[k]){text=learned[k]+p;unsure=false;n++}return {text,unsure,key:false,del:false,color:null}});S.subs.autoN=n;return out}

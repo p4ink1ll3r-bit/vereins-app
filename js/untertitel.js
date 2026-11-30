@@ -190,7 +190,7 @@ stage.addEventListener('pointerdown',e=>{
     }
   }
   if(view==='cut'&&S.sel>=0&&capBox&&capBox.i===S.sel){
-    const b=capBox,m=S.media[S.sel],st=m.ts||'band',cx=(m.tx!=null?m.tx:.5)*W,cy=(m.ty!=null?m.ty:TDEF[st])*H;
+    const b=capBox,m=S.media[S.sel],cx=b.x+b.w/2,cy=b.y+b.h/2;
     if(selSub&&Math.hypot(p.x-(b.x+b.w),p.y-(b.y+b.h))<80)drag={kind:'csize',p0:p,moved:false,m,s0:m.tsz||1,d0:Math.max(30,Math.hypot(p.x-cx,p.y-cy)),cx,cy};
     else if(p.x>=b.x-24&&p.x<=b.x+b.w+24&&p.y>=b.y-24&&p.y<=b.y+b.h+24)drag={kind:'cmove',p0:p,moved:false,m,x0:cx/W,y0:cy/H};
   }

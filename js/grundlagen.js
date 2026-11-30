@@ -78,18 +78,20 @@ TPL.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const CAT={fest:'fest',countdown:'fest',termine:'fest',rueck:'fest',foto:'fest',highlights:'fest',einsatz:'dienst',uebung:'dienst',ausruestung:'dienst',vorstellung:'dienst',mitglieder:'leute',neu:'leute',ehrung:'leute',mythos:'wissen',zahlen:'wissen'};
 function splitStat(x){const t=String(x||'').trim(),m=t.match(/^([\d.,]+\s*€?|\S+)\s+(.*)$/);return m?{num:m[1].trim(),label:m[2]}:{num:t,label:''}}
 const TRANS={zoom:'Zoom-Übergänge',fade:'Überblendungen',flash:'Blitz-Schnitte',cut:'Harte Schnitte',slide:'Wisch-Übergänge'};
-const DEFAULT_CLUB={name:'Freiwillige Feuerwehr Musterdorf',color:'#c8102e',insta:'@ff_musterdorf'};
+const DEFAULT_CLUB={name:'Freiwillige Feuerwehr Musterdorf',color:'#c8102e',insta:'@ff_musterdorf',design:'kraeftig'};
 const S={edited:{},club:null,tpl:null,media:[],fields:{},sound:true,started:0,tempo:1,intro:true,outro:true,sel:0,preset:false,
-  look:'natur',auto:true,fx:'none',duck:true,voice:null,fmt:'reel',
+  design:null,farbe:null,farbe2:null,look:'natur',auto:true,fx:'none',duck:true,voice:null,fmt:'reel',
   subs:{on:false,words:null,look:'verein',style:'spoken',font:0,upper:true,color:'#ffffff',hl:'club',box:true,anim:'pop',glow:null,size:1,wpl:3,hlMode:'word',punct:'qe',shadow:true,keySize:1.25,off:0,x:.5,y:.48,bar:false,barPos:'top',zoomStart:false,loop:false}};
 try{S.club=JSON.parse(localStorage.getItem('vr-club'))}catch(e){}
 const hadClub=!!S.club;if(!S.club)S.club={...DEFAULT_CLUB};
 
 const lum=h=>{const n=parseInt(h.slice(1),16);return .2126*(n>>16)/255+.7152*(n>>8&255)/255+.0722*(n&255)/255};
-const ink=c=>lum(c)>.55?'#14171a':'#fff';
+/* Kontrast zweier Farben (1 = gleich, 21 = Schwarz auf Weiß) */
+const hell0=h=>{const n=parseInt(h.slice(1),16),k=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*k(n>>16)+.7152*k(n>>8&255)+.0722*k(n&255)};
+const kontrast=(a,b)=>{const x=hell0(a),y=hell0(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const ink=c=>kontrast(c,'#ffffff')>=3?'#fff':'#14171a';
 const initials=n=>String(n).split(/\s+/).filter(w=>/^[A-ZÄÖÜ]/.test(w)).slice(0,3).map(w=>w[0]).join('')||'V';
 const cl=x=>Math.max(0,Math.min(1,x)),eo=t=>1-(1-t)**3,pop=t=>{const c=1.7;return t<=0?0:1+(c+1)*(t-1)**3+c*(t-1)**2};
-const F=(w,s)=>`${w} ${Math.round(s)}px "Barlow Condensed","Arial Narrow",sans-serif`;
 const sec=x=>x.toFixed(1).replace('.',',')+' s';
 const T=()=>TPL.find(t=>t.id===S.tpl);
 function applyColor(){const r=document.documentElement.style;r.setProperty('--c',S.club.color);r.setProperty('--ci',ink(S.club.color))}

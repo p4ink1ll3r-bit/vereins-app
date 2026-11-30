@@ -7,7 +7,7 @@
 <title>Vereins-App (Testversion)</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Anton&family=Bebas+Neue&family=Montserrat:wght@800&family=Poppins:wght@700&family=Bangers&family=Luckiest+Guy&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Anton&family=Bebas+Neue&family=Montserrat:wght@800&family=Poppins:wght@700&family=Bangers&family=Luckiest+Guy&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Serif+Display&family=Source+Serif+4:wght@500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,6 +25,8 @@
       <label class="f">Name des Vereins<input id="cName" autocomplete="off" maxlength="50"></label>
       <div style="font-weight:600">Vereinsfarbe</div>
       <div class="sw" id="sw"></div>
+      <label class="chip eigen" id="eigenKnopf"><span id="eigenPunkt" aria-hidden="true"></span>Eigene Vereinsfarbe<input type="color" id="cEigen" aria-label="Eigene Vereinsfarbe wählen"></label>
+      <p class="warn" id="eigenHinweis" hidden>Diese Farbe ist sehr hell. In manchen Stilen sieht man sie schlecht.</p>
       <label class="f">Instagram-Name<input id="cInsta" autocomplete="off" maxlength="30"></label>
       <div id="startFelder" hidden>
         <label class="f">Website (freiwillig)<input id="cWeb" autocomplete="off" maxlength="100" inputmode="url" placeholder="z. B. www.euer-verein.de"></label>
@@ -33,6 +35,10 @@
       </div>
       <div style="font-weight:600">Vereinslogo</div>
       <div class="logobox"><div class="lprev" id="lprev"></div><div><label class="chip lup">Logo hochladen<input type="file" id="logoIn" accept="image/*"></label> <button class="chip" id="logoDel" hidden>Entfernen</button><p class="demo" style="margin:6px 0 0">Ohne Logo nehmen wir eure Anfangsbuchstaben.</p></div></div>
+      <div style="font-weight:600;margin-top:14px">Euer Hauptstil</div>
+      <p class="demo" style="margin:2px 0 0">So starten neue Videos. Bei jedem Video könnt ihr auch anders wählen.</p>
+      <div class="lookpick dspick" id="dsSet" role="group" aria-label="Hauptstil wählen"></div>
+      <p class="dsdesc" id="dsSetD"></p>
       <div id="setExtra" hidden>
         <details class="help"><summary>Gelernte Wörter für Untertitel <span id="lwCnt"></span></summary>
           <p>Wörter, die du in den Untertiteln korrigierst, schreibt die App beim nächsten Mal von selbst richtig. Praktisch bei Dialekt und Namen.</p>
@@ -105,6 +111,14 @@
       <h1>Wähl eine Vorlage</h1>
       <p class="lead">Wisch durch, die Vorschau zeigt schon deine Fotos.</p>
       
+      <button type="button" class="chip stilknopf" id="tplStil" aria-expanded="false">Stil und Farbe: <b id="tplStilName"></b> <span aria-hidden="true">▾</span></button>
+      <div id="tplStilBox" hidden>
+        <div class="lookpick dspick" id="dsTpl" role="group" aria-label="Stil für dieses Video"></div>
+        <p class="dsdesc" id="dsTplD"></p>
+        <button type="button" class="chip" id="dsTplImmer" hidden>Diesen Stil immer nehmen</button>
+        <h4 class="fh">Hauptfarbe</h4><div class="sw swv" id="fb1" role="group" aria-label="Hauptfarbe für dieses Video"></div>
+        <h4 class="fh">Zweitfarbe <small>freiwillig, für Striche und Rahmen</small></h4><div class="sw swv" id="fb2" role="group" aria-label="Zweitfarbe für dieses Video"></div>
+      </div>
       <div class="cats" id="cats"></div>
       <div class="lays" id="tiles"></div>
       <div class="carnav"><button class="carbtn" id="carPrev" aria-label="Vorherige Vorlage">‹</button><div class="cardots" id="cardots"></div><button class="carbtn" id="carNext" aria-label="Nächste Vorlage">›</button></div>
@@ -152,6 +166,13 @@
 
       <div class="panel" id="p-adj" hidden>
         <details class="sec" open><summary>Texte</summary><div id="fields"></div></details>
+        <details class="sec" id="secStil"><summary>Stil und Farbe <small id="stilSum"></small></summary>
+          <div class="lookpick dspick" id="dsSel" role="group" aria-label="Stil für dieses Video"></div>
+          <p class="dsdesc" id="dsSelD"></p>
+          <button type="button" class="chip" id="dsImmer" hidden>Diesen Stil immer nehmen</button>
+          <h4 class="fh">Hauptfarbe</h4><div class="sw swv" id="fa1" role="group" aria-label="Hauptfarbe für dieses Video"></div>
+          <h4 class="fh">Zweitfarbe <small>freiwillig, für Striche und Rahmen</small></h4><div class="sw swv" id="fa2" role="group" aria-label="Zweitfarbe für dieses Video"></div>
+        </details>
         <details class="sec" id="secLook"><summary>Look und Effekte <small id="lookSum"></small></summary>
           <h4>Farbe</h4><div class="lookpick" id="lookSel"></div>
           <label class="toggle"><span>Auto-Verbessern<small>gleicht die Helligkeit der Fotos an</small></span><input type="checkbox" id="optAuto"></label>
@@ -366,6 +387,7 @@
 </div>
 
 <script src="js/grundlagen.js"></script>
+<script src="js/stile.js"></script>
 <script src="js/ansichten.js"></script>
 <script src="js/medien.js"></script>
 <script src="js/video-bauen.js"></script>
