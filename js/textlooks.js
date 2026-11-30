@@ -108,5 +108,6 @@ function textLook(t,lt,s,st){
   const cx=m.tx!=null?m.tx*W:links?48+box.w/2:W/2,cy=(m.ty!=null?m.ty:o.y)*H;
   const x=st==='block'?0:cx-box.w/2,y=cy-box.h/2;
   einblenden(lt,{x,y,w:box.w,h:box.h},cx,cy,text,m,a=>{ctx.globalAlpha=a;mal(x,y)});
-  if(!mini&&ctx===mainCtx&&s)capBox={x:x-10,y:y-10,w:box.w+20,h:box.h+20,i:s.i};
+  if(!mini&&ctx===mainCtx&&s&&s.i!=null)capBox={x:x-10,y:y-10,w:box.w+20,h:box.h+20,i:s.i};
+  return {x,y,w:box.w,h:box.h};
 }

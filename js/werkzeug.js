@@ -4,16 +4,15 @@
    Am PC ist immer ein Werkzeug offen, die Werkzeuge stehen dort als Reiter. */
 const WZ={
   clips:['cut','Clips'],
-  texte:['adj','Texte','secTexte'],
-  stil:['adj','Stil und Farbe','secStil'],
-  fx:['adj','Effekte','secLook'],
-  ton:['adj','Ton','secTon'],
-  sub:['sub','Untertitel']
+  ein:['adj','Einblendungen','secEin'],
+  ton:['sub','Ton und Untertitel'],
+  stil:['adj','Stil und Farbe','secStil']
 };
-const ADJ_TEILE=['secTexte','secStil','secLook','secTon','secMehr'];
+/* „Look und Effekte“ (Farbfilter, Effekte, Übergänge) ist vorerst ausgeblendet: das entscheidet die Vorlage */
+const ADJ_TEILE=['secEin','secStil','secLook','secMehr'];
 let wz=null;
 const amHandy=()=>window.innerWidth<900;
-const wzFuer=v=>v==='cut'?'clips':v==='sub'?'sub':'texte';
+const wzFuer=v=>v==='cut'?'clips':v==='sub'?'ton':'ein';
 function werkzeug(w){
   if(w&&!WZ[w])w=null;
   if(!w&&!amHandy())w='clips';
@@ -21,7 +20,6 @@ function werkzeug(w){
   const v=w?WZ[w][0]:'cut';
   if(!w){S.sel=-1;blurMode=false;selBlur=null}
   if(v!==view)show(v);else{if(v==='cut')renderCut();zeigeWerkzeug()}
-  if(w==='texte'){const s=segs.find(x=>x.k==='m');if(s&&paused)seek(s.t+.6)}
   $('edPanels').scrollTop=0;
 }
 /* wird von show() aufgerufen: zeigt nur das gewählte Werkzeug */
@@ -35,6 +33,9 @@ function zeigeWerkzeug(){
   for(const p of EDIT)$('p-'+p).hidden=!wz||p!==view;
   if(view==='adj')for(const id of ADJ_TEILE){const d=$(id),an=!!wz&&WZ[wz][2]===id;d.hidden=!an;if(an)d.open=true}
   if(view==='cut'&&S.sel>=0&&S.media[S.sel])zeichneTonspur(S.media[S.sel]);
+  if(wz==='ein'&&typeof spurZeichnen==='function'){spurZeichnen();einEditor()}
+  if(wz==='ton'){$('optSound').checked=S.sound;$('soundRow').hidden=!S.media.some(m=>m.type==='vid');renderVoice()}
+  if(typeof passeBuehne==='function')passeBuehne();
 }
 $('wzLeiste').addEventListener('click',e=>{const b=e.target.closest('[data-wz]');if(b)werkzeug(b.dataset.wz)});
 $('wzZu').onclick=()=>werkzeug(null);
@@ -42,3 +43,26 @@ $('edZurueck').onclick=()=>$('back').click();
 $('edWeiter').onclick=()=>{S.sel=-1;if(view==='cut')renderCut();openDone()};
 let wzBreit=amHandy();
 window.addEventListener('resize',()=>{const h=amHandy();if(h!==wzBreit){wzBreit=h;if(EDIT.includes(view))zeigeWerkzeug()}});
+
+/* ---------- Am Handy: Höhe und Videogröße selbst ausmessen ----------
+   Echte Handys haben Browserleisten, die die sichtbare Höhe ändern. Darum wird die
+   wirklich sichtbare Höhe gemessen und das Video passend in den freien Platz gesetzt. */
+function setzeHoehe(){
+  const h=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  document.documentElement.style.setProperty('--app-h',Math.round(h)+'px');
+  passeBuehne();
+}
+function passeBuehne(){
+  const st=$('stage'),pv=$('pvwrap');
+  if(!(EDIT.includes(view)&&amHandy())||document.body.classList.contains('gross')){st.style.height='';st.style.width='';st.style.flex='';return}
+  requestAnimationFrame(()=>{
+    const frei=pv.clientHeight-$('edTop').offsetHeight-$('prog').offsetHeight-$('zeit').offsetHeight-10,breit=window.innerWidth-24;
+    if(frei<=0)return;
+    let h=frei,w=h*9/16;if(w>breit){w=breit;h=w*16/9}
+    st.style.flex='none';st.style.height=Math.floor(h)+'px';st.style.width=Math.floor(w)+'px';
+  });
+}
+window.addEventListener('resize',setzeHoehe);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',setzeHoehe);
+if(window.ResizeObserver)new ResizeObserver(()=>passeBuehne()).observe($('pvwrap'));
+setzeHoehe();

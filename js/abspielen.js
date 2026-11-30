@@ -85,6 +85,7 @@ function render(t){
   if(zm){const z=1+.12*(1-eo(t/.3));ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2)}
   capBox=null;draw(s,t-s.t);if(zm)ctx.restore();
   if(st.loop&&total>1.4&&t>total-.6&&segs[0]){ctx.save();ctx.globalAlpha=cl((t-(total-.6))/.6);draw(segs[0],.01);ctx.restore()}
+  if(typeof malEinblendungen==='function')malEinblendungen(t);
   drawSubs(t);
   if(st.bar){const bh=H*.009;ctx.fillStyle=hlCol();ctx.fillRect(0,st.barPos==='top'?0:H-bh,W*t/total,bh)}
   zeigeStand(t);placeSel();updSnd();

@@ -53,7 +53,7 @@ async function tonspurLaden(m){
     for(let i=0;i<n;i++){let q=0,c=0;for(let j=i*step;j<Math.min(d0.length,(i+1)*step);j+=4){const x=d1?(d0[j]+d1[j])/2:d0[j];q+=x*x;c++}out[i]=c?Math.sqrt(q/c):0;if(out[i]>max)max=out[i]}
     m.peaks=max<.003?null:Array.from(out,x=>x/max);m.tonDauer=a.duration;
   }catch(e){m.peaks=null}
-  finally{m.peaksLaedt=false;if(view==='cut'&&S.media[S.sel]===m)zeichneTonspur(m)}
+  finally{m.peaksLaedt=false;if(view==='cut'&&S.media[S.sel]===m)zeichneTonspur(m);if(typeof spurZeichnen==='function')spurZeichnen()}
 }
 function zeichneTonspur(m){
   const c=$('wave'),info=$('waveInfo');if(!c||!info)return;

@@ -3,36 +3,56 @@
    und jedes Video bekommt ein Standbild als Ersatz, solange noch kein Bild geladen ist. */
 function vpool(){let p=document.getElementById('vpool');if(!p){p=document.createElement('div');p.id='vpool';p.setAttribute('aria-hidden','true');document.body.append(p)}return p}
 const once=(el,ev,ms)=>new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;el.removeEventListener(ev,f);r()}};el.addEventListener(ev,f);setTimeout(f,ms)});
-async function loadItem(f){
-  const url=URL.createObjectURL(f);
+async function loadItem(f,teil=()=>{}){
+  const url=URL.createObjectURL(f);teil(.1);
   if(f.type.startsWith('video/')||/\.(mov|mp4|m4v|webm)$/i.test(f.name||'')){
     const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.crossOrigin='anonymous';
     vpool().append(v);v.src=url;try{v.load()}catch(e){}
-    await once(v,'loadeddata',6000);
+    await once(v,'loadeddata',6000);teil(.65);
     const dur=isFinite(v.duration)&&v.duration>0?v.duration:4;
     if(!v.videoWidth){v.remove();return {bad:true,name:f.name}}
     try{v.currentTime=Math.min(.15,dur/2)}catch(e){}
-    await once(v,'seeked',3000);
+    await once(v,'seeked',3000);teil(.9);
     return {type:'vid',el:v,file:f,url,dur,len:null,sm:small(v),date:f.lastModified||Date.now()};
   }
   if(f.type.startsWith('image/')||!f.type){
     const im=new Image();im.src=url;
     try{await im.decode()}catch(e){return {bad:true,name:f.name}}
+    teil(.9);
     return {type:'img',el:im,url,len:null,sm:small(im),date:f.lastModified||Date.now()};
   }
   return {bad:true,name:f.name};
 }
 let laedt=0; /* Dateien, die gerade geöffnet werden */
+/* Fortschritt: wie viele Dateien in dieser Runde, wie viele fertig, wie weit die aktuelle ist */
+let lade={gesamt:0,fertig:0,teil:0,fotos:0,videos:0},ladeZu=0;
+function zeigeLaden(){
+  const box=$('ladeBox');if(!lade.gesamt){box.hidden=true;return}
+  clearTimeout(ladeZu);box.hidden=false;box.classList.toggle('fertig',!laedt);
+  const p=Math.min(100,Math.round((lade.fertig+lade.teil)/lade.gesamt*100));
+  $('ladeI').style.width=p+'%';$('ladeP').textContent=p+' %';$('ladeSpur').setAttribute('aria-valuenow',p);
+  if(laedt){
+    $('ladeT').textContent=lade.gesamt===1?'Datei wird geladen':'Fotos und Videos werden geladen';
+    $('ladeN').textContent=`${Math.min(lade.gesamt,lade.fertig+1)} von ${lade.gesamt}`+(lade.aktVideo?' · Videos brauchen etwas länger':'');
+  }else{
+    const teile=[lade.fotos?lade.fotos+(lade.fotos===1?' Foto':' Fotos'):'',lade.videos?lade.videos+(lade.videos===1?' Video':' Videos'):''].filter(Boolean).join(' und ');
+    $('ladeT').textContent='✓ Fertig geladen';$('ladeN').textContent=teile?teile+' dazugekommen':'';
+    ladeZu=setTimeout(()=>{box.hidden=true;lade={gesamt:0,fertig:0,teil:0,fotos:0,videos:0}},1800);
+  }
+}
 async function addFiles(list){
   if(!S.started)S.started=Date.now();
   const bad=[],neu=list.slice(0,Math.max(0,20-S.media.length-laedt));
   if(!neu.length)return;
-  laedt+=neu.length;renderGrid();if(view==='media')window.scrollTo(0,0);
+  if(!laedt)lade={gesamt:0,fertig:0,teil:0,fotos:0,videos:0};
+  lade.gesamt+=neu.length;
+  laedt+=neu.length;renderGrid();zeigeLaden();if(view==='media')window.scrollTo(0,0);
   for(const f of neu){
-    let it;try{it=await loadItem(f)}catch(e){it={bad:true,name:f.name}}
-    laedt--;
-    if(it.bad)bad.push(it.name||'Datei');else if(S.media.length<20)S.media.push(it);
-    renderGrid(); /* jede fertige Datei erscheint sofort */
+    lade.teil=0;lade.aktVideo=/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm)$/i.test(f.name||'');zeigeLaden();
+    let it;try{it=await loadItem(f,x=>{lade.teil=x;zeigeLaden()})}catch(e){it={bad:true,name:f.name}}
+    laedt--;lade.fertig++;lade.teil=0;
+    if(it.bad)bad.push(it.name||'Datei');else if(S.media.length<20){S.media.push(it);it.type==='vid'?lade.videos++:lade.fotos++}
+    renderGrid();zeigeLaden(); /* jede fertige Datei erscheint sofort */
   }
   if(bad.length)toast(`${bad.length===1?'Eine Datei konnte':bad.length+' Dateien konnten'} nicht geöffnet werden (${bad.slice(0,2).join(', ')}). Am besten als normales Foto oder MP4-Video speichern.`);
 }
@@ -54,7 +74,7 @@ function renderGrid(){
     g.append(d);
   });
   /* letzte Kachel: entweder „lädt“ oder das kleine Plus zum Dazunehmen */
-  if(laedt){const d=document.createElement('div');d.className='th add busyth';d.innerHTML='<i></i><span>Lädt …</span>';g.append(d)}
+  if(laedt)for(let k=0;k<Math.min(laedt,20);k++){const d=document.createElement('div');d.className='th add busyth'+(k?' wartet':'');d.innerHTML=k?'':'<i></i><span>Lädt …</span>';g.append(d)}
   else if(S.media.length&&S.media.length<20){const b=document.createElement('button');b.type='button';b.className='th add';b.setAttribute('aria-label','Weitere Fotos oder Videos auswählen');b.innerHTML='<span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Mehr</span>';b.onclick=()=>$('file').click();g.append(b)}
   mediaKopf();
   if(view==='media'){$('next').disabled=!S.media.length||!!laedt;$('next').textContent=S.preset&&S.tpl?'Weiter: Schnitt':'Weiter: Vorlage wählen';$('bar').hidden=!S.media.length;renderIdeasAll();renderXcard();updSteps()}
@@ -64,7 +84,7 @@ function mediaKopf(){
   const da=!!(S.media.length||laedt),f=S.media.filter(m=>m.type==='img').length,v=S.media.length-f;
   $('pickBig').hidden=da;$('sample').hidden=da;
   const teile=[f?f+(f===1?' Foto':' Fotos'):'',v?v+(v===1?' Video':' Videos'):''].filter(Boolean).join(' und ');
-  $('mediaLead').textContent=laedt?`Wird geladen … noch ${laedt} ${laedt===1?'Datei':'Dateien'}`
+  $('mediaLead').textContent=laedt?'Einen Moment bitte, deine Auswahl kommt gleich.'
     :da?`✓ ${teile} ${S.media.length===1?'ist':'sind'} drin.`
     :'Wähl 3 bis 15 Fotos oder Videos aus. Den Rest machen wir zusammen.';
 }

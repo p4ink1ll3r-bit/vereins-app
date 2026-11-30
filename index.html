@@ -8,7 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Anton&family=Bebas+Neue&family=Montserrat:wght@800&family=Poppins:wght@700&family=Bangers&family=Luckiest+Guy&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Serif+Display&family=Source+Serif+4:wght@500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=202611302224">
 </head>
 <body>
 <div class="app">
@@ -92,6 +92,11 @@
       <p class="warn" id="presetInfo" hidden></p>
       <p class="lead" id="mediaLead" role="status">Wähl 3 bis 15 Fotos oder Videos aus. Den Rest machen wir zusammen.</p>
       <label class="pick" id="pickBig"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Fotos und Videos auswählen<small>aus deiner Galerie</small><input type="file" id="file" accept="image/*,video/*" multiple></label>
+      <div class="ladebox" id="ladeBox" hidden>
+        <div class="ladekopf"><b id="ladeT">Fotos und Videos werden geladen</b><span id="ladeP">0 %</span></div>
+        <div class="ladespur" role="progressbar" aria-label="Fortschritt beim Laden" aria-valuemin="0" aria-valuemax="100" id="ladeSpur"><i id="ladeI"></i></div>
+        <p class="ladeinfo" id="ladeN"></p>
+      </div>
       <div class="grid" id="grid"></div>
 
       <p class="drag" id="dragHint" hidden>Halten und ziehen, um die Reihenfolge zu ändern.</p>
@@ -129,7 +134,7 @@
         <p class="dsdesc" id="dsTplD"></p>
         <button type="button" class="chip" id="dsTplImmer" hidden>Diesen Stil immer nehmen</button>
         <h4 class="fh">Hauptfarbe</h4><div class="sw swv" id="fb1" role="group" aria-label="Hauptfarbe für dieses Video"></div>
-        <h4 class="fh">Zweitfarbe <small>freiwillig, für Striche und Rahmen</small></h4><div class="sw swv" id="fb2" role="group" aria-label="Zweitfarbe für dieses Video"></div>
+        <h4 class="fh" hidden>Zweitfarbe <small>freiwillig, für Striche und Rahmen</small></h4><div class="sw swv" id="fb2" role="group" aria-label="Zweitfarbe für dieses Video" hidden></div>
       </div>
       <div class="cats" id="cats"></div>
       <div class="lays" id="tiles"></div>
@@ -163,11 +168,9 @@
       <div class="panels" id="edPanels">
       <div class="wzleiste" id="wzLeiste" role="tablist" aria-label="Werkzeuge">
         <button type="button" role="tab" data-wz="clips"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg>Clips</button>
-        <button type="button" role="tab" data-wz="texte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Texte</button>
+        <button type="button" role="tab" data-wz="ein"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v11M9 15h6"/><path d="M3 20h18" stroke-dasharray="3 2.5"/></svg>Einblendungen</button>
+        <button type="button" role="tab" data-wz="ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Ton und Untertitel</button>
         <button type="button" role="tab" data-wz="stil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3A1.4 1.4 0 0 1 12 21z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7.2" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/></svg>Stil und Farbe</button>
-        <button type="button" role="tab" data-wz="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Effekte</button>
-        <button type="button" role="tab" data-wz="ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Ton</button>
-        <button type="button" role="tab" data-wz="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg>Untertitel</button>
       </div>
       <div class="wzkopf" id="wzKopf" hidden><b id="wzTitel"></b><button type="button" class="wzzu" id="wzZu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fertig</button></div>
 
@@ -177,7 +180,7 @@
         <p class="hint" id="cedHint" style="margin-top:4px">Tipp einen Clip an, um ihn zu bearbeiten.</p>
         <div class="ced" id="ced" hidden>
           <div class="cedh"><b id="cedT"></b><button class="chip" id="cedDone">Schließen</button></div>
-          <div class="seg four" id="cedTabs"><button data-t="len">Länge</button><button data-t="txt">Text</button><button data-t="fx">Grafik</button><button data-t="blur">Unkenntlich</button></div>
+          <div class="seg three" id="cedTabs"><button data-t="len">Länge</button><button data-t="txt">Text</button><button data-t="blur">Unkenntlich</button></div>
           <div id="trimBox">
             <div class="trim" id="trim"><div class="film" id="film"></div><canvas class="wave" id="wave" hidden aria-hidden="true"></canvas><div class="tsel" id="tsel"><i class="h l" data-h="l"></i><i class="h r" data-h="r"></i></div></div>
             <p class="tinfo" id="tinfo"></p>
@@ -192,17 +195,29 @@
       </div>
 
       <div class="panel" id="p-adj" hidden>
-        <details class="sec" id="secTexte" open><summary>Texte</summary><p class="demo" style="margin:0 0 4px">Diese Texte stehen im Video. Die Vorschau zeigt sie gleich.</p><div id="fields"></div></details>
+        <details class="sec" id="secEin" open><summary>Einblendungen</summary>
+          <div class="espur" id="einSpur">
+            <div class="ezeit" id="einZeit"></div>
+            <div class="ebalken" id="einBalken"></div>
+            <canvas class="eclips" id="einClips" aria-hidden="true"></canvas>
+            <i class="ekopf-linie" id="einKopf"></i>
+          </div>
+          <p class="demo" style="margin:4px 0 0">Oben: Einblendungen · Unten: dein Video mit Ton (gelb = laut, meist Sprache). Antippen springt an die Stelle.</p>
+          <div class="row" style="margin-top:10px"><button class="btn" id="einText" type="button">+ Text</button><button class="btn sec" id="einBild" type="button">+ Bild</button></div>
+          <input type="file" id="einDatei" accept="image/*" hidden>
+          <div id="einEdit"></div>
+          <details class="help evtexte"><summary>Texte aus der Vorlage</summary><p class="demo" style="margin:0 0 4px">Diese Texte bringt die Vorlage schon mit.</p><div id="fields"></div></details>
+        </details>
         <details class="sec" id="secStil"><summary>Stil und Farbe <small id="stilSum"></small></summary>
           <div class="lookpick dspick" id="dsSel" role="group" aria-label="Stil für dieses Video"></div>
           <p class="dsdesc" id="dsSelD"></p>
           <button type="button" class="chip" id="dsImmer" hidden>Diesen Stil immer nehmen</button>
           <h4 class="fh">Hauptfarbe</h4><div class="sw swv" id="fa1" role="group" aria-label="Hauptfarbe für dieses Video"></div>
-          <h4 class="fh">Zweitfarbe <small>freiwillig, für Striche und Rahmen</small></h4><div class="sw swv" id="fa2" role="group" aria-label="Zweitfarbe für dieses Video"></div>
+          <h4 class="fh" hidden>Zweitfarbe <small>freiwillig, für Striche und Rahmen</small></h4><div class="sw swv" id="fa2" role="group" aria-label="Zweitfarbe für dieses Video" hidden></div>
           <h4>Anfang und Schluss</h4>
           <label class="toggle">Intro mit Vereinslogo<input type="checkbox" id="optIntro"></label>
           <label class="toggle">Abschlusskarte mit Instagram-Name<input type="checkbox" id="optOutro"></label>
-          <label class="toggle"><span>Logo-Animation am Schluss<small>Logo dreht sich hinein</small></span><input type="checkbox" id="optLogo"></label>
+          <label class="toggle" hidden><span>Logo-Animation am Schluss<small>Logo dreht sich hinein</small></span><input type="checkbox" id="optLogo"></label>
         </details>
         <details class="sec" id="secLook"><summary>Look und Effekte <small id="lookSum"></small></summary>
           <h4>Farbfilter</h4><div class="lookpick" id="lookSel"></div>
@@ -212,16 +227,16 @@
           <div class="row left" id="fxSel" style="margin-top:8px"></div>
           <h4>Übergänge zwischen den Clips</h4><div class="row left" id="trSel"></div>
         </details>
-        <details class="sec" id="secTon"><summary>Ton <small id="tonSum"></small></summary>
-          <label class="toggle" id="soundRow" hidden>Originalton der Videos<input type="checkbox" id="optSound"></label>
-          <div id="voiceBox"></div>
-        </details>
         <details class="sec" id="secMehr" hidden><summary>Mehr</summary>
           <h4>Vorlage wechseln</h4><select id="tplSel" class="sel" aria-label="Vorlage wechseln"></select>
         </details>
       </div>
 
       <div class="panel" id="p-sub" hidden>
+        <h4 class="wzh">Ton</h4>
+        <label class="toggle" id="soundRow" hidden>Originalton der Videos<input type="checkbox" id="optSound"></label>
+        <div id="voiceBox"></div><small id="tonSum" hidden></small>
+        <h4 class="wzh">Untertitel</h4>
         <div id="subBox"></div>
       </div>
     </div>
@@ -419,45 +434,46 @@
   </div>
 </div>
 
-<script src="js/grundlagen.js"></script>
-<script src="js/stile.js"></script>
-<script src="js/ansichten.js"></script>
-<script src="js/medien.js"></script>
-<script src="js/video-bauen.js"></script>
-<script src="js/look-effekte.js"></script>
-<script src="js/textlooks.js"></script>
-<script src="js/motion.js"></script>
-<script src="js/untertitel-darstellung.js"></script>
-<script src="js/abspielen.js"></script>
-<script src="js/schnitt.js"></script>
-<script src="js/sprachaufnahme.js"></script>
-<script src="js/anpassen.js"></script>
-<script src="js/untertitel.js"></script>
-<script src="js/spracherkennung.js"></script>
-<script src="js/export.js"></script>
-<script src="js/instagram-text.js"></script>
-<script src="js/feste.js"></script>
-<script src="js/logo.js"></script>
-<script src="js/express.js"></script>
-<script src="js/anlaesse.js"></script>
-<script src="js/verstehen.js"></script>
-<script src="js/assistent.js"></script>
-<script src="js/ideen.js"></script>
-<script src="js/fest-eintragen.js"></script>
-<script src="js/gemeindeblatt.js"></script>
-<script src="js/titelbild.js"></script>
-<script src="js/gedaechtnis.js"></script>
-<script src="js/fotobox.js"></script>
-<script src="js/startseite.js"></script>
-<script src="js/kalender.js"></script>
-<script src="js/fenster.js"></script>
-<script src="js/leiste.js"></script>
-<script src="js/spulen.js"></script>
-<script src="js/verfolgen.js"></script>
-<script src="js/gross.js"></script>
-<script src="js/werkzeug.js"></script>
-<script src="js/tonspur.js"></script>
-<script src="js/navigation.js"></script>
-<script src="js/start.js"></script>
+<script src="js/grundlagen.js?v=202611302224"></script>
+<script src="js/stile.js?v=202611302224"></script>
+<script src="js/ansichten.js?v=202611302224"></script>
+<script src="js/medien.js?v=202611302224"></script>
+<script src="js/video-bauen.js?v=202611302224"></script>
+<script src="js/look-effekte.js?v=202611302224"></script>
+<script src="js/textlooks.js?v=202611302224"></script>
+<script src="js/motion.js?v=202611302224"></script>
+<script src="js/untertitel-darstellung.js?v=202611302224"></script>
+<script src="js/abspielen.js?v=202611302224"></script>
+<script src="js/schnitt.js?v=202611302224"></script>
+<script src="js/sprachaufnahme.js?v=202611302224"></script>
+<script src="js/anpassen.js?v=202611302224"></script>
+<script src="js/untertitel.js?v=202611302224"></script>
+<script src="js/spracherkennung.js?v=202611302224"></script>
+<script src="js/export.js?v=202611302224"></script>
+<script src="js/instagram-text.js?v=202611302224"></script>
+<script src="js/feste.js?v=202611302224"></script>
+<script src="js/logo.js?v=202611302224"></script>
+<script src="js/express.js?v=202611302224"></script>
+<script src="js/anlaesse.js?v=202611302224"></script>
+<script src="js/verstehen.js?v=202611302224"></script>
+<script src="js/assistent.js?v=202611302224"></script>
+<script src="js/ideen.js?v=202611302224"></script>
+<script src="js/fest-eintragen.js?v=202611302224"></script>
+<script src="js/gemeindeblatt.js?v=202611302224"></script>
+<script src="js/titelbild.js?v=202611302224"></script>
+<script src="js/gedaechtnis.js?v=202611302224"></script>
+<script src="js/fotobox.js?v=202611302224"></script>
+<script src="js/startseite.js?v=202611302224"></script>
+<script src="js/kalender.js?v=202611302224"></script>
+<script src="js/fenster.js?v=202611302224"></script>
+<script src="js/leiste.js?v=202611302224"></script>
+<script src="js/spulen.js?v=202611302224"></script>
+<script src="js/verfolgen.js?v=202611302224"></script>
+<script src="js/gross.js?v=202611302224"></script>
+<script src="js/werkzeug.js?v=202611302224"></script>
+<script src="js/tonspur.js?v=202611302224"></script>
+<script src="js/einblendung.js?v=202611302224"></script>
+<script src="js/navigation.js?v=202611302224"></script>
+<script src="js/start.js?v=202611302224"></script>
 </body>
 </html>
