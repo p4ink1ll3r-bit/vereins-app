@@ -82,7 +82,7 @@ function splitStat(x){const t=String(x||'').trim(),m=t.match(/^([\d.,]+\s*€?|\
 const TRANS={zoom:'Zoom-Übergänge',fade:'Überblendungen',flash:'Blitz-Schnitte',cut:'Harte Schnitte',slide:'Wisch-Übergänge'};
 const DEFAULT_CLUB={name:'Freiwillige Feuerwehr Musterdorf',color:'#c8102e',insta:'@ff_musterdorf',design:'kraeftig'};
 const S={edited:{},club:null,tpl:null,media:[],fields:{},sound:true,started:0,tempo:1,intro:true,outro:true,sel:0,preset:false,
-  design:null,farbe:null,farbe2:null,look:'natur',auto:true,fx:'none',duck:true,voice:null,fmt:'reel',
+  design:null,farbe:null,farbe2:null,trans:'vorlage',logoAnim:false,look:'natur',auto:true,fx:'none',duck:true,voice:null,fmt:'reel',
   subs:{on:false,words:null,look:'verein',style:'spoken',font:0,upper:true,color:'#ffffff',hl:'club',box:true,anim:'pop',glow:null,size:1,wpl:3,hlMode:'word',punct:'qe',shadow:true,keySize:1.25,off:0,x:.5,y:.48,bar:false,barPos:'top',zoomStart:false,loop:false}};
 try{S.club=JSON.parse(localStorage.getItem('vr-club'))}catch(e){}
 const hadClub=!!S.club;if(!S.club)S.club={...DEFAULT_CLUB};

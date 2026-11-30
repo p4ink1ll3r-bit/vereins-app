@@ -31,7 +31,7 @@ function lines(t,size,w,maxW){
   if(cur)out.push(cur);return out;
 }
 function fit(t,size,w,maxW,maxL){let s=size,L=lines(t,s,w,maxW);while((L.length>maxL||L.some(l=>ctx.measureText(l).width>maxW))&&s>30){s-=6;L=lines(t,s,w,maxW)}return [L,s]}
-function say(L,size,w,x,y,col,a=1,align='center'){ctx.save();ctx.globalAlpha=cl(a);ctx.font=F(w,size);ctx.fillStyle=col;ctx.textAlign=align;ctx.textBaseline='alphabetic';L.forEach((l,i)=>ctx.fillText(l,x,y+i*zeile(w,size)));ctx.restore()}
+function say(L,size,w,x,y,col,a=1,align='center'){L=zeigTeil(L);ctx.save();ctx.globalAlpha=cl(a);ctx.font=F(w,size);ctx.fillStyle=col;ctx.textAlign=align;ctx.textBaseline='alphabetic';L.forEach((l,i)=>ctx.fillText(l,x,y+i*zeile(w,size)));ctx.restore()}
 function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
 function vidSrc(m){
   if(m.type!=='vid')return m.el;const v=m.el;

@@ -1,7 +1,7 @@
 /* ---------- Gedächtnis: Vereinsstil, Verlauf, gelernte Wörter ---------- */
 const STYLE_KEYS=['look','style','font','upper','color','hl','box','anim','glow','size','wpl','hlMode','punct','shadow','keySize','x','y','bar','barPos'];
-function saveStyle(){try{localStorage.setItem('vr-style',JSON.stringify({subs:Object.fromEntries(STYLE_KEYS.map(k=>[k,S.subs[k]])),intro:S.intro,outro:S.outro,ton:S.sound,look:S.look,auto:S.auto,fx:S.fx,duck:S.duck}))}catch(e){}}
-function loadStyle(){try{const o=JSON.parse(localStorage.getItem('vr-style'));if(!o)return;Object.assign(S.subs,o.subs||{});['intro','outro','look','auto','fx','duck'].forEach(k=>{if(o[k]!=null)S[k]=o[k]});if(o.ton!=null)S.sound=o.ton}catch(e){}}
+function saveStyle(){try{localStorage.setItem('vr-style',JSON.stringify({subs:Object.fromEntries(STYLE_KEYS.map(k=>[k,S.subs[k]])),intro:S.intro,outro:S.outro,ton:S.sound,look:S.look,auto:S.auto,fx:S.fx,duck:S.duck,trans:S.trans,logoAnim:S.logoAnim}))}catch(e){}}
+function loadStyle(){try{const o=JSON.parse(localStorage.getItem('vr-style'));if(!o)return;Object.assign(S.subs,o.subs||{});['intro','outro','look','auto','fx','duck','trans','logoAnim'].forEach(k=>{if(o[k]!=null)S[k]=o[k]});if(o.ton!=null)S.sound=o.ton}catch(e){}}
 let histV=[];try{histV=JSON.parse(localStorage.getItem('vr-hist')||'[]')||[]}catch(e){}
 function pushHist(){
   try{const it={vid:S.started,tpl:S.tpl,design:videoStil(),farbe:S.farbe,farbe2:S.farbe2,fields:{...S.fields[S.tpl]},title:coverDefault(),cover:$('coverCv').toDataURL('image/jpeg',.6)};

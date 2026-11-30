@@ -181,6 +181,8 @@ stage.addEventListener('pointerdown',e=>{
     b.zieht=true;selBlur=b;pausePlay();drag={kind:'blur',b,r,m,t0,neu,p0:p,u0:b.u,v0:b.v,moved:false};
     try{stage.setPointerCapture(e.pointerId)}catch(err){}return;
   }
+  if(view==='cut'&&cedTab==='fx'&&S.sel>=0){const m=S.media[S.sel];
+    if(m&&GFX_POS.includes(m.gfx)){const p=cpos(e);m.gx=cl(p.x/W);m.gy=cl(p.y/H);cur=-1;const sg=segs.find(x=>x.k==='m'&&x.i===S.sel);if(sg)seek(sg.t+Math.min(sg.d*.95,1.4));return}}
   const p=cpos(e);drag={kind:'tap',p0:p,moved:false};
   if(view==='sub'&&S.subs.on&&S.subs.words){
     const b=subBox||(selSub?lastBox:null);

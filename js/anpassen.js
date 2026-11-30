@@ -21,6 +21,8 @@ function renderLook(){
     const s=document.createElement('small');s.textContent=l;b.append(c,s);box.append(b);
   });
   $('optAuto').checked=S.auto;
+  $('trSel').innerHTML=TRANS_WAHL.map(([v,l])=>`<button class="chip ${(S.trans||'vorlage')===v?'on':''}" data-tr="${v}">${l}</button>`).join('');
+  $('optLogo').checked=!!S.logoAnim;
   $('fxSel').innerHTML=FX.map(([v,l])=>`<button class="chip ${S.fx===v?'on':''}" data-gfx="${v}">${l}</button>`).join('');
   $('lookSum').textContent=LOOKS2.find(x=>x[0]===S.look)[1]+(S.fx!=='none'?' · '+FX.find(x=>x[0]===S.fx)[1]:'');
   $('tonSum').textContent=S.voice?'mit Sprachaufnahme':S.sound?'Originalton an':'';
@@ -34,3 +36,5 @@ $('optIntro').onchange=e=>{S.intro=e.target.checked;refresh()};
 $('optOutro').onchange=e=>{S.outro=e.target.checked;refresh()};
 $('optSound').onchange=e=>{S.sound=e.target.checked;if(S.sound)unlockSound();else pauseVids();cur=-1;renderLook()};
 
+$('trSel').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(!b)return;S.trans=b.dataset.tr;renderLook();refresh();const s=segs.filter(x=>x.k==='m')[1];if(s)seek(Math.max(0,s.t-.4))});
+$('optLogo').onchange=e=>{S.logoAnim=e.target.checked;cur=-1;refresh();const o=segs.find(x=>x.k==='outro');if(o)seek(o.t+.01)};

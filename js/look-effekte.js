@@ -45,26 +45,30 @@ function bgClub(t){
   ctx.restore();
 }
 /* Textstile für Clip-Texte: „auto“ folgt dem Stil (siehe stile.js), die anderen gelten unabhängig davon */
-const TSTY=[['auto','Passend zum Stil'],['band','Farbband'],['outline','Kontur'],['pill','Weiß'],['line','Unterstrich'],['big','Groß'],['tag','Etikett']];
-const TDEF={band:.6,outline:.6,pill:.6,line:.6,big:.5,tag:.22};
+const TSTY=[['auto','Passend zum Stil'],['band','Farbband'],['outline','Spruch'],['pill','Weiß'],['line','Unterstrich'],['big','Groß'],['tag','Etikett'],
+  ['schlagzeile','Schlagzeile'],['warnband','Warnband'],['titellinks','Titel links'],['block','Großer Block'],['pille','Einsatz-Nummer'],['hand','Handschrift'],['neon','Leuchtschrift'],['bauchbinde','Bauchbinde'],['zitat','Zitat']];
+const TDEF={band:.6,outline:.66,pill:.6,line:.6,big:.5,tag:.22,schlagzeile:.45,warnband:.6,titellinks:.6,block:.28,pille:.15,hand:.3,neon:.5,bauchbinde:.72,zitat:.5};
 const tsOf=m=>{const v=(m&&m.ts)||'auto';return v==='auto'?D().ban:v};
 let capBox=null;
 function banner(t,lt,s){
   const m=(s&&s.m)||{},st=tsOf(m),k=m.tsz||1,col=farbe(),ic=ink(col);
   if(STIL_BAN[st]){stilBanner(t,lt,s,st);return}
+  if(TEXTLOOK[st]){textLook(t,lt,s,st);return}
   const big=st==='big',tag=st==='tag',txt=big||tag?String(t).toUpperCase():t;
   const [L,sz]=fit(txt,(big?112:tag?42:64)*k,800,(big?620:560)*Math.min(1.15,k),big?3:2),pad=tag?18:26;ctx.font=F(800,sz);
   const tw=Math.max(...L.map(l=>ctx.measureText(l).width)),w=tw+pad*2,h=L.length*zeile(800,sz)+pad*1.3;
-  const cx=(m.tx!=null?m.tx:.5)*W,cy=(m.ty!=null?m.ty:TDEF[st])*H,e=eo(cl((lt-.1)/.35)),x=cx-w/2,y=cy-h/2+(1-e)*40,ty=y+pad*.65+sz*.82;
+  const cx=(m.tx!=null?m.tx:.5)*W,cy=(m.ty!=null?m.ty:TDEF[st])*H,e=eo(cl((lt-.1)/.35)),x=cx-w/2,y0=cy-h/2;
+  const malAt=(y,e)=>{const ty=y+pad*.65+sz*.82;
   ctx.save();ctx.globalAlpha=e;
   if(st==='band'){ctx.fillStyle=col;rr(x,y,w,h,18);ctx.fill();ctx.restore();say(L,sz,800,cx,ty,ic,e)}
   else if(st==='pill'){ctx.fillStyle='#fff';rr(x,y,w,h,h/2);ctx.fill();ctx.restore();say(L,sz,800,cx,ty,'#14171a',e)}
   else if(st==='tag'){ctx.fillStyle=col;rr(x,y,w,h,12);ctx.fill();ctx.restore();say(L,sz,800,cx,ty,ic,e)}
   else{
     ctx.font=F(800,sz);ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=sz*(big?.16:.14);ctx.strokeStyle='rgba(0,0,0,.85)';
-    L.forEach((l,i)=>ctx.strokeText(l,cx,ty+i*zeile(800,sz)));ctx.restore();say(L,sz,800,cx,ty,'#fff',e);
+    zeigTeil(L).forEach((l,i)=>ctx.strokeText(l,cx,ty+i*zeile(800,sz)));ctx.restore();say(L,sz,800,cx,ty,'#fff',e);
     if(st==='line'){ctx.save();ctx.globalAlpha=e;ctx.fillStyle=col;rr(cx-tw*.35,y+h-pad*.35,tw*.7,10,5);ctx.fill();ctx.restore()}
-  }
+  }};
+  if(!m.tanim||m.tanim==='auto')malAt(y0+(1-e)*40,e);else einblenden(lt,{x,y:y0,w,h},cx,cy,t,m,a=>malAt(y0,a));
   if(!mini&&ctx===mainCtx&&s)capBox={x:x-10,y:cy-h/2-10,w:w+20,h:h+20,i:s.i};
 }
 function draw(s,lt){
@@ -103,13 +107,17 @@ function draw(s,lt){
     const base=(q,l)=>{const m=q.m,mv=m.move||'in',p=l/q.d,src=mini?(m.sm||m.el):vidSrc(m),edit=view==='cut'&&blurMode&&S.sel===q.i;
       ctx.save();if(!edit)fxApply(m,l,q.d);
       const r=cover(src,m.type==='img'&&mv==='out'?1-p:p,q.i,edit?0:m.type==='img'?(mv==='none'?0:.09):.03);
-      if(r){if(!mini&&ctx===mainCtx)m.rect=r;drawBlurs(m,src,r,q)}ctx.restore()},D=.3,tr=s.tr;
+      if(r){if(!mini&&ctx===mainCtx)m.rect=r;drawBlurs(m,src,r,q)}ctx.restore()},D=.3,tr=S.trans&&S.trans!=='vorlage'?S.trans:s.tr;
+    let danach=null;
     if(tr==='fade'&&s.prev&&lt<D){base(s.prev,s.prev.d);ctx.save();ctx.globalAlpha=lt/D;base(s,lt);ctx.restore()}
     else if(tr==='slide'&&s.prev&&lt<D){const e=eo(lt/D);ctx.save();ctx.translate(-W*e,0);base(s.prev,s.prev.d);ctx.restore();ctx.save();ctx.translate(W*(1-e),0);base(s,lt);ctx.restore()}
     else if(tr==='zoom'&&lt<D){const z=1+.22*(1-eo(lt/D));ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2);base(s,lt);ctx.restore()}
-    else base(s,lt);
+    else if(!(danach=uebergang(tr,s,lt,base)))base(s,lt);
+    if(s.m.gfx==='split')dreiBilder(s,lt);
     lookApply(s.m,lt,s.d);
     if(tr==='flash'&&lt<.12){ctx.fillStyle=`rgba(255,255,255,${.85*(1-lt/.12)})`;ctx.fillRect(0,0,W,H)}
+    if(danach)danach();
+    grafikNachVorne(s,lt);
     const g=ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(0,0,0,.35)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,260);
     if(s.stat){
       ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,W,H);

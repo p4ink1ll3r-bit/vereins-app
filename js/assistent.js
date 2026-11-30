@@ -58,8 +58,10 @@ function assiKnopf(){
   if(an){$('next').textContent='Video erstellen';$('next').disabled=!!laedt||!S.media.length}
   else $('next').textContent=S.preset&&S.tpl?'Weiter: Schnitt':'Weiter: Vorlage wählen';
 }
+/* Vorerst ausgeblendet (30.11.2026): erst müssen die Videos selbst gut werden. Zum Einblenden auf true setzen. */
+const ASSI_AN=false;
 function renderAssi(){
-  const zeigen=!!S.media.length&&!(S.preset&&S.tpl);
+  const zeigen=ASSI_AN&&!!S.media.length&&!(S.preset&&S.tpl);
   $('assi').hidden=!zeigen;
   if(zeigen)renderAssiListe();
 }

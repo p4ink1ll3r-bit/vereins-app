@@ -128,8 +128,12 @@ function bText(text,size,w,maxL,op={}){
     say(L,sz,w,x,ty,col,a*(op.deck||1),aus());ctx.restore();
   }};
 }
-function bLogo(r,ab=0){const aussen=dsKey()==='klassisch'?r+15:dsKey()==='kraeftig'?r*1.16:r*1.04;
-  return {h:aussen*2,gap:26,ab,logo:true,mal(y,a){badge(D().left?LINKS+r:W/2,y+aussen,r,pop(cl(a)))}}}
+function bLogo(r,ab=0,dreh=false){const aussen=dsKey()==='klassisch'?r+15:dsKey()==='kraeftig'?r*1.16:r*1.04;
+  return {h:aussen*2,gap:26,ab,logo:true,mal(y,a){const x=D().left?LINKS+r:W/2,cy=y+aussen;
+    if(!dreh){badge(x,cy,r,pop(cl(a)));return}
+    /* Logo-Abschluss: Logo dreht sich hinein, ein Ring läuft nach außen */
+    ctx.save();ctx.globalAlpha=(1-a)*.9;ctx.strokeStyle=textFarbe();ctx.lineWidth=6;ctx.beginPath();ctx.arc(x,cy,r*(1+a*1.5),0,7);ctx.stroke();ctx.restore();
+    ctx.save();ctx.translate(x,cy);ctx.rotate((1-cl(a))*-1.2);ctx.translate(-x,-cy);badge(x,cy,r,pop(cl(a)));ctx.restore()}}}
 function bZeichen(ab){
   const d=dsKey();if(d==='plakativ')return null;
   const h=d==='klassisch'?30:12;
@@ -208,7 +212,7 @@ function karteAbschluss(s,lt){
   const d=dsKey();bgD(lt);if(d==='schlicht')kopfzeile(lt);
   const logo={kraeftig:88,modern:58,klassisch:72,plakativ:86}[d];
   stapel([
-    d==='schlicht'?null:bLogo(logo,0),
+    d==='schlicht'?null:bLogo(logo,0,!!S.logoAnim),
     bText(s.big||'',d==='modern'||d==='schlicht'?88:104,800,3,{ab:.2,gap:22}),
     s.sub?bText(s.sub,42,600,2,{ab:.35,gap:20,deck:.92}):null,
     S.club.insta?bMarke(S.club.insta,.45):bZeichen(.45)
@@ -289,7 +293,7 @@ function stilBanner(t,lt,s,st){
   const tw=Math.max(...L.map(l=>ctx.measureText(l).width)),px=st==='karte'?30:st==='unten'?30:34,py=st==='serif'?26:20;
   const w=Math.min(W-40,tw+px*2+(st==='karte'?36:0)),h=sz*.96+(L.length-1)*lh+sz*.24+py*2;
   const cx=m.tx!=null?m.tx*W:o.links?52+w/2:W/2,cy=(m.ty!=null?m.ty:o.y)*H,x=cx-w/2,y=cy-h/2,ty=y+py+sz*.94;
-  auftritt(lt,.1,cx,cy,a=>{
+  einblenden(lt,{x,y,w,h},cx,cy,t,m,a=>{
     ctx.globalAlpha=a;
     if(st==='schraeg'){
       ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x+14,y);ctx.lineTo(x+w+14,y);ctx.lineTo(x+w-14,y+h);ctx.lineTo(x-14,y+h);ctx.fill();

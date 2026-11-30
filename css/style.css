@@ -325,7 +325,7 @@ label.f input:focus-visible,textarea:focus-visible,.xcard input:focus-visible{ou
 .tsb small{font:600 12px var(--ui);color:#d5d9de}
 .tsb span{font:800 18px/1 "Barlow Condensed",sans-serif;padding:4px 10px}
 .ts-band{background:var(--c);color:var(--ci);border-radius:6px}
-.ts-outline{color:#fff;-webkit-text-stroke:1px #000;text-shadow:0 1px 2px #000}
+.ts-outline{color:#fff;-webkit-text-stroke:1px #000;text-shadow:0 1px 2px #000;font-family:Manrope,sans-serif!important}
 .ts-pill{background:#fff;color:#14171a;border-radius:999px}
 .ts-line{color:#fff;box-shadow:inset 0 -4px 0 var(--c);padding-bottom:6px!important}
 .ts-big{font-size:24px!important;color:#fff;text-shadow:0 1px 3px #000}
@@ -658,3 +658,15 @@ body.gross .zeit{color:#c6cad1}
 .baue{display:flex;gap:8px;margin-top:8px}.baue input{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);color:var(--ink)}
 .assi-reicht{margin:10px 0;padding:10px 12px;border-radius:12px;background:light-dark(#e6f4ec,#10291d);color:light-dark(#125c39,#8fd9b0);font-weight:600}
 .assi .link{display:block;margin:10px auto 0}
+
+/* ---------- weitere Text-Looks (Vorschau im Schnitt) ---------- */
+.tsh{grid-column:1/-1;margin:8px 0 0;font:700 13px var(--ui);color:var(--mute)}
+.ts-schlagzeile{background:#fff;color:#111;border-radius:8px;font-family:"Plus Jakarta Sans",sans-serif!important}
+.ts-warnband{background:#ffd400;color:#111;border-top:3px dashed #111;border-bottom:3px dashed #111;transform:rotate(-2deg)}
+.ts-titellinks{background:var(--c);color:var(--ci);border-left:4px solid #fff}
+.ts-block{background:#ffd400;color:#111;font-family:Anton,sans-serif!important;font-weight:400!important;font-size:22px!important;padding:2px 14px!important}
+.ts-pille{background:#111;color:#fff;border-radius:999px;font-size:14px!important;box-shadow:inset 6px 0 0 -2px var(--c)}
+.ts-hand{color:#fff;font-family:"Permanent Marker",cursive!important;font-weight:400!important;text-shadow:0 1px 3px #000;border-bottom:3px solid var(--c)}
+.ts-neon{color:#fff;font-family:Manrope,sans-serif!important;text-shadow:0 0 6px #3d8bff,0 0 14px #3d8bff}
+.ts-bauchbinde{background:#fff;color:#111;border-left:5px solid var(--c);font-family:Manrope,sans-serif!important}
+.ts-zitat{color:#fff;font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important;text-shadow:0 1px 4px #000}

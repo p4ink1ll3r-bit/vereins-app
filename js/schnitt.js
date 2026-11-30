@@ -26,7 +26,14 @@ function renderCut(){
   [...$('cedTabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===cedTab));$('cedTabs').hidden=out;
   if(out){o.innerHTML='';blurMode=false;return}
   $('trimBox').hidden=cedTab!=='len';blurMode=cedTab==='blur';
-  if(cedTab==='fx'){o.innerHTML=`<p class="demo" style="margin-top:4px">Nur für diesen Clip. Für alle Clips stellst du das in Schritt 4 unter „Look und Effekte“ ein.</p><div class="row left">${[['','Wie alle'],...FX].map(([v,l])=>`<button class="chip ${(m.fx||'')===v?'on':''}" data-fx="${v}">${l}</button>`).join('')}</div>`;return}
+  if(cedTab==='fx'){const g=m.gfx||'',pos=GFX_POS.includes(g);
+    o.innerHTML=`<p class="demo" style="margin-top:4px">Nur für diesen Clip. Für alle Clips stellst du das in Schritt 4 unter „Look und Effekte“ ein.</p><div class="row left">${[['','Wie alle'],...FX].map(([v,l])=>`<button class="chip ${(m.fx||'')===v?'on':''}" data-fx="${v}">${l}</button>`).join('')}</div>`
+      +`<h3>Grafik im Bild</h3><div class="row left">${GFX.map(([v,l])=>`<button class="chip ${g===v?'on':''}" data-gfx="${v}">${l}</button>`).join('')}</div>`
+      +(pos?`<p class="hint" style="margin-top:8px">Tipp in der Vorschau auf die Stelle, um die es geht.</p>`:'')
+      +(g==='pfeil'||g==='pin'?`<label class="f">${g==='pin'?'Ort am Pin':'Text am Pfeil (freiwillig)'}<input id="gTxt" maxlength="30" placeholder="${g==='pin'?'z. B. Ortsmitte':'z. B. Wärmebildkamera'}"></label>`:'')
+      +(g==='split'?`<p class="demo">Zeigt diesen und die beiden folgenden Clips untereinander. Die beiden anderen erscheinen als Standbild.</p>`:'');
+    const gi=$('gTxt');if(gi){gi.value=m.gtext||'';gi.oninput=()=>{m.gtext=gi.value;cur=-1;if(paused)seekClip()}}
+    if(pos)pausePlay();return}
   if(cedTab==='blur'){const n=(m.blurs||[]).length;o.innerHTML=`<p class="hint" style="margin-top:4px">Tipp in der Vorschau auf ein Gesicht oder Kennzeichen. Dort wird verpixelt. Kreis ziehen = verschieben.${m.type==='vid'?' Im Video geht der Kreis mit.':''}</p>${spurHinweis(m)}
     <h3>Größe</h3><div class="row left">${[[.06,'Klein'],[.1,'Mittel'],[.16,'Groß']].map(([v,l])=>`<button class="chip ${Math.abs((selBlur?selBlur.r:blurSz)-v)<.001?'on':''}" data-bsz="${v}">${l}</button>`).join('')}</div>
     <div class="row left" style="margin-top:10px"><button class="chip" data-bdel="sel" ${selBlur?'':'disabled'}>Markierte entfernen</button><button class="chip" data-bdel="all" ${n?'':'disabled'}>Alle entfernen (${n})</button></div>`;return}
@@ -36,7 +43,8 @@ function renderCut(){
     :`<h3>Bewegung</h3><div class="row left">${[['in','Heranzoomen'],['out','Herauszoomen'],['none','Ruhig']].map(([v,l])=>`<button class="chip ${(m.move||'in')===v?'on':''}" data-move="${v}">${l}</button>`).join('')}</div>`);
     const sn=$('cSnd');if(sn)sn.onchange=e=>{m.sound=e.target.checked;if(!paused)sofortAbspielen();else cur=-1};return}
   o.innerHTML=`<label class="f" style="margin-top:6px">Eigener Text auf diesem Clip<input id="cTxt" maxlength="60"></label>`
-    +`<h3>So sieht der Text aus</h3><div class="tstyles">${TSTY.map(([v,l])=>`<button class="tsb ${(m.ts||'auto')===v?'on':''}" data-ts="${v}" aria-label="Textstil ${l}"><span class="ts-${v==='auto'?D().ban:v}">${v==='big'||v==='tag'||(v==='auto'&&D().upper)?'TEXT':'Text'}</span><small>${l}</small></button>`).join('')}</div>`
+    +`<h3>So sieht der Text aus</h3><div class="tstyles">${TSTY.map(([v,l])=>(v==='schlagzeile'?'<p class="tsh">Mehr Looks</p>':'')+`<button class="tsb ${(m.ts||'auto')===v?'on':''}" data-ts="${v}" aria-label="Textstil ${l}"><span class="ts-${v==='auto'?D().ban:v}">${v==='big'||v==='tag'||TL_GROSS.includes(v)||(v==='auto'&&D().upper)?'TEXT':v==='pille'?'TEXT 12':'Text'}</span><small>${l}</small></button>`).join('')}</div>`
+    +`<h3>Einblendung</h3><div class="row left">${TANIM.map(([v,l])=>`<button class="chip ${(m.tanim||'auto')===v?'on':''}" data-tanim="${v}">${l}</button>`).join('')}</div>`
     +`<p class="demo" id="capHint"></p><button class="chip" data-treset="1">Text zurück an den Standardplatz</button>`;
   const ti=$('cTxt'),seg=segs.find(x=>x.k==='m'&&x.i===S.sel);
   ti.value=m.text||'';ti.placeholder=seg&&seg.cap&&!m.text?'Vorgabe: '+seg.cap:'Kein Text';
@@ -81,13 +89,15 @@ const endTrim=()=>{if(!tdrag)return;tdrag=null;renderCut();seekClip();if(paused)
 $('trim').addEventListener('pointerup',endTrim);$('trim').addEventListener('pointercancel',endTrim);
 function capHintUpd(){const h=$('capHint');if(!h)return;const sg=segs.find(x=>x.k==='m'&&x.i===S.sel);h.textContent=sg&&sg.cap&&String(sg.cap).trim()?'Tipp den Text in der Vorschau an und zieh ihn, wohin du willst. Ecke ziehen = Größe.':'Dieser Clip hat gerade keinen Text. Schreib oben einen, dann kannst du ihn gestalten und verschieben.'}
 $('cedOpts').addEventListener('click',e=>{
-  const m=S.media[S.sel],b=e.target.closest('[data-rate],[data-move],[data-ts],[data-treset],[data-fx],[data-bsz],[data-bdel]');if(!m||!b||b.disabled)return;
+  const m=S.media[S.sel],b=e.target.closest('[data-rate],[data-move],[data-ts],[data-treset],[data-fx],[data-bsz],[data-bdel],[data-tanim],[data-gfx]');if(!m||!b||b.disabled)return;
   if(b.dataset.fx!=null){m.fx=b.dataset.fx||undefined;renderCut();seekClip();return}
   if(b.dataset.bsz){const v=+b.dataset.bsz;if(selBlur)selBlur.r=v;else blurSz=v;renderCut();return}
   if(b.dataset.bdel){if(b.dataset.bdel==='all')m.blurs=[];else m.blurs=(m.blurs||[]).filter(x=>x!==selBlur);selBlur=null;renderCut();return}
   if(b.dataset.rate){const [a0,o]=vidRange(m,S.sel);m.in=a0;m.out=o;m.rate=+b.dataset.rate}
   if(b.dataset.move)m.move=b.dataset.move;
   if(b.dataset.ts)m.ts=b.dataset.ts;
+  if(b.dataset.tanim)m.tanim=b.dataset.tanim;
+  if(b.dataset.gfx!=null){m.gfx=b.dataset.gfx||undefined;refresh();renderCut();seekClip();if(!paused&&!GFX_POS.includes(m.gfx))sofortAbspielen();return}
   if(b.dataset.treset){delete m.tx;delete m.ty;delete m.tsz}
   refresh();renderCut();seekClip();if(!paused)sofortAbspielen();
 });
