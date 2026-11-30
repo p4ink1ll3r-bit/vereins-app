@@ -32,5 +32,5 @@ function renderIdeas(){
 }
 function renderIdeasAll(){renderIdeas();renderHist()}
 /* „Schnell fertig“ ist vorerst ausgeblendet; der Code bleibt, bis das entschieden ist */
-function renderXcard(){$('xcard').hidden=true}
+function renderXcard(){$('xcard').hidden=true;renderAssi()}
 

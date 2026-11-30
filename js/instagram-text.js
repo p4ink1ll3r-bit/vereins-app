@@ -12,7 +12,7 @@ function captions(){
            `Das war unser ${f.sub}! Danke, dass ihr da wart. Wir freuen uns schon aufs nächste Mal.`],
     highlights:[`${f.title} in ${Math.round(total)} Sekunden 💪\nDanke an alle, die dabei waren!`,
                 `Ein Jahr voller Termine, Feste und Zusammenhalt: ${f.title}. Auf das nächste!`],
-    uebung:[`${f.title}${f.place?' · '+f.place:''} 💪\nÜbung macht den Meister. Danke an alle, die dabei waren!`,
+    uebung:S.tpl==='uebung'&&uebungMitAngaben(f)?uebungCaptions(f):[`${f.title}${f.place?' · '+f.place:''} 💪\nÜbung macht den Meister. Danke an alle, die dabei waren!`,
             `Heute stand ${f.title} auf dem Plan, damit im Ernstfall jeder Handgriff sitzt.`],
     mitglieder:[`${f.q}\nWir suchen Verstärkung! ${f.reasons}: Das alles erwartet dich bei uns.\n👉 ${f.contact}`,
                 `Werde Teil von uns! 🙌\n${f.contact}\nFragen? Schreib uns einfach eine Nachricht.`],

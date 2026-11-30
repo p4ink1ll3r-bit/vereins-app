@@ -642,3 +642,19 @@ body.gross .zeit{color:#c6cad1}
 .eigen input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .eigen span{width:22px;height:22px;border-radius:50%;background:conic-gradient(#e33,#fb0,#3a4,#09c,#63c,#e33)}
 .eigen.on{outline:3px solid var(--c);outline-offset:1px}
+
+/* ---------- Was war los? ---------- */
+.assi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}
+.assi label[for=assiIn]{display:block;font-size:17px;margin-bottom:8px}.assi label small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.assi textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);resize:vertical}
+.bau{border-top:1px solid var(--line)}
+.bauk{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:48px;padding:12px 0;border:0;background:none;color:var(--ink);font:500 15px var(--ui);text-align:left;cursor:pointer}
+.bauk i{flex:none;width:22px;text-align:center;font-style:normal;font-weight:800;color:var(--mute)}
+.bau.ok .bauk i{color:#16794a}.bau.frage .bauk i{color:#8a5a00}
+.bauk span{flex:1;min-width:0;overflow-wrap:anywhere}.bauk em{font-style:normal;font-weight:700}.bauk small{color:var(--mute);font-weight:500}
+.bauk u{flex:none;text-decoration:none;font-size:13px;color:var(--mute)}
+.bauw{padding:0 0 12px 32px}.bauw p{margin:0 0 8px;font-size:14px}
+.bau.frage{background:light-dark(#fff8e6,#2b2410);border-radius:12px;padding:0 8px;margin:4px -8px}
+.baue{display:flex;gap:8px;margin-top:8px}.baue input{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);color:var(--ink)}
+.assi-reicht{margin:10px 0;padding:10px 12px;border-radius:12px;background:light-dark(#e6f4ec,#10291d);color:light-dark(#125c39,#8fd9b0);font-weight:600}
+.assi .link{display:block;margin:10px auto 0}

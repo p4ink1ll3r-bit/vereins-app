@@ -30,8 +30,10 @@ const TPL=[
    seq:(f,M)=>[I('Highlights',f.title,1.6),...M(()=>null),O('Danke für ein starkes Jahr')]},
   {id:'uebung',name:'Übung / Training',slots:[1.2,1.2,.8,.8,1.2,.8,.8,1.6,1.2,1.2],trans:'cut',tags:['Schnell','Textband'],
    say:'Heute üben wir den Ernstfall. Jeder *Handgriff* muss sitzen.',
-   fields:[{k:'title',l:'Was war los?',v:'Herbstübung'},{k:'place',l:'Wo?',v:'Ortsmitte'}],
-   seq:(f,M)=>[I('Übung',f.title),...M(()=>f.title+(f.place?' · '+f.place:'')),O('Folgt uns für mehr')]},
+   fields:[{k:'title',l:'Was war los?',v:'Herbstübung'},{k:'place',l:'Wo?',v:'Ortsmitte'},{k:'wann',l:'Wann? (freiwillig)',v:''},{k:'anzahl',l:'Wie viele waren dabei? (freiwillig)',v:''},{k:'mit',l:'Mit wem? (freiwillig)',v:''},{k:'ende',l:'Satz am Schluss (freiwillig)',v:''}],
+   seq:(f,M)=>{const kopf=f.title+(f.place?' · '+f.place:''),wer=[f.anzahl?f.anzahl+' dabei':'',f.mit].filter(Boolean).join(' · ');
+     /* Sind Angaben zu den Leuten da, steht nicht auf jedem Bild dasselbe */
+     return [I('Übung',f.title),...M(i=>wer?(i===0?kopf:i===2?wer:null):kopf),O(f.ende||'Folgt uns für mehr')]}},
   {id:'mitglieder',name:'Mitglieder gesucht',slots:rep(2.2,9),trans:'slide',tags:['Frage als Einstieg'],
    say:'Servus! Wir suchen *Verstärkung*. Komm einfach mal am Freitag vorbei.',
    fields:[{k:'q',l:'Deine Frage zum Einstieg',v:'Lust auf was Sinnvolles?'},{k:'reasons',l:'Gründe (mit Komma trennen)',v:'Kameradschaft, Technik, Zusammenhalt'},{k:'contact',l:'Wie kommt man dazu?',v:'Komm vorbei: freitags um 19 Uhr'}],

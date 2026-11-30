@@ -95,6 +95,18 @@
       <div class="grid" id="grid"></div>
 
       <p class="drag" id="dragHint" hidden>Halten und ziehen, um die Reihenfolge zu ändern.</p>
+      <div class="assi" id="assi" hidden>
+        <label for="assiIn"><b>Was war los?</b> <small>freiwillig · Testversion, vorerst nur Übungen</small></label>
+        <textarea id="assiIn" rows="3" maxlength="600" placeholder="z. B. Gestern Atemschutzübung im Keller, 18 Leute, hat super geklappt"></textarea>
+        <p class="demo">Erzähl es mit dem Mikrofon deiner Handytastatur oder tipp es ein. Bitte keine Namen.</p>
+        <div id="assiListe" aria-live="polite"></div>
+        <div id="assiEnde" hidden>
+          <p class="assi-reicht" id="assiReicht" hidden>Reicht schon für ein gutes Video.</p>
+          <label class="toggle chkT" id="assiOk" hidden><span>Bei Kindern und Jugendlichen sind die Eltern einverstanden.</span><input type="checkbox" id="assiOkBox"></label>
+          <p class="warn" id="assiMeldung" hidden role="alert"></p>
+          <button type="button" class="link" id="assiSelbst">oder Vorlage selbst wählen</button>
+        </div>
+      </div>
       <div class="xcard" id="xcard" hidden>
         <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> Schnell fertig</b>
         <p>Schreib in einem Satz, was passiert ist. Den Rest machen wir: Vorlage, Text und Stichwörter.</p>
@@ -404,6 +416,9 @@
 <script src="js/feste.js"></script>
 <script src="js/logo.js"></script>
 <script src="js/express.js"></script>
+<script src="js/anlaesse.js"></script>
+<script src="js/verstehen.js"></script>
+<script src="js/assistent.js"></script>
 <script src="js/ideen.js"></script>
 <script src="js/fest-eintragen.js"></script>
 <script src="js/gemeindeblatt.js"></script>

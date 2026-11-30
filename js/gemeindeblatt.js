@@ -18,6 +18,7 @@ function pressText(){
     termine:`${f.title}\n\n${A} ${c} lädt ein: ${termRows(f).map(r=>(r[0]?r[0]+': ':'')+r[1]).join('; ')}. Alle Interessierten sind herzlich willkommen.`,
     foto:`Impressionen: ${f.sub}\n\n${A} ${c} bedankt sich bei allen, die dabei waren.`
   };
+  if(S.tpl==='uebung'&&uebungMitAngaben(f))return uebungPresse(f,A,c);
   return T2[S.tpl]||'';
 }
 $('pressCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('press').value);$('pressCopy').textContent='Kopiert ✓'}catch(e){$('pressCopy').textContent='Bitte selbst markieren und kopieren'}setTimeout(()=>{$('pressCopy').textContent='Kopieren'},1800)};
