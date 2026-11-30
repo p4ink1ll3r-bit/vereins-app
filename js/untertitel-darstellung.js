@@ -52,7 +52,8 @@ function layoutSub(ch){
 function drawSubs(t){
   subBox=null;const st=S.subs;if(!st.on||!chunks.length)return;
   const tt=t-st.off,ch=chunks.find(c=>tt>=c.s&&tt<c.e);if(!ch)return;
-  const Lo=layoutSub(ch),cx=st.x*W,cy=st.y*H,a=cl((tt-ch.s)/.22),hc=hlCol();
+  /* Im Standbild immer fertig aufgebaut zeigen, sonst bleibt er am Anfang der Bewegung winzig oder unsichtbar hängen */
+  const Lo=layoutSub(ch),cx=st.x*W,cy=st.y*H,a=paused&&!recorder&&!vrec?1:cl((tt-ch.s)/.22),hc=hlCol();
   let sc=1,al=1,dy=0;
   if(st.anim==='pop')sc=pop(a);
   else if(st.anim==='bounce')sc=a<1?Math.max(.2,a*1.4)-(a>.7?(a-.7)*1.3:0):1;
