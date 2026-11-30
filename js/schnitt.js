@@ -20,7 +20,7 @@ function renderCut(){
   if(!out){
     const film=$('film');film.innerHTML='';for(let k=0;k<5;k++)film.append(thumb(m));
     $('trim').classList.toggle('photo',!vid);
-    updTrim();
+    updTrim();zeichneTonspur(m);
   }
   const o=$('cedOpts');
   [...$('cedTabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===cedTab));$('cedTabs').hidden=out;

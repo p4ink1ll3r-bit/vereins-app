@@ -49,7 +49,7 @@ function tryPlay(v,want){
   letzterStart=performance.now();
   const p=v.play();if(!p||!p.then)return;
   p.then(()=>{if(want&&soundBlocked){soundBlocked=false;updSnd()}})
-   .catch(e=>{if(!istVerbot(e))return;if(want){soundBlocked=true;updSnd()}v.muted=true;v.play().catch(()=>{})});
+   .catch(e=>{v.dataset.fehler=e.name;if(!istVerbot(e))return;if(want){soundBlocked=true;updSnd()}v.muted=true;v.play().catch(()=>{})});
 }
 /* Absicherung: Bleibt das gezeigte Video trotzdem stehen oder stumm, wird das von selbst berichtigt */
 function tonWaechter(){

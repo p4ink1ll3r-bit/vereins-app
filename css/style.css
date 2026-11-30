@@ -670,3 +670,40 @@ body.gross .zeit{color:#c6cad1}
 .ts-neon{color:#fff;font-family:Manrope,sans-serif!important;text-shadow:0 0 6px #3d8bff,0 0 14px #3d8bff}
 .ts-bauchbinde{background:#fff;color:#111;border-left:5px solid var(--c);font-family:Manrope,sans-serif!important}
 .ts-zitat{color:#fff;font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important;text-shadow:0 1px 4px #000}
+
+/* ---------- Bearbeiten im Vollbild (Handy) ---------- */
+.studiotop,.studiogriff{display:none}
+.chip.nr{min-width:44px;justify-content:center}
+body.studio{overflow:hidden;--feld:42vh}
+body.studio header,body.studio #editH,body.studio .bar,body.studio .tabs,body.studio .pvwrap .row,body.studio #stageHint{display:none!important}
+body.studio .pvwrap{position:fixed;inset:0;z-index:15;margin:0!important;padding:0;background:#000;display:block}
+body.studio .pvwrap .stage{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;border-radius:0;box-shadow:none;
+  width:min(100vw,calc(100dvh * 9 / 16));height:auto;aspect-ratio:9/16}
+body.studio .studiotop{display:flex;position:fixed;top:0;left:0;right:0;z-index:18;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;
+  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
+.stz{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font:600 24px/1 var(--ui);cursor:pointer}
+.stt{flex:1;display:flex;gap:2px;justify-content:center;background:rgba(0,0,0,.45);border-radius:999px;padding:4px;min-width:0}
+.stt button{flex:1;min-width:0;border:0;background:none;color:#fff;font:600 13px var(--ui);padding:8px 4px;border-radius:999px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stt button.on{background:#fff;color:#111}
+.stf{flex:none;border:0;border-radius:999px;background:var(--c);color:var(--ci);font:700 14px var(--ui);padding:10px 14px;cursor:pointer}
+body.studio .prog{position:fixed;left:0;right:0;bottom:calc(var(--feld) + 4px);z-index:17;width:auto;margin:0 16px}
+body.studio .zeit{position:fixed;right:16px;bottom:calc(var(--feld) + 32px);z-index:17;margin:0;color:#e6e8eb;text-shadow:0 1px 3px #000}
+body.studio .panels{position:fixed;left:0;right:0;bottom:0;z-index:16;height:var(--feld);overflow-y:auto;overscroll-behavior:contain;
+  color-scheme:dark;background:rgba(18,21,26,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-radius:22px 22px 0 0;border-top:1px solid rgba(255,255,255,.12);padding:0 14px calc(16px + env(safe-area-inset-bottom));transition:height .2s}
+body.studio .panels .panel{background:none;box-shadow:none;border:0;padding:0}
+body.studio .studiogriff{display:flex;position:sticky;top:0;z-index:2;width:calc(100% + 28px);margin:0 -14px 6px;height:30px;align-items:center;justify-content:center;border:0;cursor:grab;
+  background:linear-gradient(rgba(18,21,26,.98),rgba(18,21,26,.7))}
+.studiogriff i{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.55)}
+body.studio.studio-zu .panels{overflow:hidden}
+body.studio.gross .panels,body.studio.gross .prog,body.studio.gross .zeit{display:none}
+/* dunkles Bedienfeld: Farben fest setzen, damit alle Texte hell und lesbar sind */
+body.studio .panels{--bg:#0f1113;--card:#1c2026;--ink:#eef0f2;--line:#2e343c;--mute:#a3abb4;--soft:color-mix(in srgb,var(--c) 22%,#1c2026);color:#eef0f2}
+body.studio .panels summary,body.studio .panels h3,body.studio .panels h4,body.studio .panels label,body.studio .panels .toggle,body.studio .panels b{color:#eef0f2}
+body.studio .panels .chip{background:#262b33;color:#eef0f2;border-color:#3a414b}
+body.studio .panels .chip.on{background:var(--c);color:var(--ci);border-color:var(--c)}
+body.studio .panels input,body.studio .panels select,body.studio .panels textarea{background:#14171b;color:#eef0f2;border-color:#3a414b}
+
+/* Tonspur im Schnitt und Ton-Check */
+.wave{position:absolute;left:0;right:0;bottom:6px;width:100%;height:26px;pointer-events:none;z-index:1}
+.toncheck{white-space:pre-wrap;font:500 14px/1.55 var(--ui);background:var(--bg);border-radius:12px;padding:12px;margin:0 0 10px}
