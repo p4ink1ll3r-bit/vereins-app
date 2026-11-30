@@ -4,12 +4,13 @@
    Am PC ist immer ein Werkzeug offen, die Werkzeuge stehen dort als Reiter. */
 const WZ={
   clips:['cut','Clips'],
+  zoom:['adj','Zoom','secZoom'],
   ein:['adj','Einblendungen','secEin'],
   ton:['sub','Ton und Untertitel'],
   stil:['adj','Stil und Farbe','secStil']
 };
 /* „Look und Effekte“ (Farbfilter, Effekte, Übergänge) ist vorerst ausgeblendet: das entscheidet die Vorlage */
-const ADJ_TEILE=['secEin','secStil','secLook','secMehr'];
+const ADJ_TEILE=['secZoom','secEin','secStil','secLook','secMehr'];
 let wz=null;
 const amHandy=()=>window.innerWidth<900;
 const wzFuer=v=>v==='cut'?'clips':v==='sub'?'ton':'ein';
@@ -34,6 +35,8 @@ function zeigeWerkzeug(){
   if(view==='adj')for(const id of ADJ_TEILE){const d=$(id),an=!!wz&&WZ[wz][2]===id;d.hidden=!an;if(an)d.open=true}
   if(view==='cut'&&S.sel>=0&&S.media[S.sel])zeichneTonspur(S.media[S.sel]);
   if(wz==='ein'&&typeof spurZeichnen==='function'){spurZeichnen();einEditor()}
+  if(typeof setzeTempo==='function')setzeTempo();
+  if(wz==='zoom'&&typeof zoomZeichnen==='function')zoomZeichnen();
   if(wz==='ton'){$('optSound').checked=S.sound;$('soundRow').hidden=!S.media.some(m=>m.type==='vid');renderVoice()}
   if(typeof passeBuehne==='function')passeBuehne();
 }

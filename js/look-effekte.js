@@ -105,7 +105,7 @@ function draw(s,lt){
   }else if(s.k==='m'){
     ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
     const base=(q,l)=>{const m=q.m,mv=m.move||'in',p=l/q.d,src=mini?(m.sm||m.el):vidSrc(m),edit=view==='cut'&&blurMode&&S.sel===q.i;
-      ctx.save();if(!edit)fxApply(m,l,q.d);
+      ctx.save();if(!edit&&!mini&&typeof zoomAnwenden==='function')zoomAnwenden(q.t+l);if(!edit)fxApply(m,l,q.d);
       const r=cover(src,m.type==='img'&&mv==='out'?1-p:p,q.i,edit?0:m.type==='img'?(mv==='none'?0:.09):.03);
       if(r){if(!mini&&ctx===mainCtx)m.rect=r;drawBlurs(m,src,r,q)}ctx.restore()},D=.3,tr=S.trans&&S.trans!=='vorlage'?S.trans:s.tr;
     let danach=null;

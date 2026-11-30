@@ -27,15 +27,25 @@ function aufEbene(alpha,fn){
   try{fn()}finally{ctx=keep}
   ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(einFl,0,0);ctx.restore();
 }
+/* Größe: um die Mitte herum skalieren, damit Text und Grafik wirklich größer werden (nicht nur umbrechen) */
+function skaliert(cx,cy,s,mal){
+  if(Math.abs(s-1)<.001){return mal()}
+  ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);ctx.translate(-cx,-cy);
+  try{return mal()}finally{ctx.restore()}
+}
+const boxSkal=(b,cx,cy,s)=>b&&{x:cx-(cx-b.x)*s,y:cy-(cy-b.y)*s,w:b.w*s,h:b.h*s};
 function malEinText(e,lt){
-  const v=einVorl(e.v),look=v[2];
+  const v=einVorl(e.v),look=v[2],s=e.sz||1;
   if(look.startsWith('gfx:')){
-    const g=look.slice(4),gx=e.x!=null?e.x:.5,gy=e.y!=null?e.y:.42;
-    grafikNachVorne({m:{gfx:g,gx,gy,gtext:e.text}},lt);
-    e._box={x:gx*W-90,y:gy*H-(g==='pin'?110:90),w:180,h:180};return;
+    const g=look.slice(4),gx=(e.x!=null?e.x:.5)*W,gy=(e.y!=null?e.y:.42)*H;
+    skaliert(gx,gy,s,()=>grafikNachVorne({m:{gfx:g,gx:gx/W,gy:gy/H,gtext:e.text}},lt));
+    e._box=boxSkal({x:gx-90,y:gy-(g==='pin'?110:90),w:180,h:180},gx,gy,s);return;
   }
-  const b=textLook(e.text,lt,{m:{tx:e.x,ty:e.y,tsz:e.sz||1,tanim:v[3]}},look);
-  if(b)e._box=b;
+  /* ohne festen Platz wird erst normal gezeichnet; beim ersten Größer-Ziehen bekommt der Text seinen Platz */
+  if(e.x==null||e.y==null){const b=textLook(e.text,lt,{m:{tanim:v[3]}},look);if(b)e._box=b;return}
+  const cx=e.x*W,cy=e.y*H;
+  const b=skaliert(cx,cy,s,()=>textLook(e.text,lt,{m:{tx:e.x,ty:e.y,tsz:1,tanim:v[3]}},look));
+  if(b)e._box=boxSkal(b,cx,cy,s);
 }
 function malEinBild(e,lt){
   const im=e.el;if(!im||!im.naturalWidth)return;
@@ -61,12 +71,29 @@ function malEinblendungen(t){
     const lt=t-e.t0,aus=cl((e.d-lt)/.3);
     aufEbene(aus,()=>{ctx.save();e.art==='bild'?malEinBild(e,lt):malEinText(e,lt);ctx.restore()});
   }
-  /* Auswahl-Rahmen nur in der Vorschau, nie im fertigen Video */
+  /* Auswahl-Rahmen mit Eckpunkten und ✕: nur in der Vorschau, nie im fertigen Video */
   if(!recorder&&wz==='ein'){
-    const e=einAkt();
-    if(e&&e._box){const b=e._box;ctx.save();ctx.setLineDash([16,12]);ctx.lineWidth=5;ctx.strokeStyle='#ffd400';ctx.strokeRect(b.x-8,b.y-8,b.w+16,b.h+16);ctx.restore()}
+    const e=einAkt(),gr=e&&einGriffe(e);
+    if(gr){const r=gr.r;ctx.save();
+      ctx.setLineDash([16,12]);ctx.lineWidth=5;ctx.strokeStyle='#ffd400';ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.setLineDash([]);
+      const m=gr.m;
+      for(const [x,y] of gr.ecken){ctx.beginPath();ctx.arc(x,y,9*m,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3*m;ctx.strokeStyle='#ffd400';ctx.stroke()}
+      const [wx,wy]=gr.weg,xr=5*m;ctx.beginPath();ctx.arc(wx,wy,14*m,0,7);ctx.fillStyle='#d6252e';ctx.fill();ctx.lineWidth=2.5*m;ctx.strokeStyle='#fff';ctx.stroke();
+      ctx.lineWidth=3*m;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(wx-xr,wy-xr);ctx.lineTo(wx+xr,wy+xr);ctx.moveTo(wx+xr,wy-xr);ctx.lineTo(wx-xr,wy+xr);ctx.stroke();
+      ctx.restore()}
     spurKopf(t);
   }
+  if(!recorder&&wz==='zoom'&&typeof zoomKopf==='function')zoomKopf(t);
+}
+/* Wo Rahmen, Eckpunkte und ✕ der gewählten Einblendung liegen (in Bildpunkten des Videos) */
+/* Bildpunkte des Videos pro Bildschirmpunkt: damit Punkte und ✕ am Handy immer gleich groß aussehen */
+const einMass=()=>W/Math.max(80,$('stage').clientWidth||W);
+function einGriffe(e){
+  const b=e._box;if(!b)return null;const m=einMass();
+  const r={x:Math.max(8,b.x-8),y:Math.max(8,b.y-8)};r.w=Math.min(W-8,b.x+b.w+8)-r.x;r.h=Math.min(H-8,b.y+b.h+8)-r.y;
+  const voll=e.art==='bild'&&e.gross,ecken=voll?[]:[[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h]];
+  const ab=24*m,cx=r.x+r.w/2,obenFrei=r.y>ab+16*m,weg=voll?[W/2,ab+10*m]:[cx,obenFrei?r.y-ab:Math.min(H-16*m,r.y+r.h+ab)];
+  return {r,ecken,weg,m,mitte:[b.x+b.w/2,b.y+b.h/2]};
 }
 
 /* ---------- Spur: oben die Einblendungen als Balken, unten die Rohfassung mit Tonbalken ----------
@@ -85,8 +112,8 @@ function spurZeichnen(){
   spurClips();spurKopf(pt);
 }
 function spurKopf(t){const k=$('einKopf');if(k)k.style.left=(Math.min(t,total)/(total||1)*100)+'%'}
-function spurClips(){
-  const c=$('einClips'),r=c.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;
+function spurClips(c=$('einClips')){
+  const r=c.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;
   c.width=w;c.height=h;const g=c.getContext('2d'),Tt=total||1;g.clearRect(0,0,w,h);
   for(const s of segs){
     const x=s.t/Tt*w,sw=s.d/Tt*w;g.save();g.beginPath();g.rect(x+dpr,0,Math.max(1,sw-2*dpr),h);g.clip();
@@ -134,29 +161,24 @@ function einEditor(){
   if(!e){box.innerHTML='';return}
   const zeit=`ab ${sec(e.t0)} · ${sec(e.d)} lang`;
   if(e.art==='bild'){
-    box.innerHTML=`<div class="ekopf"><b>Bild</b><small>${zeit}</small></div>
-      <h4>Größe</h4><div class="row left"><button class="chip${e.gross?'':' on'}" data-eg="klein">Klein</button><button class="chip${e.gross?' on':''}" data-eg="gross">Ganzes Bild</button></div>
-      ${e.gross?'':'<p class="demo">Im Video antippen und ziehen, um das Bild zu verschieben.</p>'}
-      <button class="chip" data-edel="1">Bild entfernen</button>`;
+    box.innerHTML=`<div class="ekopf"><b>Bild</b><small>${zeit}</small><button class="eweg" type="button" data-edel="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Löschen</button></div>
+      <h4>Art</h4><div class="row left"><button class="chip${e.gross?'':' on'}" data-eg="klein">Im Bild</button><button class="chip${e.gross?' on':''}" data-eg="gross">Ganzes Bild</button></div>
+      <p class="demo">${e.gross?'Füllt das ganze Video. ✕ im Video = löschen.':'Im Video: ziehen = verschieben · Punkte an den Ecken ziehen = größer oder kleiner · ✕ = löschen'}</p>`;
   }else{
-    const gfx=einVorl(e.v)[2].startsWith('gfx:');
-    box.innerHTML=`<div class="ekopf"><b>Text</b><small>${zeit}</small></div>
+    box.innerHTML=`<div class="ekopf"><b>Text</b><small>${zeit}</small><button class="eweg" type="button" data-edel="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Löschen</button></div>
       <label class="f">Text<input id="einTxt" maxlength="60"></label>
       <h4>Vorlage</h4><div class="evorl">${EIN_VORL.map(v=>`<button class="chip${e.v===v[0]?' on':''}" data-ev="${v[0]}">${v[1]}</button>`).join('')}</div>
-      ${gfx?'':`<h4>Größe</h4><div class="row left">${[[.8,'Klein'],[1,'Mittel'],[1.25,'Groß']].map(([k,l])=>`<button class="chip${Math.abs((e.sz||1)-k)<.01?' on':''}" data-esz="${k}">${l}</button>`).join('')}</div>`}
-      <p class="demo">Im Video antippen und ziehen, um den Text zu verschieben.</p>
-      <button class="chip" data-edel="1">Text entfernen</button>`;
+      <p class="demo">Im Video: ziehen = verschieben · Punkte an den Ecken ziehen = größer oder kleiner · ✕ = löschen</p>`;
     const i=$('einTxt');i.value=e.text;i.oninput=()=>{e.text=i.value;spurZeichnen()};
   }
 }
 $('einEdit').addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-ev],[data-esz],[data-eg],[data-edel]'),e=einAkt();if(!b||!e)return;
+  const b=ev.target.closest('[data-ev],[data-eg],[data-edel]'),e=einAkt();if(!b||!e)return;
   if(b.dataset.edel){S.ein=einListe().filter(x=>x!==e);einSel=null;spurZeichnen();einEditor();return}
   if(b.dataset.ev){const alt=einVorl(e.v),neu=einVorl(b.dataset.ev);if(!String(e.text).trim()||e.text===alt[4]||e.text==='Dein Text')e.text=neu[4];
     if(alt[2].startsWith('gfx:')!==neu[2].startsWith('gfx:')){e.x=null;e.y=null}e.v=neu[0];
     /* die Animation einmal zeigen */
     seek(e.t0);if(paused)togglePlay();}
-  if(b.dataset.esz){e.sz=+b.dataset.esz;seek(e.t0+Math.min(1.2,e.d*.6))}
   if(b.dataset.eg){e.gross=b.dataset.eg==='gross';seek(e.t0+Math.min(1,e.d*.5))}
   spurZeichnen();einEditor();
 });
@@ -174,24 +196,62 @@ $('einDatei').onchange=async ev=>{
   einNeu('bild',{el:im,gross:false});
 };
 
-/* ---------- Einblendung im Video antippen und an ihren Platz ziehen ---------- */
-(()=>{const st=$('stage');let zug=null;
+/* ---------- Im Video: antippen, ziehen, an den Eckpunkten größer machen, ✕ löscht ----------
+   Am Handy geht die Größe auch mit zwei Fingern (auseinander = größer). */
+(()=>{const st=$('stage');let zug=null;const finger=new Map();
+  const istGfx=e=>e.art==='text'&&einVorl(e.v)[2].startsWith('gfx:');
+  /* Mittelpunkt festlegen, um den sich alles dreht und wächst */
+  function festPlatz(e){
+    if(e.x==null||e.y==null){
+      if(istGfx(e)){e.x=.5;e.y=.42}else if(e.art==='bild'){e.x=.68;e.y=.3}
+      else{const b=e._box;e.x=cl((b.x+b.w/2)/W);e.y=cl((b.y+b.h/2)/H)}
+    }
+    return [e.x*W,e.y*H];
+  }
+  const nah=(p,q,r)=>Math.hypot(p.x-q[0],p.y-q[1])<=r;
+  const grenze=s=>Math.round(Math.max(.4,Math.min(3,s))*100)/100;
+  const loeschen=e=>{S.ein=einListe().filter(x=>x!==e);einSel=null;zug=null;finger.clear();spurZeichnen();einEditor();cur=-1};
   st.addEventListener('pointerdown',ev=>{
     if(wz!=='ein'||ev.target.closest('#ppBtn,#sndBtn,#grossBtn'))return;
-    const p=cpos(ev),tr=[...einListe()].reverse().find(x=>{const b=x._box;return b&&p.x>=b.x-24&&p.x<=b.x+b.w+24&&p.y>=b.y-24&&p.y<=b.y+b.h+24});
+    const p=cpos(ev);
+    /* zweiter Finger dazu: Größe mit zwei Fingern */
+    if(zug&&zug.tr&&finger.size===1&&!(zug.tr.art==='bild'&&zug.tr.gross)){
+      finger.set(ev.pointerId,p);const [a,b]=[...finger.values()];festPlatz(zug.tr);
+      zug={art:'zwei',tr:zug.tr,d0:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y)),s0:zug.tr.sz||1};
+      ev.stopImmediatePropagation();ev.preventDefault();try{st.setPointerCapture(ev.pointerId)}catch(err){}return;
+    }
+    const sel=einAkt(),gr=sel&&einGriffe(sel);let tr=null,art='ziehen';
+    if(gr){
+      if(nah(p,gr.weg,22*gr.m)){ev.stopImmediatePropagation();ev.preventDefault();loeschen(sel);return}
+      if(gr.ecken.some(c=>nah(p,c,24*gr.m))){tr=sel;art='ecke'}
+    }
+    if(!tr)tr=[...einListe()].reverse().find(x=>{const b=x._box;return b&&p.x>=b.x-24&&p.x<=b.x+b.w+24&&p.y>=b.y-24&&p.y<=b.y+b.h+24});
     if(!tr)return;
-    ev.stopImmediatePropagation();ev.preventDefault();pausePlay();einSel=tr.id;spurZeichnen();einEditor();
-    if(tr.art==='bild'&&tr.gross)return;
-    const gfx=tr.art==='text'&&einVorl(tr.v)[2].startsWith('gfx:'),b=tr._box;
-    const x0=gfx?(tr.x!=null?tr.x:.5):(b.x+b.w/2)/W,y0=gfx?(tr.y!=null?tr.y:.42):(b.y+b.h/2)/H;
-    zug={tr,p0:p,x0,y0};try{st.setPointerCapture(ev.pointerId)}catch(err){}
+    ev.stopImmediatePropagation();ev.preventDefault();pausePlay();
+    if(einSel!==tr.id){einSel=tr.id;spurZeichnen();einEditor()}
+    finger.clear();finger.set(ev.pointerId,p);try{st.setPointerCapture(ev.pointerId)}catch(err){}
+    if(tr.art==='bild'&&tr.gross){zug={art:'nichts',tr};return}
+    const [cx,cy]=festPlatz(tr);
+    zug=art==='ecke'?{art,tr,cx,cy,d0:Math.max(20,Math.hypot(p.x-cx,p.y-cy)),s0:tr.sz||1}:{art,tr,p0:p,x0:tr.x,y0:tr.y};
   },true);
-  st.addEventListener('pointermove',ev=>{if(!zug)return;ev.stopImmediatePropagation();const p=cpos(ev);
-    let x=zug.x0+(p.x-zug.p0.x)/W,y=zug.y0+(p.y-zug.p0.y)/H;x=Math.max(.06,Math.min(.94,x));y=Math.max(.06,Math.min(.94,y));
-    const mitte=Math.abs(x-.5)<.03;if(mitte)x=.5;$('guide').hidden=!mitte;zug.tr.x=x;zug.tr.y=y;cur=-1},true);
-  const ende=ev=>{if(!zug)return;ev.stopImmediatePropagation();zug=null;$('guide').hidden=true};
+  st.addEventListener('pointermove',ev=>{
+    if(!zug)return;ev.stopImmediatePropagation();const p=cpos(ev);if(finger.has(ev.pointerId))finger.set(ev.pointerId,p);
+    const e=zug.tr;
+    if(zug.art==='zwei'){if(finger.size<2)return;const [a,b]=[...finger.values()];e.sz=grenze(zug.s0*Math.hypot(a.x-b.x,a.y-b.y)/zug.d0);cur=-1}
+    else if(zug.art==='ecke'){e.sz=grenze(zug.s0*Math.hypot(p.x-zug.cx,p.y-zug.cy)/zug.d0);cur=-1}
+    else if(zug.art==='ziehen'){let x=zug.x0+(p.x-zug.p0.x)/W,y=zug.y0+(p.y-zug.p0.y)/H;x=Math.max(.04,Math.min(.96,x));y=Math.max(.04,Math.min(.96,y));
+      const mitte=Math.abs(x-.5)<.03;if(mitte)x=.5;$('guide').hidden=!mitte;e.x=x;e.y=y;cur=-1}
+  },true);
+  const ende=ev=>{
+    if(!zug)return;ev.stopImmediatePropagation();finger.delete(ev.pointerId);
+    if(zug.art==='zwei'&&finger.size===1){zug={art:'nichts',tr:zug.tr};return}
+    if(!finger.size){zug=null;$('guide').hidden=true}
+  };
   st.addEventListener('pointerup',ende,true);st.addEventListener('pointercancel',ende,true);
 })();
 
 /* nach Drehen oder Größenänderung die Spur neu ausmessen */
 window.addEventListener('resize',()=>{if(wz==='ein')requestAnimationFrame(spurZeichnen)});
+document.addEventListener('keydown',ev=>{
+  if(wz!=='ein'||!einSel||!/^(Delete|Backspace)$/.test(ev.key)||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  ev.preventDefault();S.ein=einListe().filter(x=>x.id!==einSel);einSel=null;spurZeichnen();einEditor()});

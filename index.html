@@ -8,7 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Anton&family=Bebas+Neue&family=Montserrat:wght@800&family=Poppins:wght@700&family=Bangers&family=Luckiest+Guy&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Serif+Display&family=Source+Serif+4:wght@500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202611302224">
+<link rel="stylesheet" href="css/style.css?v=202611302251">
 </head>
 <body>
 <div class="app">
@@ -168,6 +168,7 @@
       <div class="panels" id="edPanels">
       <div class="wzleiste" id="wzLeiste" role="tablist" aria-label="Werkzeuge">
         <button type="button" role="tab" data-wz="clips"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg>Clips</button>
+        <button type="button" role="tab" data-wz="zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Zoom</button>
         <button type="button" role="tab" data-wz="ein"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v11M9 15h6"/><path d="M3 20h18" stroke-dasharray="3 2.5"/></svg>Einblendungen</button>
         <button type="button" role="tab" data-wz="ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Ton und Untertitel</button>
         <button type="button" role="tab" data-wz="stil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3A1.4 1.4 0 0 1 12 21z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7.2" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/></svg>Stil und Farbe</button>
@@ -195,6 +196,14 @@
       </div>
 
       <div class="panel" id="p-adj" hidden>
+        <details class="sec" id="secZoom" hidden><summary>Zoom</summary>
+          <p class="demo" style="margin:0 0 8px">Lass das Video laufen. Halte den Finger auf das Wichtige, so lange es nah sein soll. Loslassen zoomt wieder heraus.</p>
+          <div class="zleiste" id="zLeiste"><canvas class="eclips" id="zClips" aria-hidden="true"></canvas><div class="zmarken" id="zMarken"></div><i class="ekopf-linie" id="zKopf"></i></div>
+          <p class="eleer" id="zLeer">Noch kein Zoom. Orange Balken zeigen später, wo gezoomt wird.</p>
+          <h4 id="zStaerkeH">Stärke</h4><div class="row left" id="zStaerke"></div>
+          <label class="toggle"><span>Langsamer abspielen<small>nur hier in der Vorschau, damit du den Moment besser triffst</small></span><input type="checkbox" id="zLangsam"></label>
+          <div id="zWahl"></div>
+        </details>
         <details class="sec" id="secEin" open><summary>Einblendungen</summary>
           <div class="espur" id="einSpur">
             <div class="ezeit" id="einZeit"></div>
@@ -434,46 +443,47 @@
   </div>
 </div>
 
-<script src="js/grundlagen.js?v=202611302224"></script>
-<script src="js/stile.js?v=202611302224"></script>
-<script src="js/ansichten.js?v=202611302224"></script>
-<script src="js/medien.js?v=202611302224"></script>
-<script src="js/video-bauen.js?v=202611302224"></script>
-<script src="js/look-effekte.js?v=202611302224"></script>
-<script src="js/textlooks.js?v=202611302224"></script>
-<script src="js/motion.js?v=202611302224"></script>
-<script src="js/untertitel-darstellung.js?v=202611302224"></script>
-<script src="js/abspielen.js?v=202611302224"></script>
-<script src="js/schnitt.js?v=202611302224"></script>
-<script src="js/sprachaufnahme.js?v=202611302224"></script>
-<script src="js/anpassen.js?v=202611302224"></script>
-<script src="js/untertitel.js?v=202611302224"></script>
-<script src="js/spracherkennung.js?v=202611302224"></script>
-<script src="js/export.js?v=202611302224"></script>
-<script src="js/instagram-text.js?v=202611302224"></script>
-<script src="js/feste.js?v=202611302224"></script>
-<script src="js/logo.js?v=202611302224"></script>
-<script src="js/express.js?v=202611302224"></script>
-<script src="js/anlaesse.js?v=202611302224"></script>
-<script src="js/verstehen.js?v=202611302224"></script>
-<script src="js/assistent.js?v=202611302224"></script>
-<script src="js/ideen.js?v=202611302224"></script>
-<script src="js/fest-eintragen.js?v=202611302224"></script>
-<script src="js/gemeindeblatt.js?v=202611302224"></script>
-<script src="js/titelbild.js?v=202611302224"></script>
-<script src="js/gedaechtnis.js?v=202611302224"></script>
-<script src="js/fotobox.js?v=202611302224"></script>
-<script src="js/startseite.js?v=202611302224"></script>
-<script src="js/kalender.js?v=202611302224"></script>
-<script src="js/fenster.js?v=202611302224"></script>
-<script src="js/leiste.js?v=202611302224"></script>
-<script src="js/spulen.js?v=202611302224"></script>
-<script src="js/verfolgen.js?v=202611302224"></script>
-<script src="js/gross.js?v=202611302224"></script>
-<script src="js/werkzeug.js?v=202611302224"></script>
-<script src="js/tonspur.js?v=202611302224"></script>
-<script src="js/einblendung.js?v=202611302224"></script>
-<script src="js/navigation.js?v=202611302224"></script>
-<script src="js/start.js?v=202611302224"></script>
+<script src="js/grundlagen.js?v=202611302251"></script>
+<script src="js/stile.js?v=202611302251"></script>
+<script src="js/ansichten.js?v=202611302251"></script>
+<script src="js/medien.js?v=202611302251"></script>
+<script src="js/video-bauen.js?v=202611302251"></script>
+<script src="js/look-effekte.js?v=202611302251"></script>
+<script src="js/textlooks.js?v=202611302251"></script>
+<script src="js/motion.js?v=202611302251"></script>
+<script src="js/untertitel-darstellung.js?v=202611302251"></script>
+<script src="js/abspielen.js?v=202611302251"></script>
+<script src="js/schnitt.js?v=202611302251"></script>
+<script src="js/sprachaufnahme.js?v=202611302251"></script>
+<script src="js/anpassen.js?v=202611302251"></script>
+<script src="js/untertitel.js?v=202611302251"></script>
+<script src="js/spracherkennung.js?v=202611302251"></script>
+<script src="js/export.js?v=202611302251"></script>
+<script src="js/instagram-text.js?v=202611302251"></script>
+<script src="js/feste.js?v=202611302251"></script>
+<script src="js/logo.js?v=202611302251"></script>
+<script src="js/express.js?v=202611302251"></script>
+<script src="js/anlaesse.js?v=202611302251"></script>
+<script src="js/verstehen.js?v=202611302251"></script>
+<script src="js/assistent.js?v=202611302251"></script>
+<script src="js/ideen.js?v=202611302251"></script>
+<script src="js/fest-eintragen.js?v=202611302251"></script>
+<script src="js/gemeindeblatt.js?v=202611302251"></script>
+<script src="js/titelbild.js?v=202611302251"></script>
+<script src="js/gedaechtnis.js?v=202611302251"></script>
+<script src="js/fotobox.js?v=202611302251"></script>
+<script src="js/startseite.js?v=202611302251"></script>
+<script src="js/kalender.js?v=202611302251"></script>
+<script src="js/fenster.js?v=202611302251"></script>
+<script src="js/leiste.js?v=202611302251"></script>
+<script src="js/spulen.js?v=202611302251"></script>
+<script src="js/verfolgen.js?v=202611302251"></script>
+<script src="js/gross.js?v=202611302251"></script>
+<script src="js/werkzeug.js?v=202611302251"></script>
+<script src="js/tonspur.js?v=202611302251"></script>
+<script src="js/zoom.js?v=202611302251"></script>
+<script src="js/einblendung.js?v=202611302251"></script>
+<script src="js/navigation.js?v=202611302251"></script>
+<script src="js/start.js?v=202611302251"></script>
 </body>
 </html>

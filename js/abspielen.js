@@ -77,7 +77,7 @@ function render(t){
   let i=segs.findIndex(s=>t>=s.t&&t<s.t+s.d);if(i<0)i=segs.length-1;const s=segs[i];if(!s)return;
   if(i!==cur){
     pauseVids();
-    if(s.k==='m'&&s.m.type==='vid'){const v=s.m.el,mm=s.m,rt=mm.rate||1;try{v.playbackRate=rt;v.currentTime=Math.max(0,Math.min((mm.in||0)+(t-s.t)*rt,(v.duration||99)-.05))}catch(e){}
+    if(s.k==='m'&&s.m.type==='vid'){const v=s.m.el,mm=s.m,rt=mm.rate||1;try{v.playbackRate=rt*(recorder||typeof vorschauTempo==='undefined'?1:vorschauTempo);v.currentTime=Math.max(0,Math.min((mm.in||0)+(t-s.t)*rt,(v.duration||99)-.05))}catch(e){}
       if(!paused)tryPlay(v,soundOn(mm)&&!(recorder&&!mm.an));else v.muted=true}
     cur=i;
   }
@@ -91,7 +91,7 @@ function render(t){
   zeigeStand(t);placeSel();updSnd();
 }
 function frame(now){
-  if(!paused)pt+=(now-last)/1000;last=now;
+  if(!paused)pt+=(now-last)/1000*(recorder||typeof vorschauTempo==='undefined'?1:vorschauTempo);last=now;
   if(vrec&&pt>=total-.04){stopVoiceRec()}
   syncVoice();
   if(pt>=total){if(recorder){render(total-.001);const r=recorder;recorder=null;r.stop()}pt=0;cur=-1}

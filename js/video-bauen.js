@@ -16,7 +16,9 @@ function build(id=S.tpl){
   const used=S.media.slice(0,t.slots.length);
   const M=cap=>used.map((m,i)=>({k:'m',m,i,d:clipLen(m,i,t),cap:m.text&&m.text.trim()?m.text:(cap?cap(i):null),tr:t.trans}));
   let x=0;
-  const seq=t.seq(f,M).filter(s=>!(s.k==='intro'&&!S.intro)&&!(s.k==='outro'&&!S.outro));
+  /* Info-Karte ohne jeden Text (alle Felder gelöscht) fällt ganz weg, statt leere Balken zu zeigen */
+  const leer=s=>s.k==='info'&&!String(s.title||'').trim()&&!(s.rows||[]).some(r=>String(r[1]||'').trim());
+  const seq=t.seq(f,M).filter(s=>!(s.k==='intro'&&!S.intro)&&!(s.k==='outro'&&!S.outro)&&!leer(s));
   if(S.fmt==='story')storyFit(seq);
   seq.forEach((s,k)=>{s.prev=undefined;if(s.k==='m'&&seq[k-1]&&seq[k-1].k==='m')s.prev=seq[k-1]});
   return seq.map(s=>(s.t=x,x+=s.d,s));
